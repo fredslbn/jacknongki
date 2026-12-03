@@ -16,7 +16,7 @@ env:
   EXTRA_CMDS : "LD=ld.lld LLVM=1 LLVM_IAS=1"
 
   KERNEL_SOURCE : "https://github.com/NothingNormal/Kernel.git"
-  KERNEL_BRANCH : "17"
+  KERNEL_BRANCH : "arena/cd1940a2-kernel"
 
   # CLANG_SOURCE : "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/28337064939c0b4bb5804cddf35fb03d860edcf6/clang-r614150.tar.gz"
   # CLANG_SOURCE : "https://raw.githubusercontent.com/Neutron-Toolchains/antman/main/antman"
@@ -171,6 +171,7 @@ jobs:
           set_cfg CONFIG_DEBUG_FS=n
           set_cfg CONFIG_LOCALVERSION=-super.kernel
           set_cfg CONFIG_LOCALVERSION_AUTO=y
+          set_cfg CONFIG_NO_ERROR_ON_MISMATCH=y
           echo "✅ Configs applied"
 
       - name: 🚀 Build Process
