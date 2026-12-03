@@ -345,10 +345,14 @@ runs:
                 # patch -p1 < <(curl -sL "https://github.com/midori01/KernelSU/commit/xx.patch") || true
                 echo "[...] xx-1 patch applied."
                 
-                cp /tmp/Patches/00_xxksu_susfs_2.3_patches.patch $GITHUB_WORKSPACE/device_kernel/KernelSU
-                patch -p1 < 00_xxksu_susfs_2.3_patches.patch || true
+                cp /tmp/Patches/00_xx.patch $GITHUB_WORKSPACE/device_kernel/KernelSU
+                patch -p1 < 00_xx.patch || true
+                echo "[...] xx patch applied." 
+                                
+                # cp /tmp/Patches/00_xxksu_susfs_2.3_patches.patch $GITHUB_WORKSPACE/device_kernel/KernelSU
+                # patch -p1 < 00_xxksu_susfs_2.3_patches.patch || true
                 # patch -p1 < <(curl -sL "https://github.com/midori01/KernelSU/commit/xx~1.patch") || true
-                echo "[...] 00_xxksu_susfs_2.3_patches applied."
+                # echo "[...] 00_xxksu_susfs_2.3_patches applied."
                 
                 # cp /tmp/Patches/01_disable_xx_avc.patch $GITHUB_WORKSPACE/device_kernel/KernelSU
                 # patch -p1 < 01_disable_xx_avc.patch || true
