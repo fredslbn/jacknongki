@@ -64,6 +64,7 @@ env:
   CUSTOM_SUSFS_PATCH : true
   CUSTOM_CLEANUP_HARDCODE : true
   CUSTOM_DIR_ANYKERNEL : true
+  GETPRIORITY_NON_GKI2 : true
   
   # Other env
   PYTHON_VERSION: "3" # Only 2(Ubuntu 22.04 and Ubuntu 20.04) or 3(Any OS Versions).
@@ -83,7 +84,7 @@ env:
   DROIDSPACES_ENABLE: "false" # if u need Droidspaces or LXC/Docker.
   NOMOUNT_ENABLE: "true" # if u need NoMount.
 
-  HOOK_METHOD: "tamper" # Manual hook method -> syscall.
+  HOOK_METHOD: "branchlink" # Manual hook method -> syscall.
 
   KERNEL_PATCH: "false" # If your kernel version is <= 4.9, you have the option of enabling the patch to patch the kernel_write and kernel_read functions.
 
@@ -137,18 +138,22 @@ jobs:
           # Only ${{ env.DEVICE_NAME }} use it.
           cd $GITHUB_WORKSPACE/device_kernel
           
-          CONFIG_FILE="arch/arm64/configs/${{ env.DEFCONFIG_NAME }}"
-
-          # Rewrite Localversion Name
-          # sed -i '/CONFIG_LOCALVERSION/d' "$CONFIG_FILE"
-          # sed -i '/CONFIG_LOCALVERSION_AUTO/d' "$CONFIG_FILE"
-          # echo "CONFIG_LOCALVERSION=-super.kernel" >> "$CONFIG_FILE"
-          # echo "CONFIG_LOCALVERSION_AUTO=y" >> "$CONFIG_FILE"
+          CONFIG_FILE="./arch/arm64/configs/${{ env.DEFCONFIG_NAME }}"          
+          [ -f "$CONFIG_FILE" ] || { echo "defconfig not found"; exit 1; }
+          [ -n "$(tail -c1 "$CONFIG_FILE")" ] && echo >> "$CONFIG_FILE"
           
-          # sed -i 's/-valeryn/-super.kernel/g' localversion
-          # sed -i 's/-cip131//g' localversion-cip
-          # sed -i 's/-st15//g' localversion-st
-          echo "Localversion string has been replaced."
+          set_cfg() {  # usage: set_cfg CONFIG_X=y   or   set_cfg CONFIG_X=n
+             local key="${1%%=*}" val="${1#*=}"
+             sed -i "/^# $key is not set/d;/^$key=/d" "$CONFIG_FILE"
+             if [ "$val" = "n" ]; then echo "# $key is not set" >> "$CONFIG_FILE"
+             else echo "$1" >> "$CONFIG_FILE"; fi
+          }
+          set_cfg CONFIG_FGETPRIORITY=y
+          set_cfg CONFIG_DEBUG_KERNEL=n
+          set_cfg CONFIG_DEBUG_FS=n
+          set_cfg CONFIG_LOCALVERSION=-super.kernel
+          set_cfg CONFIG_LOCALVERSION_AUTO=y
+          echo "✅ Configs applied"
           
           echo "Metamodule configs already set in defconfig."
 
