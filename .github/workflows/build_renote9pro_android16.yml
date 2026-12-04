@@ -13,8 +13,8 @@ env:
   # CUSTOM_CMDS : "CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi- CROSS_COMPILE_COMPAT=arm-linux-gnueabi-"
   CUSTOM_CMDS : "CLANG_TRIPLE=aarch64-linux-gnu-"
   
-  # EXTRA_CMDS : "LD=ld.lld LLVM=1 LLVM_IAS=1 AR=llvm-ar NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip"
-  EXTRA_CMDS : "LD=ld.lld LLVM=1 LLVM_IAS=1"
+  EXTRA_CMDS : "LD=ld.lld LLVM=1 LLVM_IAS=1 AR=llvm-ar NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip"
+  # EXTRA_CMDS : "LD=ld.lld LLVM=1 LLVM_IAS=1"
 
   # KERNEL_SOURCE : "https://github.com/Saamitk/Kinesis.git"
   KERNEL_SOURCE : "https://github.com/AzyrRuthless/kernel_xiaomi_sm6250.git"
@@ -59,7 +59,7 @@ env:
   SUSFS_ENABLE : true
   SUSFS_FIXED : true
 
-  AK3_SOURCE : "https://github.com/fredslbn/AnyKernel3.git"
+  AK3_SOURCE : "https://github.com/AzyrRuthless/AnyKernel3.git"
   AK3_BRANCH : "master"
 
   BOOT_SOURCE : ""
