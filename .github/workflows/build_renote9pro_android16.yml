@@ -51,7 +51,7 @@ env:
   KERNELSU_AUTO_FORK : "xxksu" # magic, rsuntk, next, bakasu and sukisu
 
   ROM_TEXT : "xxKSU"
-  CUSTOM_SUSFS_PATCH : false
+  CUSTOM_SUSFS_PATCH : true
   CUSTOM_CLEANUP_HARDCODE : false
   CUSTOM_DIR_ANYKERNEL : false
   GETPRIORITY_NON_GKI2 : true
@@ -142,22 +142,14 @@ jobs:
         run: |
           set -eu
           cd "$GITHUB_WORKSPACE/device_kernel"
-          
-          # -STD=GNU11
-          cp /tmp/Patches/Patch/ginkgo/001_Kbuild_add-Wno-shift-negative-value.patch ./
-          cp /tmp/Patches/Patch/ginkgo/002_Kbuild_use_Wdeclaration-after-statement.patch ./
-          cp /tmp/Patches/Patch/ginkgo/003_Kbuild_move_to-std=gnu11.patch ./
-          patch -p1 < 001_Kbuild_add-Wno-shift-negative-value.patch || true
-          echo "[+] 001_Kbuild_add-Wno applied"
-          patch -p1 < 002_Kbuild_use_Wdeclaration-after-statement.patch || true
-          echo "[+] 002_Kbuild_use_Wdeclaration applied"
-          patch -p1 < 003_Kbuild_move_to-std=gnu11.patch || true
-          echo "[+] 003_Kbuild_move_to applied"
-          
+                    
           # LOCALVERSION
           sed -i 's/res="${res}-kinesis-omega-bpf${LOCALVERSION}"/res="${res}${CONFIG_LOCALVERSION}${LOCALVERSION}"/g' scripts/setlocalversion
                     
-          CONFIG_FILE="./arch/arm64/configs/${{ env.DEFCONFIG_NAME }}"          
+          CONFIG_FILE="./arch/arm64/configs/${{ env.DEFCONFIG_NAME }}"
+          
+          sed -i '/^CONFIG_HZ_250=y/d' "$CONFIG_FILE"
+          
           [ -f "$CONFIG_FILE" ] || { echo "defconfig not found"; exit 1; }
           [ -n "$(tail -c1 "$CONFIG_FILE")" ] && echo >> "$CONFIG_FILE"
           
@@ -171,7 +163,9 @@ jobs:
           set_cfg CONFIG_DEBUG_KERNEL=n
           set_cfg CONFIG_DEBUG_FS=n
           set_cfg CONFIG_LOCALVERSION=-super.kernel
-          set_cfg CONFIG_LOCALVERSION_AUTO=y          
+          set_cfg CONFIG_LOCALVERSION_AUTO=y
+          set_cfg CONFIG_HZ_300=y
+          set_cfg CONFIG_HZ=300
           echo "✅ Configs applied"
           
           # set_cfg CONFIG_NO_ERROR_ON_MISMATCH=y
