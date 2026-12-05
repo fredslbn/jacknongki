@@ -17,7 +17,7 @@ env:
   # EXTRA_CMDS : "LD=ld.lld LLVM=1 LLVM_IAS=1"
 
   # KERNEL_SOURCE : "https://github.com/Saamitk/Kinesis.git"
-  KERNEL_SOURCE : "https://github.com/AzyrRuthless/kernel_xiaomi_sm6250.git"
+  KERNEL_SOURCE : "https://github.com/fredslbn/kernel_xiaomi_sm6250.git"
   KERNEL_BRANCH : "16"
 
   # CLANG_SOURCE : "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/28337064939c0b4bb5804cddf35fb03d860edcf6/clang-r614150.tar.gz"
