@@ -1,26 +1,26 @@
-From afb9439c0852974cb190246a4c91197c73edab83 Mon Sep 17 00:00:00 2001
+From dd8207a5ac02f93be8d72b184896abd531e177b5 Mon Sep 17 00:00:00 2001
 From: midori01 <lv@lvlv.lv>
-Date: Mon, 14 Sep 2026 19:50:53 +0900
+Date: Tue, 24 Nov 2026 20:28:00 +0900
 Subject: [PATCH] de-inlined susfs
 
 Signed-off-by: midori01 <lv@lvlv.lv>
 ---
- kernel/Kconfig                | 95 +++++++++++++++++++++++++++++++++++
- kernel/hook/setuid_hook.c     | 38 ++++++++++++++
- kernel/ksu.c                  |  8 +++
- kernel/manager/pkg_observer.c |  3 ++
- kernel/selinux/rules.c        |  3 ++
- kernel/selinux/selinux.c      | 94 ++++++++++++++++++++++++++++++++++
- kernel/selinux/selinux.h      | 10 ++++
- kernel/supercall/dispatch.c   |  7 +++
- kernel/supercall/supercall.c  | 89 ++++++++++++++++++++++++++++++++
- 9 files changed, 347 insertions(+)
+ kernel/Kconfig                | 103 ++++++++++++++++++++++++++++++++++
+ kernel/hook/setuid_hook.c     |  38 +++++++++++++
+ kernel/ksu.c                  |   8 +++
+ kernel/manager/pkg_observer.c |  12 ++++
+ kernel/selinux/rules.c        |   3 +
+ kernel/selinux/selinux.c      |  94 +++++++++++++++++++++++++++++++
+ kernel/selinux/selinux.h      |  10 ++++
+ kernel/supercall/dispatch.c   |   7 +++
+ kernel/supercall/supercall.c  |  82 +++++++++++++++++++++++++++
+ 9 files changed, 357 insertions(+)
 
 diff --git a/kernel/Kconfig b/kernel/Kconfig
-index c69bc26ee747..9bdf3d85ab66 100644
+index b2484031919d..33c6fd806064 100644
 --- a/kernel/Kconfig
 +++ b/kernel/Kconfig
-@@ -143,4 +143,99 @@ config KSU_HEURISTIC_IN_TREE_BUILD
+@@ -123,4 +123,107 @@ config KSU_HEURISTIC_IN_TREE_BUILD
  	help
  	  Note: if youre building out-of-tree, configure by editing ksu.c #defines instead.
  
@@ -117,11 +117,19 @@ index c69bc26ee747..9bdf3d85ab66 100644
 +	  - Effective only on zygote/zygote_next spawned user app process that is marked with TIF_PROC_UMOUNTED
 +	    and with (uid % 100000) >= 10000.
 +
++config KSU_SUSFS_PRIORITY_UID_FILTER
++	bool "Enable to allow adding user-defined uids that will be hidden from getpriority/setpriority/ioprio_get/ioprio_set syscall"
++	depends on KSU_SUSFS
++	default y
++	help
++	  - Allow hiding user-defined uids from syscalls like getpriority/setpriority/ioprio_get/ioprio_set.
++	  - Effective on all processes with uid >= 10000.
++
 +endmenu
 +
  endmenu
 diff --git a/kernel/hook/setuid_hook.c b/kernel/hook/setuid_hook.c
-index 925798048a86..4d169f763619 100644
+index e66a23f9028b..0385f1d0fbaf 100644
 --- a/kernel/hook/setuid_hook.c
 +++ b/kernel/hook/setuid_hook.c
 @@ -1,3 +1,33 @@
@@ -175,7 +183,7 @@ index 925798048a86..4d169f763619 100644
  
  install_ksu_fd:
 diff --git a/kernel/ksu.c b/kernel/ksu.c
-index 40db187455dd..db31803c8058 100644
+index dd7aab488142..ddeb8107c89c 100644
 --- a/kernel/ksu.c
 +++ b/kernel/ksu.c
 @@ -30,6 +30,10 @@
@@ -189,7 +197,7 @@ index 40db187455dd..db31803c8058 100644
  // uapi
  #include "include/uapi/app_profile.h"
  #include "include/uapi/feature.h"
-@@ -285,6 +289,10 @@ static int __init kernelsu_init(void)
+@@ -264,6 +268,10 @@ static int __init kernelsu_init(void)
  
  	ksu_allowlist_init();
  	ksu_throne_tracker_init();
@@ -200,12 +208,42 @@ index 40db187455dd..db31803c8058 100644
  	ksu_ksud_init();
  	ksu_file_wrapper_init();
  	ksu_preinit_init();
+diff --git a/kernel/manager/pkg_observer.c b/kernel/manager/pkg_observer.c
+index f0d469fb8213..5ebbe2a4baf0 100644
+--- a/kernel/manager/pkg_observer.c
++++ b/kernel/manager/pkg_observer.c
+@@ -53,6 +53,12 @@ static noinline void ksu_rename_observer_slow(struct dentry *old_dentry, struct
+ 
+ 	pr_info("renameat: %s -> %s, new path: %s\n", old_dentry->d_iname, new_dentry->d_iname, buf);
+ 	track_throne(false);
++#ifdef CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER
++	susfs_parse_priority_app_strings();
++#endif // #ifdef CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER
++#if defined(CONFIG_KSU_SUSFS_SUS_PATH) && defined(CMD_SUSFS_SET_SUS_PATH_UID_FILTER)
++	susfs_parse_sus_path_app_strings();
++#endif // #if defined(CONFIG_KSU_SUSFS_SUS_PATH) && defined(CMD_SUSFS_SET_SUS_PATH_UID_FILTER)
+ 	return;
+ }
+ 
+@@ -102,6 +108,12 @@ static inline void ksu_rename_observer(struct dentry *old_dentry, struct dentry
+ 
+ 	pr_info("renameat: %s -> %s, /data/system d_inode: 0x%lx \n", old_dentry->d_iname, new_dentry->d_iname, system_dir_inode_ptr);
+ 	track_throne(false);
++#ifdef CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER
++	susfs_parse_priority_app_strings();
++#endif // #ifdef CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER
++#if defined(CONFIG_KSU_SUSFS_SUS_PATH) && defined(CMD_SUSFS_SET_SUS_PATH_UID_FILTER)
++	susfs_parse_sus_path_app_strings();
++#endif // #if defined(CONFIG_KSU_SUSFS_SUS_PATH) && defined(CMD_SUSFS_SET_SUS_PATH_UID_FILTER)
+ 	return;
+ 
+ slow_path:
 diff --git a/kernel/selinux/rules.c b/kernel/selinux/rules.c
-index 07b9717d87d5..a033260cec95 100644
+index 26d9728f9711..81fc803d89db 100644
 --- a/kernel/selinux/rules.c
 +++ b/kernel/selinux/rules.c
-@@ -23,6 +23,9 @@ static void reset_avc_cache()
- 	selinux_status_update_policyload(&selinux_state, 0);
+@@ -23,6 +23,9 @@ static void reset_avc_cache(u32 seqno)
+ 	selinux_status_update_policyload(&selinux_state, seqno);
  #endif
  	selinux_xfrm_notify_policyload();
 +#ifdef CONFIG_KSU_SUSFS
@@ -336,7 +374,7 @@ index e1fdb7e6dda9..6b33017563e7 100644
 +#endif // #ifdef CONFIG_KSU_SUSFS
  #endif
 diff --git a/kernel/supercall/dispatch.c b/kernel/supercall/dispatch.c
-index 176c73111765..74776dc208da 100644
+index f4353f960310..107e8ab4c06d 100644
 --- a/kernel/supercall/dispatch.c
 +++ b/kernel/supercall/dispatch.c
 @@ -1,3 +1,7 @@
@@ -347,7 +385,7 @@ index 176c73111765..74776dc208da 100644
  static int do_grant_root(void __user *arg)
  {
  	int ret;
-@@ -93,6 +97,9 @@ static int do_report_event(void __user *arg)
+@@ -94,6 +98,9 @@ static int do_report_event(void __user *arg)
  			boot_complete_lock = true;
  			pr_info("boot_complete triggered\n");
  			on_boot_completed();
@@ -358,7 +396,7 @@ index 176c73111765..74776dc208da 100644
  		break;
  	}
 diff --git a/kernel/supercall/supercall.c b/kernel/supercall/supercall.c
-index 48ad88427768..55f2acd0f558 100644
+index e6a1e75ebedc..ec603fd7a1e9 100644
 --- a/kernel/supercall/supercall.c
 +++ b/kernel/supercall/supercall.c
 @@ -1,3 +1,6 @@
@@ -368,81 +406,82 @@ index 48ad88427768..55f2acd0f558 100644
  #define KSU_DRIVER_PERMISSION_SU_SESSION (1UL << 0)
  
  struct ksu_driver_context {
-@@ -83,6 +86,84 @@ int ksu_handle_sys_reboot(int magic1, int magic2, unsigned int cmd, void __user
+@@ -83,6 +86,85 @@ int ksu_handle_sys_reboot(int magic1, int magic2, unsigned int cmd, void __user
  	if (magic1 != KSU_INSTALL_MAGIC1)
  		return 0;
  
 +#ifdef CONFIG_KSU_SUSFS
 +	if (magic2 == SUSFS_MAGIC && current_uid().val == 0) {
++		switch (cmd) {
 +#ifdef CONFIG_KSU_SUSFS_SUS_PATH
-+		if (cmd == CMD_SUSFS_ADD_SUS_PATH) {
++		case CMD_SUSFS_ADD_SUS_PATH:
 +			susfs_add_sus_path(arg);
 +			return 0;
-+		}
-+		if (cmd == CMD_SUSFS_ADD_SUS_PATH_LOOP) {
++		case CMD_SUSFS_ADD_SUS_PATH_LOOP:
 +			susfs_add_sus_path_loop(arg);
 +			return 0;
-+		}
++#ifdef CMD_SUSFS_SET_SUS_PATH_UID_FILTER
++		case CMD_SUSFS_SET_SUS_PATH_UID_FILTER:
++			susfs_set_sus_path_uid_filter(arg);
++			return 0;
++#endif // #ifdef CMD_SUSFS_SET_SUS_PATH_UID_FILTER
 +#endif // #ifdef CONFIG_KSU_SUSFS_SUS_PATH
 +#ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
-+		if (cmd == CMD_SUSFS_HIDE_SUS_MNTS_FOR_NON_SU_PROCS) {
++		case CMD_SUSFS_HIDE_SUS_MNTS_FOR_NON_SU_PROCS:
 +			susfs_set_hide_sus_mnts_for_non_su_procs(arg);
 +			return 0;
-+		}
 +#endif // #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
 +#ifdef CONFIG_KSU_SUSFS_SUS_KSTAT
-+		if (cmd == CMD_SUSFS_ADD_SUS_KSTAT) {
++		case CMD_SUSFS_ADD_SUS_KSTAT:
 +			susfs_add_sus_kstat(arg);
 +			return 0;
-+		}
-+		if (cmd == CMD_SUSFS_UPDATE_SUS_KSTAT) {
++		case CMD_SUSFS_UPDATE_SUS_KSTAT:
 +			susfs_update_sus_kstat(arg);
 +			return 0;
-+		}
-+		if (cmd == CMD_SUSFS_ADD_SUS_KSTAT_STATICALLY) {
++		case CMD_SUSFS_ADD_SUS_KSTAT_STATICALLY:
 +			susfs_add_sus_kstat(arg);
 +			return 0;
-+		}
 +#endif // #ifdef CONFIG_KSU_SUSFS_SUS_KSTAT
 +#ifdef CONFIG_KSU_SUSFS_SPOOF_UNAME
-+		if (cmd == CMD_SUSFS_SET_UNAME) {
++		case CMD_SUSFS_SET_UNAME:
 +			susfs_set_uname(arg);
 +			return 0;
-+		}
 +#endif // #ifdef CONFIG_KSU_SUSFS_SPOOF_UNAME
 +#ifdef CONFIG_KSU_SUSFS_ENABLE_LOG
-+		if (cmd == CMD_SUSFS_ENABLE_LOG) {
++		case CMD_SUSFS_ENABLE_LOG:
 +			susfs_enable_log(arg);
 +			return 0;
-+		}
 +#endif // #ifdef CONFIG_KSU_SUSFS_ENABLE_LOG
 +#ifdef CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG
-+		if (cmd == CMD_SUSFS_SET_CMDLINE_OR_BOOTCONFIG) {
++		case CMD_SUSFS_SET_CMDLINE_OR_BOOTCONFIG:
 +			susfs_set_cmdline_or_bootconfig(arg);
 +			return 0;
-+		}
 +#endif // #ifdef CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG
 +#ifdef CONFIG_KSU_SUSFS_OPEN_REDIRECT
-+		if (cmd == CMD_SUSFS_ADD_OPEN_REDIRECT) {
++		case CMD_SUSFS_ADD_OPEN_REDIRECT:
 +			susfs_add_open_redirect(arg);
 +			return 0;
-+		}
 +#endif // #ifdef CONFIG_KSU_SUSFS_OPEN_REDIRECT
 +#ifdef CONFIG_KSU_SUSFS_SUS_MAP
-+		if (cmd == CMD_SUSFS_ADD_SUS_MAP) {
++		case CMD_SUSFS_ADD_SUS_MAP:
 +			susfs_add_sus_map(arg);
 +			return 0;
-+		}
 +#endif // #ifdef CONFIG_KSU_SUSFS_SUS_MAP
-+		if (cmd == CMD_SUSFS_SHOW_ENABLED_FEATURES) {
++#ifdef CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER
++		case CMD_SUSFS_SET_PRIORITY_UID_FILTER:
++			susfs_set_priority_uid_filter(arg);
++			return 0;
++#endif // #ifdef CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER
++		case CMD_SUSFS_ENABLE_AVC_LOG_SPOOFING:
++			susfs_set_avc_log_spoofing(arg);
++			return 0;
++		case CMD_SUSFS_SHOW_ENABLED_FEATURES:
 +			susfs_get_enabled_features(arg);
 +			return 0;
-+		}
-+		if (cmd == CMD_SUSFS_SHOW_VARIANT) {
++		case CMD_SUSFS_SHOW_VARIANT:
 +			susfs_show_variant(arg);
 +			return 0;
-+		}
-+		if (cmd == CMD_SUSFS_SHOW_VERSION) {
++		case CMD_SUSFS_SHOW_VERSION:
 +			susfs_show_version(arg);
 +			return 0;
 +		}
