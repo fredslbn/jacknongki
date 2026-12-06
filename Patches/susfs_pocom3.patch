@@ -682,7 +682,7 @@ index 78692a8a7..610083938 100644
  #include <trace/events/oom.h>
  #include "internal.h"
  #include "fd.h"
-@@ -1881,6 +1884,10 @@ static const char *proc_pid_get_link(struct dentry *dentry,
+@@ -1934,6 +1937,10 @@ static const char *proc_pid_get_link(struct dentry *dentry,
  	return ERR_PTR(error);
  }
  
@@ -693,7 +693,7 @@ index 78692a8a7..610083938 100644
  static int do_proc_readlink(struct path *path, char __user *buffer, int buflen)
  {
  	char *tmp = (char *)__get_free_page(GFP_KERNEL);
-@@ -1890,6 +1897,17 @@ static int do_proc_readlink(struct path *path, char __user *buffer, int buflen)
+@@ -1943,6 +1950,17 @@ static int do_proc_readlink(struct path *path, char __user *buffer, int buflen)
  	if (!tmp)
  		return -ENOMEM;
  
@@ -711,7 +711,7 @@ index 78692a8a7..610083938 100644
  	pathname = d_path(path, tmp, PAGE_SIZE);
  	len = PTR_ERR(pathname);
  	if (IS_ERR(pathname))
-@@ -2476,6 +2494,10 @@ proc_map_files_readdir(struct file *file, struct dir_context *ctx)
+@@ -2529,6 +2547,10 @@ proc_map_files_readdir(struct file *file, struct dir_context *ctx)
  				vma = vma->vm_next) {
  			if (!vma->vm_file)
  				continue;
@@ -4526,8 +4526,8 @@ index 3189d7965..56c3f9e1c 100644
  #include "internal.h"
  
  #define CREATE_TRACE_POINTS
-@@ -5197,12 +5201,21 @@ int __access_remote_vm(struct task_struct *tsk, struct mm_struct *mm,
- 	if (down_read_killable(&mm->mmap_sem))
+@@ -4535,12 +4539,21 @@ int __access_remote_vm(struct task_struct *tsk, struct mm_struct *mm,
+ 	if (mmap_read_lock_killable(mm))
  		return 0;
  
 +#ifdef CONFIG_KSU_SUSFS_SUS_MAP
