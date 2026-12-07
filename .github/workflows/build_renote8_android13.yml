@@ -171,9 +171,9 @@ jobs:
           echo "✅ Selinux policydb patch applied"
           
           # -STD=GNU11
-          cp /tmp/Patches/Patch/ginkgo/001_Kbuild_add-Wno-shift-negative-value.patch ./
-          cp /tmp/Patches/Patch/ginkgo/002_Kbuild_use_Wdeclaration-after-statement.patch ./
-          cp /tmp/Patches/Patch/ginkgo/003_Kbuild_move_to-std=gnu11.patch ./
+          # cp /tmp/Patches/Patch/ginkgo/001_Kbuild_add-Wno-shift-negative-value.patch ./
+          # cp /tmp/Patches/Patch/ginkgo/002_Kbuild_use_Wdeclaration-after-statement.patch ./
+          # cp /tmp/Patches/Patch/ginkgo/003_Kbuild_move_to-std=gnu11.patch ./
           # cp /tmp/Patches/Patch/ginkgo/004_Kbuild_use-std=gnu11_for_KBUILD_USERCFLAGS.patch ./
           # patch -p1 < 001_Kbuild_add-Wno-shift-negative-value.patch || true
           # echo "[+] 001_Kbuild_add-Wno applied"
