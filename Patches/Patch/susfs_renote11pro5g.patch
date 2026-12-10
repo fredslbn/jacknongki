@@ -593,7 +593,7 @@ index 7955b6533..8ea129add 100644
  /* Maximum number of mounts in a mount namespace */
  unsigned int sysctl_mount_max __read_mostly = 100000;
  
-@@ -114,6 +125,12 @@ static int mnt_alloc_id(struct mount *mnt)
+@@ -124,6 +125,12 @@ static int mnt_alloc_id(struct mount *mnt)
  
  static void mnt_free_id(struct mount *mnt)
  {
@@ -603,10 +603,10 @@ index 7955b6533..8ea129add 100644
 +
 +#endif // #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
 +
+ 
  	ida_free(&mnt_id_ida, mnt->mnt_id);
  }
- 
-@@ -122,7 +139,24 @@ static void mnt_free_id(struct mount *mnt)
+@@ -133,7 +139,24 @@ static void mnt_free_id(struct mount *mnt)
   */
  static int mnt_alloc_group_id(struct mount *mnt)
  {
@@ -626,6 +626,7 @@ index 7955b6533..8ea129add 100644
 +	res = ida_alloc_min(&mnt_group_ida, 1, GFP_KERNEL);
 +bypass_orig_flow:
 +#else
+ 
  	int res = ida_alloc_min(&mnt_group_ida, 1, GFP_KERNEL);
 +#endif
  
@@ -767,7 +768,7 @@ index 7955b6533..8ea129add 100644
  	hlist_for_each_entry_rcu(p, head, mnt_hash)
  		if (&p->mnt_parent->mnt == mnt && p->mnt_mountpoint == dentry)
  			return p;
-@@ -941,7 +1097,21 @@ struct vfsmount *vfs_create_mount(struct fs_context *fc)
+@@ -952,7 +1097,21 @@ struct vfsmount *vfs_create_mount(struct fs_context *fc)
  		return ERR_PTR(-EINVAL);
  	sb = fc->root->d_sb;
  
@@ -782,14 +783,15 @@ index 7955b6533..8ea129add 100644
 +	}
 +#endif // #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
 +
+ 
  	mnt = alloc_vfsmnt(fc->source ?: "none");
 +#ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
 +bypass_orig_flow:
 +#endif // #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
+ 
  	if (!mnt)
  		return ERR_PTR(-ENOMEM);
- 
-@@ -1034,7 +1204,40 @@ static struct mount *clone_mnt(struct mount *old, struct dentry *root,
+@@ -1047,7 +1204,40 @@ static struct mount *clone_mnt(struct mount *old, struct dentry *root,
  	struct mount *mnt;
  	int err;
  
@@ -823,13 +825,14 @@ index 7955b6533..8ea129add 100644
 +		goto bypass_orig_flow;
 +	}
 +#endif // #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
+ 
  	mnt = alloc_vfsmnt(old->mnt_devname);
 +#ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
 +bypass_orig_flow:
 +#endif
+ 
  	if (!mnt)
  		return ERR_PTR(-ENOMEM);
- 
 @@ -1060,6 +1263,11 @@ static struct mount *clone_mnt(struct mount *old, struct dentry *root,
  	mnt->mnt.mnt_flags = old->mnt.mnt_flags;
  	mnt->mnt.mnt_flags &= ~(MNT_WRITE_HOLD|MNT_MARKED|MNT_INTERNAL);
@@ -842,17 +845,17 @@ index 7955b6533..8ea129add 100644
  	atomic_inc(&sb->s_active);
  	mnt->mnt.mnt_sb = sb;
  	mnt->mnt.mnt_root = dget(root);
-@@ -3295,6 +3503,9 @@ struct mnt_namespace *copy_mnt_ns(unsigned long flags, struct mnt_namespace *ns,
+@@ -3424,6 +3503,9 @@ struct mnt_namespace *copy_mnt_ns(unsigned long flags, struct mnt_namespace *ns,
  	copy_flags = CL_COPY_UNBINDABLE | CL_EXPIRE;
  	if (user_ns != ns->user_ns)
  		copy_flags |= CL_SHARED_TO_SLAVE;
 +#ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
 +	copy_flags |= CL_COPY_MNT_NS;
 +#endif
+ 
  	new = copy_tree(old, old->mnt.mnt_root, copy_flags);
  	if (IS_ERR(new)) {
- 		namespace_unlock();
-@@ -4074,3 +4285,43 @@ const struct proc_ns_operations mntns_operations = {
+@@ -4209,3 +4285,43 @@ const struct proc_ns_operations mntns_operations = {
  	.install	= mntns_install,
  	.owner		= mntns_owner,
  };
@@ -1134,7 +1137,7 @@ index 81882a132..8e0265f59 100644
  static int seq_show(struct seq_file *m, void *v)
  {
  	struct files_struct *files = NULL;
-@@ -53,10 +64,41 @@ static int seq_show(struct seq_file *m, void *v)
+@@ -54,11 +65,41 @@ static int seq_show(struct seq_file *m, void *v)
  	if (ret)
  		return ret;
  
@@ -1166,9 +1169,10 @@ index 81882a132..8e0265f59 100644
 +	}
 +#endif // #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
 +
- 	seq_printf(m, "pos:\t%lli\nflags:\t0%o\nmnt_id:\t%i\n",
+  	seq_printf(m, "pos:\t%lli\nflags:\t0%o\nmnt_id:\t%i\nino:\t%lu\n",
  		   (long long)file->f_pos, f_flags,
- 		   real_mount(file->f_path.mnt)->mnt_id);
+ 		   real_mount(file->f_path.mnt)->mnt_id,
+ 		   file_inode(file)->i_ino);
  
 +#if defined(CONFIG_KSU_SUSFS_SUS_MOUNT) || defined(CONFIG_KSU_SUSFS_SUS_KSTAT)
 +bypass_orig_flow:
@@ -1849,10 +1853,10 @@ index 298eb7766..d13a5cb64 100644
  }
  EXPORT_SYMBOL(vfs_getattr_nosec);
  
-@@ -165,6 +200,7 @@ EXPORT_SYMBOL(vfs_statx_fd);
-  *
+@@ -166,6 +200,7 @@ EXPORT_SYMBOL(vfs_statx_fd);
   * 0 will be returned on success, and a -ve error code if unsuccessful.
   */
+ 
 +
  int vfs_statx(int dfd, const char __user *filename, int flags,
  	      struct kstat *stat, u32 request_mask)
@@ -5297,7 +5301,7 @@ index fa3f48a51..bf63fc973 100644
  			user = find_user(uid);
  			if (!user)
  				goto out_unlock;	/* No processes for this user */
-@@ -1240,12 +1252,20 @@ static int override_release(char __user *release, size_t len)
+@@ -1241,15 +1252,23 @@ static int override_release(char __user *release, size_t len)
  	return ret;
  }
  
@@ -5308,6 +5312,9 @@ index fa3f48a51..bf63fc973 100644
  SYSCALL_DEFINE1(newuname, struct new_utsname __user *, name)
  {
  	struct new_utsname tmp;
+ 	struct task_struct *t;
+ 	bool is_bpf_loader = false;
+ 	bool is_gms = false;
  
  	down_read(&uts_sem);
  	memcpy(&tmp, utsname(), sizeof(tmp));
@@ -5316,8 +5323,8 @@ index fa3f48a51..bf63fc973 100644
 +		susfs_spoof_uname(&tmp);
 +#endif
  	up_read(&uts_sem);
- 	if (copy_to_user(name, &tmp, sizeof(tmp)))
- 		return -EFAULT;
+ 
+ 	/*
 diff --git a/mm/memory.c b/mm/memory.c
 index 37e14b073..920228598 100644
 --- a/mm/memory.c
