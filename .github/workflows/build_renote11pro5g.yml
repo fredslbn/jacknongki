@@ -180,10 +180,7 @@ jobs:
           set_cfg CONFIG_TMPFS_POSIX_ACL=y
           set_cfg CONFIG_LOCALVERSION=-super.kernel
           set_cfg CONFIG_LOCALVERSION_AUTO=y
-          echo "✅ Configs applied"
-
-          sed -i 's/-valeryn/-super.kernel/g' localversion
-          echo "✅ LocalVersion name applied"
+          echo "✅ Configs applied"         
           
       - name: 🚀 Build Process
         uses: ./.github/workflows/build-process
