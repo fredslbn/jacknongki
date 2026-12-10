@@ -1137,7 +1137,7 @@ index 81882a132..8e0265f59 100644
  static int seq_show(struct seq_file *m, void *v)
  {
  	struct files_struct *files = NULL;
-@@ -54,11 +65,41 @@ static int seq_show(struct seq_file *m, void *v)
+@@ -54,11 +65,43 @@ static int seq_show(struct seq_file *m, void *v)
  	if (ret)
  		return ret;
  
@@ -1173,13 +1173,14 @@ index 81882a132..8e0265f59 100644
  		   (long long)file->f_pos, f_flags,
  		   real_mount(file->f_path.mnt)->mnt_id,
  		   file_inode(file)->i_ino);
- 
++
 +#if defined(CONFIG_KSU_SUSFS_SUS_MOUNT) || defined(CONFIG_KSU_SUSFS_SUS_KSTAT)
 +bypass_orig_flow:
 +#endif // #if defined(CONFIG_KSU_SUSFS_SUS_MOUNT) || defined(CONFIG_KSU_SUSFS_SUS_KSTAT)
- 	show_fd_locks(m, file, files);
- 	if (seq_has_overflowed(m))
- 		goto out;
++
+  	show_fd_locks(m, file, files);
+  	if (seq_has_overflowed(m))
+  		goto out;
 diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
 index 15ee40d55..1331f4742 100644
 --- a/fs/proc/task_mmu.c
