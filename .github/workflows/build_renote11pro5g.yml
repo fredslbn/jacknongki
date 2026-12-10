@@ -17,7 +17,8 @@ env:
   EXTRA_CMDS : "LD=ld.lld -S LLVM=1 LLVM_IAS=1"
 
   # KERNEL_SOURCE : "https://github.com/wtflol123/VectorKernel.git"
-  KERNEL_SOURCE : "https://github.com/MxT404/kernel_xiaomi_veux.git"
+  # KERNEL_SOURCE : "https://github.com/MxT404/kernel_xiaomi_veux.git"
+  KERNEL_SOURCE : "https://github.com/acerhizmq/kernel_xiaomi_veux.git"
   KERNEL_BRANCH : "17"
   
   # KERNEL_SOURCE : "https://github.com/frstprjkt/valeryn_xiaomi_sm6115.git"
@@ -57,8 +58,8 @@ env:
   DEFCONFIG_ORIGIN_IMAGE: ""
   DEFCONFIG_FROM_BOOT: false
 
-  KERNELSU_SOURCE : ""
-  KERNELSU_BRANCH : ""
+  AK3_SOURCE : "https://github.com/fredslbn/AnyKernel3.git"
+  AK3_BRANCH : "master"
 
   KERNELSU_AUTO_GET : "true" # if u want easy setting kernelsu, u can true.
   KERNELSU_AUTO_FORK : "xxksu" # xxksu, ffksu, rsuntk, next, bakasu and sukisu
