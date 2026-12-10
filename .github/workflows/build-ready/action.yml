@@ -144,6 +144,11 @@ runs:
                 echo "::group::[+] Starting clean PocoX3 hook..."
                 cp /tmp/Bin/clean_pocox3_hook.sh ./
                 bash clean_pocox3_hook.sh
+             elif [[ "${{ env.DEVICE_CODENAME }}" == "Veux" ]]; then 
+                echo "::group::[+] Starting clean Renote 11 Pro 5G hook..."
+                cp /tmp/Bin/clean_renote11pro5g_hook.sh ./
+                bash clean_renote11pro5g_hook.sh
+             
              fi
              
           else
