@@ -84,7 +84,7 @@ runs:
           ### FREDS MODIF
           # Check SuSFS
           if grep -q "CONFIG_KSU_SUSFS_SUS_PATH" "fs/namei.c"; then
-              if [[ "${{ env.KERNEL_SOURCE }}" == *entahsiapa* ]]; then              
+              if [[ "${{ env.KERNEL_SOURCE }}" == *wtflol123* ]]; then              
                   patch -p1 < <(curl -sL "https://raw.githubusercontent.com/midori01/gki_ksu_workflow/refs/heads/main/.github/patches/55_try_umount_for_susfs.patch") || true
                   echo "[+] Kernel source already has SUSFS patch, only need try_umount patch, and applied now."               
               else                        
@@ -196,7 +196,7 @@ runs:
                     done                   
                     echo "[+] Renote 9 Pro SuSFS Patch completed."                
                                                    
-                 if [[ "${{ env.DEVICE_CODENAME }}" == "Veux" ]]; then                    
+                 elif [[ "${{ env.DEVICE_CODENAME }}" == "Veux" ]]; then                    
                     
                     echo "🔍 Verifying files..."
                     for f in fs/susfs.c include/linux/susfs.h include/linux/susfs_def.h; do
