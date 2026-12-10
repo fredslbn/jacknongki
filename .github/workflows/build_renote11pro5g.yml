@@ -18,8 +18,9 @@ env:
 
   # KERNEL_SOURCE : "https://github.com/wtflol123/VectorKernel.git"
   # KERNEL_SOURCE : "https://github.com/MxT404/kernel_xiaomi_veux.git"
-  KERNEL_SOURCE : "https://github.com/acerhizmq/kernel_xiaomi_veux.git"
-  KERNEL_BRANCH : "17"
+  # KERNEL_SOURCE : "https://github.com/acerhizmq/kernel_xiaomi_veux.git"
+  KERNEL_SOURCE : "https://github.com/fredslbn/veux_kernel.git"
+  KERNEL_BRANCH : "main"
   
   # KERNEL_SOURCE : "https://github.com/frstprjkt/valeryn_xiaomi_sm6115.git"
   # KERNEL_BRANCH : "android16"
@@ -66,7 +67,7 @@ env:
 
   ROM_TEXT : "xxKSU"  
   CUSTOM_SUSFS_PATCH : true
-  CUSTOM_CLEANUP_HARDCODE : true
+  CUSTOM_CLEANUP_HARDCODE : false
   CUSTOM_DIR_ANYKERNEL : false
   PATCH_XXKSU_MANUAL : false # manual, only if patching manually scope minimized security hooks 2.3
   KERNEL_TYPE : "" # 4.19 4.14 5.4 only for manual patching
@@ -75,8 +76,8 @@ env:
   SUSFS_ENABLE : true
   SUSFS_FIXED : true
 
-  AK3_SOURCE : "https://github.com/fredslbn/AnyKernel3.git"
-  AK3_BRANCH : "master"
+  AK3_SOURCE : ""
+  AK3_BRANCH : ""
 
   BOOT_SOURCE : ""
 
@@ -163,6 +164,33 @@ jobs:
           set -eu
           cd "$GITHUB_WORKSPACE/device_kernel"
           
+          # GNU23 BUILD PATCHSET
+          cp /tmp/Patches/Patch/5.4/00.add-Wno-shift-negative-value.patch ./
+          cp /tmp/Patches/Patch/5.4/01.use-Wdeclaration-after-statement.patch ./
+          cp /tmp/Patches/Patch/5.4/02.move-to-std=gnu11.patch ./
+          cp /tmp/Patches/Patch/5.4/03.use-std=gnu11.patch ./
+          cp /tmp/Patches/Patch/5.4/04.selinux-avoid-bool-as-identifier.patch ./
+          cp /tmp/Patches/Patch/5.4/05.avoid-constexpr-keyword.patch ./
+          cp /tmp/Patches/Patch/5.4/06.typedefs-gnu23-workaround.patch ./
+          cp /tmp/Patches/Patch/5.4/07.build-as-gnu23.patch ./          
+          patch -p1 < 00.add-Wno-shift-negative-value.patch || true
+          echo "✅ 00 applied"
+          patch -p1 < 01.use-Wdeclaration-after-statement.patch || true
+          echo "✅ 01 applied"
+          patch -p1 < 02.move-to-std=gnu11.patch || true
+          echo "✅ 02 applied"
+          patch -p1 < 03.use-std=gnu11.patch || true
+          echo "✅ 03 applied"
+          patch -p1 < 04.selinux-avoid-bool-as-identifier.patch || true
+          echo "✅ 04 applied"
+          patch -p1 < 05.avoid-constexpr-keyword.patch || true
+          echo "✅ 05 applied"
+          patch -p1 < 06.typedefs-gnu23-workaround.patch || true
+          echo "✅ 06 applied"
+          patch -p1 < 07.build-as-gnu23.patch || true
+          echo "✅ 07 applied"
+          
+          # ADDITIONAL CONFIGS
           CONFIG_FILE="./arch/arm64/configs/${{ env.DEFCONFIG_NAME }}"          
           [ -f "$CONFIG_FILE" ] || { echo "defconfig not found"; exit 1; }
           [ -n "$(tail -c1 "$CONFIG_FILE")" ] && echo >> "$CONFIG_FILE"
@@ -180,7 +208,7 @@ jobs:
           set_cfg CONFIG_TMPFS_POSIX_ACL=y
           set_cfg CONFIG_LOCALVERSION=-super.kernel
           set_cfg CONFIG_LOCALVERSION_AUTO=y
-          echo "✅ Configs applied"         
+          echo "✅ Configs applied"
           
       - name: 🚀 Build Process
         uses: ./.github/workflows/build-process

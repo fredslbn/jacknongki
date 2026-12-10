@@ -1,0 +1,42 @@
+From f83967bcbe00d19a8aa4e01dd1baf81fbb39b2de Mon Sep 17 00:00:00 2001
+From: backslashxx <118538522+backslashxx@users.noreply.github.com>
+Date: Thu, 15 Oct 2026 18:03:12 +0800
+Subject: [PATCH] typedefs: gnu23 workaround
+
+Signed-off-by: backslashxx <118538522+backslashxx@users.noreply.github.com>
+---
+ include/linux/stddef.h | 2 ++
+ include/linux/types.h  | 2 ++
+ 2 files changed, 4 insertions(+)
+
+diff --git a/include/linux/stddef.h b/include/linux/stddef.h
+index 998a4ba28eba..60415d617005 100644
+--- a/include/linux/stddef.h
++++ b/include/linux/stddef.h
+@@ -7,10 +7,12 @@
+ #undef NULL
+ #define NULL ((void *)0)
+ 
++#if defined(__STDC_VERSION__) && (__STDC_VERSION__ < 202311L)
+ enum {
+ 	false	= 0,
+ 	true	= 1
+ };
++#endif
+ 
+ #undef offsetof
+ #ifdef __compiler_offsetof
+diff --git a/include/linux/types.h b/include/linux/types.h
+index 0e065336bbde..6d85c7c6bcac 100644
+--- a/include/linux/types.h
++++ b/include/linux/types.h
+@@ -27,7 +27,9 @@ typedef __kernel_timer_t	timer_t;
+ typedef __kernel_clockid_t	clockid_t;
+ typedef __kernel_mqd_t		mqd_t;
+ 
++#if defined(__STDC_VERSION__) && (__STDC_VERSION__ < 202311L)
+ typedef _Bool			bool;
++#endif
+ 
+ typedef __kernel_uid32_t	uid_t;
+ typedef __kernel_gid32_t	gid_t;

@@ -1,0 +1,72 @@
+From 71e1846cef339b2e396198ae18367cfd666a7a2d Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Christian=20G=C3=B6ttsche?= <cgzones@googlemail.com>
+Date: Fri, 2 Jun 2023 15:35:10 +0200
+Subject: [PATCH] BACKPORT: selinux: avoid bool as identifier name
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Avoid using the identifier `bool` to improve support with future C
+standards.  C23 is about to make `bool` a predefined macro (see N2654).
+
+Signed-off-by: Christian Göttsche <cgzones@googlemail.com>
+Signed-off-by: Paul Moore <paul@paul-moore.com>
+Signed-off-by: Vedraj Gawas <gawasvedraj@gmail.com>
+---
+ security/selinux/ss/conditional.c | 8 ++++----
+ security/selinux/ss/conditional.h | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/security/selinux/ss/conditional.c b/security/selinux/ss/conditional.c
+index 70c378ee1a2f..5d7255cda1be 100644
+--- a/security/selinux/ss/conditional.c
++++ b/security/selinux/ss/conditional.c
+@@ -34,7 +34,7 @@ static int cond_evaluate_expr(struct policydb *p, struct cond_expr *expr)
+ 			if (sp == (COND_EXPR_MAXDEPTH - 1))
+ 				return -1;
+ 			sp++;
+-			s[sp] = p->bool_val_to_struct[cur->bool - 1]->state;
++			s[sp] = p->bool_val_to_struct[cur->boolean - 1]->state;
+ 			break;
+ 		case COND_NOT:
+ 			if (sp < 0)
+@@ -385,7 +385,7 @@ static int expr_isvalid(struct policydb *p, struct cond_expr *expr)
+ 		return 0;
+ 	}
+ 
+-	if (expr->bool > p->p_bools.nprim) {
++	if (expr->boolean > p->p_bools.nprim) {
+ 		pr_err("SELinux: conditional expressions uses unknown bool.\n");
+ 		return 0;
+ 	}
+@@ -419,7 +419,7 @@ static int cond_read_node(struct policydb *p, struct cond_node *node, void *fp)
+ 			goto err;
+ 
+ 		expr->expr_type = le32_to_cpu(buf[0]);
+-		expr->bool = le32_to_cpu(buf[1]);
++		expr->boolean = le32_to_cpu(buf[1]);
+ 
+ 		if (!expr_isvalid(p, expr)) {
+ 			rc = -EINVAL;
+@@ -570,7 +570,7 @@ static int cond_write_node(struct policydb *p, struct cond_node *node,
+ 
+ 	for (cur_expr = node->expr; cur_expr != NULL; cur_expr = cur_expr->next) {
+ 		buf[0] = cpu_to_le32(cur_expr->expr_type);
+-		buf[1] = cpu_to_le32(cur_expr->bool);
++		buf[1] = cpu_to_le32(cur_expr->boolean);
+ 		rc = put_entry(buf, sizeof(u32), 2, fp);
+ 		if (rc)
+ 			return rc;
+diff --git a/security/selinux/ss/conditional.h b/security/selinux/ss/conditional.h
+index ec846e45904c..fea3bd7bd487 100644
+--- a/security/selinux/ss/conditional.h
++++ b/security/selinux/ss/conditional.h
+@@ -29,7 +29,7 @@ struct cond_expr {
+ #define COND_NEQ	7 /* bool != bool */
+ #define COND_LAST	COND_NEQ
+ 	__u32 expr_type;
+-	__u32 bool;
++	__u32 boolean;
+ 	struct cond_expr *next;
+ };
+ 
