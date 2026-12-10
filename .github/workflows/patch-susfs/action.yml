@@ -83,8 +83,8 @@ runs:
           
           ### FREDS MODIF
           # Check SuSFS
-          if grep -q "CONFIG_KSU_SUSFS_SUS_PATH" "fs/namei.c"; then
-              if [[ "${{ env.KERNEL_SOURCE }}" == *wtflol123* ]]; then              
+          if grep -q "CONFIG_KSU_SUSFS_SUS_PATH_MOUNT" "fs/namei.c"; then
+              if [[ "${{ env.KERNEL_SOURCE }}" == *entahlah* ]]; then              
                   patch -p1 < <(curl -sL "https://raw.githubusercontent.com/midori01/gki_ksu_workflow/refs/heads/main/.github/patches/55_try_umount_for_susfs.patch") || true
                   echo "[+] Kernel source already has SUSFS patch, only need try_umount patch, and applied now."               
               else                        
@@ -196,7 +196,14 @@ runs:
                     done                   
                     echo "[+] Renote 9 Pro SuSFS Patch completed."                
                                                    
-                 elif [[ "${{ env.DEVICE_CODENAME }}" == "Veux" ]]; then                    
+                 elif [[ "${{ env.DEVICE_CODENAME }}" == "Veux" ]]; then
+                    echo "📦 patching susfs.c susfs.h and susfs_def.h"
+                    cp /tmp/Patches/Patch/susfs_c1.patch ./
+                    cp /tmp/Patches/Patch/susfs_h1.patch ./
+                    cp /tmp/Patches/Patch/susfs_def_h1.patch ./
+                    patch -p1 < susfs_c1.patch || true
+                    patch -p1 < susfs_h1.patch || true
+                    patch -p1 < susfs_def_h1.patch || true
                     
                     echo "🔍 Verifying files..."
                     for f in fs/susfs.c include/linux/susfs.h include/linux/susfs_def.h; do

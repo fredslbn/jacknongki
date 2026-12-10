@@ -7,10 +7,9 @@ KSU_FOLDER=("drivers/kernelsu" "KernelSU" "KernelSU-Next")
 
 KSU_CLEAN_FILES=("")
 
-# exclude kernel/sys.c fs/proc/cmdline.c
 SUSFS_CLEAN_FILES=("")
 
-SUSFS_REMAIN_CLEAN_FILES=("")
+SUSFS_REMAIN_CLEAN_FILES=("fs/susfs.c" "fs/sus_su.c" "include/linux/susfs.h" "include/linux/susfs_def.h")
 
 # Removal of KernelSU
 
