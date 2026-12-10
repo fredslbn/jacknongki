@@ -196,6 +196,14 @@ runs:
                     done                   
                     echo "[+] Renote 9 Pro SuSFS Patch completed."                
                                                    
+                 if [[ "${{ env.DEVICE_CODENAME }}" == "Veux" ]]; then                    
+                    
+                    echo "🔍 Verifying files..."
+                    for f in fs/susfs.c include/linux/susfs.h include/linux/susfs_def.h; do
+                       if [ -f "$f" ]; then echo "✔ Found: $f"; else echo "❌ Missing: $f"; fi
+                    done                             
+                    echo "[+] Renote 11 Pro 5G SuSFS Patch completed."
+                 
                  ## GKI 6.6
                  elif [[ "${{ env.GKI_KERNEL_BRANCH }}" == "6.6" ]]; then                 
                     # Clone SUSFS4KSU for kernel patches only (not KSU integration)
