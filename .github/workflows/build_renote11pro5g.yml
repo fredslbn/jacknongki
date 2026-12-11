@@ -9,7 +9,7 @@ env:
   DEVICE_NAME : "renote_11pro5g"
   DEVICE_CODENAME : "Veux"
 
-  CUSTOM_CMDS : "CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi-"
+  CUSTOM_CMDS : "CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi-"
   # CUSTOM_CMDS : "CLANG_TRIPLE=aarch64-linux-gnu-"
   
   # EXTRA_CMDS : "LD=ld.lld -S LLVM=1 LLVM_IAS=0"
@@ -73,7 +73,7 @@ env:
   KERNEL_TYPE : "" # 4.19 4.14 5.4 only for manual patching
   GETPRIORITY_NON_GKI2 : true
   
-  SUSFS_ENABLE : true
+  SUSFS_ENABLE : false
   SUSFS_FIXED : true
 
   AK3_SOURCE : ""
