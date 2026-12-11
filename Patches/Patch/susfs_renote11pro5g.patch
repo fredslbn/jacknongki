@@ -631,7 +631,7 @@ index 7955b6533..8ea129add 100644
  
  	if (res < 0)
  		return res;
-@@ -172,6 +206,116 @@ int mnt_get_count(struct mount *mnt)
+@@ -183,6 +218,116 @@ int mnt_get_count(struct mount *mnt)
  #endif
  }
  
@@ -748,7 +748,7 @@ index 7955b6533..8ea129add 100644
  static struct mount *alloc_vfsmnt(const char *name)
  {
  	struct mount *mnt = kmem_cache_zalloc(mnt_cache, GFP_KERNEL);
-@@ -612,6 +756,18 @@ struct mount *__lookup_mnt(struct vfsmount *mnt, struct dentry *dentry)
+@@ -620,6 +765,18 @@ struct mount *__lookup_mnt(struct vfsmount *mnt, struct dentry *dentry)
  	struct hlist_head *head = m_hash(mnt, dentry);
  	struct mount *p;
  
@@ -830,7 +830,7 @@ index 7955b6533..8ea129add 100644
  	if (!mnt)
  		return ERR_PTR(-ENOMEM);
  
-@@ -1060,6 +1263,11 @@ static struct mount *clone_mnt(struct mount *old, struct dentry *root,
+@@ -1060,6 +1273,11 @@ static struct mount *clone_mnt(struct mount *old, struct dentry *root,
  	mnt->mnt.mnt_flags = old->mnt.mnt_flags;
  	mnt->mnt.mnt_flags &= ~(MNT_WRITE_HOLD|MNT_MARKED|MNT_INTERNAL);
  
@@ -852,7 +852,7 @@ index 7955b6533..8ea129add 100644
  	new = copy_tree(old, old->mnt.mnt_root, copy_flags);
  	if (IS_ERR(new)) {
  		namespace_unlock();
-@@ -4203,3 +4285,44 @@ const struct proc_ns_operations mntns_operations = {
+@@ -4202,3 +4285,44 @@ const struct proc_ns_operations mntns_operations = {
  	.install	= mntns_install,
  	.owner		= mntns_owner,
  };
