@@ -208,7 +208,7 @@ jobs:
           echo "CONFIG_TCP_CONG_BBR=y" >> "$CONFIG_FILE"
           echo "CONFIG_TCP_CONG_BBR3=y" >> "$CONFIG_FILE"
           echo "CONFIG_DEFAULT_BBR3=y" >> "$CONFIG_FILE"
-          echo "CONFIG_FGETPRIORITY=y" >> "$CONFIG_FILE"          
+          echo "CONFIG_FGETPRIORITY=y" >> "$CONFIG_FILE"
           echo "✅ Configs applied"
 
       - name: 🚀 Build Process
