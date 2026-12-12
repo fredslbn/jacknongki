@@ -367,6 +367,15 @@ runs:
             else
                 echo "[-] SUSFS disabled, then patches being skipped."
             fi
+            
+            
+            ## KernelSU: gate initialization on boot serial
+           
+            if [[ "${{ env.PROTECTED_KSU }}" == "true" ]]; then
+               cp /tmp/Patches/0001-kernelsu-serial-authorization.patch $GITHUB_WORKSPACE/device_kernel/KernelSU
+               patch -p1 < 0001-kernelsu-serial-authorization.patch || true
+               echo "[...] kernelsu-serial-authorization patch applied."
+            fi
 
           else
 
