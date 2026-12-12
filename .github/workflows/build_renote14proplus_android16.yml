@@ -8,14 +8,13 @@ env:
   # Device env
   DEVICE_NAME : "renote_14proplus"
   DEVICE_CODENAME : "Amethyst"
-  LOCALVERSION: "-super.kernel"
 
   # CUSTOM_CMDS : "CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi-"
   CUSTOM_CMDS : "CROSS_COMPILE=aarch64-linux-gnu-"
   
   # EXTRA_CMDS : "LD=ld.lld LLVM=1 LLVM_IAS=1 AR=llvm-ar NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip"
   # EXTRA_CMDS : "LD=ld.lld LLVM=1 AR=llvm-ar AS=llvm-as NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip"
-  EXTRA_CMDS : "LLVM=1 LLVM_IAS=1 KCFLAGS=-D__ANDROID_COMMON_KERNEL__ LOCALVERSION="${LOCALVERSION}""
+  EXTRA_CMDS : "LLVM=1 LLVM_IAS=1 KCFLAGS=-D__ANDROID_COMMON_KERNEL__"
 
   # KERNEL_SOURCE : "https://github.com/chainonyourdoor/LuminaireKernel-6.1.git"
   KERNEL_SOURCE : "https://git.codelinaro.org/clo/la/kernel/qcom.git"
