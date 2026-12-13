@@ -177,6 +177,10 @@ jobs:
           patch -p1 < <(curl -sL "https://raw.githubusercontent.com/fredslbn/Patches/refs/heads/main/GKI/6.1/gki_selinux_policydb_write.patch") || true
           echo "✅ Policydb patch applied"
           
+          cp /tmp/Patches/Patch/amethyst/Revert-drm-Add-valid+clones-check.patch ./
+          patch -p1 < Revert-drm-Add-valid+clones-check.patch || true
+          echo "[+] Revert-drm-Add-valid patch applied"
+          
           # rm -f android/abi_gki_protected_exports_* || true
           sed -i 's/ -dirty//g' scripts/setlocalversion || true
           # sed -i '/bad_version:/,/return 0;/s/return 0;/return 1;/' kernel/module/version.c || true
