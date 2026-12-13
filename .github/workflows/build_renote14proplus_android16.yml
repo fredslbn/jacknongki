@@ -18,7 +18,7 @@ env:
 
   # KERNEL_SOURCE : "https://github.com/chainonyourdoor/LuminaireKernel-6.1.git"
   KERNEL_SOURCE : "https://git.codelinaro.org/clo/la/kernel/qcom.git"
-  KERNEL_BRANCH : "kernel.lnx.6.1.r32-rel"
+  KERNEL_BRANCH : "kernel.lnx.6.1.r23-rel"
   
   # KERNEL_SOURCE : "https://github.com/frstprjkt/valeryn_xiaomi_sm6115.git"
   # KERNEL_BRANCH : "android16"
@@ -178,6 +178,10 @@ jobs:
           patch -p1 < <(curl -sL "https://raw.githubusercontent.com/fredslbn/Patches/refs/heads/main/GKI/6.1/gki_selinux_policydb_write.patch") || true
           echo "✅ Policydb patch applied"
           
+          cp /tmp/Patches/Patch/amethyst/Revert-drm-Add-valid+clones-check.patch ./
+          patch -p1 < Revert-drm-Add-valid+clones-check.patch || true
+          echo "[+] Revert-drm-Add-valid patch applied"                    
+          
           # rm -f android/abi_gki_protected_exports_* || true
           sed -i 's/ -dirty//g' scripts/setlocalversion || true
           # sed -i '/bad_version:/,/return 0;/s/return 0;/return 1;/' kernel/module/version.c || true
@@ -201,9 +205,9 @@ jobs:
           echo "CONFIG_LOCALVERSION=-super.kernel" >> "$CONFIG_FILE"
           echo "CONFIG_LOCALVERSION_AUTO=y" >> "$CONFIG_FILE"
           echo "CONFIG_KSU_DISABLE_32BIT_HOOKS=y" >> "$CONFIG_FILE"
-          # echo "CONFIG_LTO=y" >> "$CONFIG_FILE"
-          # echo "CONFIG_LTO_CLANG=y" >> "$CONFIG_FILE"
-          # echo "CONFIG_LTO_CLANG_THIN=y" >> "$CONFIG_FILE"
+          echo "CONFIG_LTO=y" >> "$CONFIG_FILE"
+          echo "CONFIG_LTO_CLANG=y" >> "$CONFIG_FILE"
+          echo "CONFIG_LTO_CLANG_THIN=y" >> "$CONFIG_FILE"
           echo "CONFIG_MODULE_SIG_PROTECT=n" >> "$CONFIG_FILE"
           echo "CONFIG_DEBUG_KERNEL=n" >> "$CONFIG_FILE"
           echo "CONFIG_DEBUG_FS=n" >> "$CONFIG_FILE"

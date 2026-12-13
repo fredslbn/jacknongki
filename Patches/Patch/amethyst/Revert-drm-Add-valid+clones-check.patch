@@ -1,0 +1,98 @@
+From bc1213e37565774cdd9876587cab89f3b633ca3e Mon Sep 17 00:00:00 2001
+From: chickendrop89 <chickendrop89@gmail.com>
+Date: Mon, 13 Jul 2026 23:09:29 +0200
+Subject: [PATCH] Revert "drm: Add valid clones check"
+
+* Makes the display violently flicker
+
+>>>
+07-13 21:52:06.270  1662  1862 D SDM     : HWDeviceDRM::SetupConcurrentWriteback: Tear down the Concurrent Writeback topology
+07-13 21:52:06.286  4912  9682 I SignInPerformer-0: (REDACTED) Handling request [%s], isFirstPartyCaller [%s]
+07-13 21:52:06.287  1838  1838 E SurfaceFlinger: trackPendingFrame: Invalid present fence
+07-13 21:52:06.288  1662  1862 E SDM     : DRMAtomicReq::Commit: drmModeAtomicCommit failed with error 22 (Invalid argument). crtc=141
+07-13 21:52:06.288  1662  1862 E SDM     : HWDeviceDRM::AtomicCommit: AtomicCommit failed with error -22 crtc 141
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: HWLayers Stack: layer_count: 4, app_layer_count: 7, gpu_target_index: 7
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: LayerStackFlags = 0x2105346,  blend_cs = {primaries = 1, transfer = 1}
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: left_frame_roi: x = 0, y = 0, w = 1220, h = 2712
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: right_frame_roi: x = 0, y = 0, w = 0 h = 0
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: ========================= HW_layer: 0 =========================
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: src_width = 1280, src_height = 2720, src_format = 12, src_LayerBufferFlags = 0x0
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: pipe = left_pipe, pipe_id = 120, z_order = 0, flags = 0x1
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: src_rect: x = 0, y = 0, w = 1220, h = 2712
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: dst_rect: x = 0, y = 0, w = 1220, h = 2712
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: excl_rect: left = 0, top = 0, right = 0, bottom = 0
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: ========================= HW_layer: 1 =========================
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: src_width = 1280, src_height = 2720, src_format = 12, src_LayerBufferFlags = 0x0
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: pipe = left_pipe, pipe_id = 116, z_order = 1, flags = 0x0
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: src_rect: x = 0, y = 0, w = 1220, h = 2712
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: dst_rect: x = 0, y = 0, w = 1220, h = 2712
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: excl_rect: left = 0, top = 0, right = 0, bottom = 0
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: ========================= HW_layer: 2 =========================
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: src_width = 1280, src_height = 112, src_format = 12, src_LayerBufferFlags = 0x0
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: pipe = left_pipe, pipe_id = 112, z_order = 2, flags = 0x0
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: src_rect: x = 0, y = 0, w = 1220, h = 104
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: dst_rect: x = 0, y = 0, w = 1220, h = 104
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: excl_rect: left = 0, top = 0, right = 0, bottom = 0
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: ========================= HW_layer: 3 =========================
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: src_width = 1280, src_height = 96, src_format = 12, src_LayerBufferFlags = 0x0
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: pipe = left_pipe, pipe_id = 76, z_order = 3, flags = 0x0
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: src_rect: x = 0, y = 0, w = 1220, h = 84
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: dst_rect: x = 0, y = 2628, w = 1220, h = 84
+07-13 21:52:06.288  1662  1862 I SDM     : HWDeviceDRM::DumpHWLayers: excl_rect: left = 0, top = 0, right = 0, bottom = 0
+07-13 21:52:06.288  1662  1862 E SDM     : DisplayBase::PerformCommit: COMMIT failed: 11
+07-13 21:52:06.288  1662  1862 E SDM     : DisplayBase::PerformHwCommit: Commit IOCTL failed 11
+07-13 21:52:06.288  1662  1862 I SDM     : DisplayBase::PerformHwCommit: Triggering flush to release fences
+07-13 21:52:06.289  1662  1862 I SDM     : HWDeviceDRM::NullCommit: Null commit succeeded crtc=141
+<<<
+
+This reverts commit ffb55ddf26850a8af666d9c04086ad9b34b6a8a4.
+---
+ drivers/gpu/drm/drm_atomic_helper.c | 28 ----------------------------
+ 1 file changed, 28 deletions(-)
+
+diff --git a/drivers/gpu/drm/drm_atomic_helper.c b/drivers/gpu/drm/drm_atomic_helper.c
+index e737e45a3a702..66d223c2d9ab9 100644
+--- a/drivers/gpu/drm/drm_atomic_helper.c
++++ b/drivers/gpu/drm/drm_atomic_helper.c
+@@ -573,30 +573,6 @@ mode_valid(struct drm_atomic_state *state)
+ 	return 0;
+ }
+ 
+-static int drm_atomic_check_valid_clones(struct drm_atomic_state *state,
+-					 struct drm_crtc *crtc)
+-{
+-	struct drm_encoder *drm_enc;
+-	struct drm_crtc_state *crtc_state = drm_atomic_get_new_crtc_state(state,
+-									  crtc);
+-
+-	drm_for_each_encoder_mask(drm_enc, crtc->dev, crtc_state->encoder_mask) {
+-		if (!drm_enc->possible_clones) {
+-			DRM_DEBUG("enc%d possible_clones is 0\n", drm_enc->base.id);
+-			continue;
+-		}
+-
+-		if ((crtc_state->encoder_mask & drm_enc->possible_clones) !=
+-		    crtc_state->encoder_mask) {
+-			DRM_DEBUG("crtc%d failed valid clone check for mask 0x%x\n",
+-				  crtc->base.id, crtc_state->encoder_mask);
+-			return -EINVAL;
+-		}
+-	}
+-
+-	return 0;
+-}
+-
+ /**
+  * drm_atomic_helper_check_modeset - validate state object for modeset changes
+  * @dev: DRM device
+@@ -768,10 +744,6 @@ drm_atomic_helper_check_modeset(struct drm_device *dev,
+ 		ret = drm_atomic_add_affected_planes(state, crtc);
+ 		if (ret != 0)
+ 			return ret;
+-
+-		ret = drm_atomic_check_valid_clones(state, crtc);
+-		if (ret != 0)
+-			return ret;
+ 	}
+ 
+ 	/*
