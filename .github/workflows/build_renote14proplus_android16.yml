@@ -10,7 +10,7 @@ env:
   DEVICE_CODENAME : "Amethyst"
 
   # CUSTOM_CMDS : "CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi-"
-  CUSTOM_CMDS : "CROSS_COMPILE=aarch64-linux-gnu-"
+  # CUSTOM_CMDS : "CROSS_COMPILE=aarch64-linux-gnu-"
   
   # EXTRA_CMDS : "LD=ld.lld LLVM=1 LLVM_IAS=1 AR=llvm-ar NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip"
   # EXTRA_CMDS : "LD=ld.lld LLVM=1 AR=llvm-ar AS=llvm-as NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip"
@@ -18,7 +18,7 @@ env:
 
   # KERNEL_SOURCE : "https://github.com/chainonyourdoor/LuminaireKernel-6.1.git"
   KERNEL_SOURCE : "https://git.codelinaro.org/clo/la/kernel/qcom.git"
-  KERNEL_BRANCH : "kernel.lnx.6.1.r23-rel"
+  KERNEL_BRANCH : "kernel.lnx.6.1.r32-rel"
   
   # KERNEL_SOURCE : "https://github.com/frstprjkt/valeryn_xiaomi_sm6115.git"
   # KERNEL_BRANCH : "android16"
@@ -199,16 +199,16 @@ jobs:
           CONFIG_FILE="arch/arm64/configs/${{ env.DEFCONFIG_NAME }}"                  
           
           echo "CONFIG_LOCALVERSION=-super.kernel" >> "$CONFIG_FILE"
-          echo "CONFIG_LOCALVERSION_AUTO=n" >> "$CONFIG_FILE"
+          echo "CONFIG_LOCALVERSION_AUTO=y" >> "$CONFIG_FILE"
           echo "CONFIG_KSU_DISABLE_32BIT_HOOKS=y" >> "$CONFIG_FILE"
-          echo "CONFIG_LTO=y" >> "$CONFIG_FILE"
-          echo "CONFIG_LTO_CLANG=y" >> "$CONFIG_FILE"
-          echo "CONFIG_LTO_CLANG_THIN=y" >> "$CONFIG_FILE"
+          # echo "CONFIG_LTO=y" >> "$CONFIG_FILE"
+          # echo "CONFIG_LTO_CLANG=y" >> "$CONFIG_FILE"
+          # echo "CONFIG_LTO_CLANG_THIN=y" >> "$CONFIG_FILE"
           echo "CONFIG_MODULE_SIG_PROTECT=n" >> "$CONFIG_FILE"
           echo "CONFIG_DEBUG_KERNEL=n" >> "$CONFIG_FILE"
           echo "CONFIG_DEBUG_FS=n" >> "$CONFIG_FILE"
-          # echo "CONFIG_HZ_300=y" >> "$CONFIG_FILE"
-          # echo "CONFIG_HZ=300" >> "$CONFIG_FILE"
+          echo "CONFIG_HZ_300=y" >> "$CONFIG_FILE"
+          echo "CONFIG_HZ=300" >> "$CONFIG_FILE"
           echo "CONFIG_TCP_CONG_ADVANCED=y" >> "$CONFIG_FILE"
           echo "CONFIG_TCP_CONG_BIC=n" >> "$CONFIG_FILE"
           echo "CONFIG_TCP_CONG_WESTWOOD=y" >> "$CONFIG_FILE"
