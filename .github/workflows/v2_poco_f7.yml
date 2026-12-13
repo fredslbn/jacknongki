@@ -9,7 +9,7 @@ env:
   DEVICE_NAME : "poco_f7"
   DEVICE_CODENAME : "Onyx"
 
-  CUSTOM_CMDS : "CROSS_COMPILE=aarch64-linux-gnu-"
+  # CUSTOM_CMDS : "CROSS_COMPILE=aarch64-linux-gnu-"
   # CUSTOM_CMDS : "CROSS_COMPILE=aarch64-linux-gnu- CLANG_TRIPLE=aarch64-linux-gnu-"
   
   EXTRA_CMDS : "LLVM=1 LLVM_IAS=1 KCFLAGS=-D__ANDROID_COMMON_KERNEL__"
@@ -195,10 +195,12 @@ jobs:
           # echo 'KBUILD_CFLAGS += -Wno-unused-function' >> ./Makefile
           # echo "✅ Custom Makefile line added successfully"
           
+          scripts/config --file out/.config --set-str LOCALVERSION "-android15-8-super.kernel"
+          
           CONFIG_FILE="arch/arm64/configs/${{ env.DEFCONFIG_NAME }}"                  
           
-          echo "CONFIG_LOCALVERSION=-super.kernel" >> "$CONFIG_FILE"
-          echo "CONFIG_LOCALVERSION_AUTO=n" >> "$CONFIG_FILE"
+          # echo "CONFIG_LOCALVERSION=-super.kernel" >> "$CONFIG_FILE"
+          # echo "CONFIG_LOCALVERSION_AUTO=n" >> "$CONFIG_FILE"
           echo "CONFIG_KSU_DISABLE_32BIT_HOOKS=y" >> "$CONFIG_FILE"
           echo "CONFIG_LTO=y" >> "$CONFIG_FILE"
           echo "CONFIG_LTO_CLANG=y" >> "$CONFIG_FILE"

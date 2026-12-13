@@ -18,7 +18,7 @@ env:
 
   # KERNEL_SOURCE : "https://github.com/chainonyourdoor/LuminaireKernel-6.1.git"
   KERNEL_SOURCE : "https://git.codelinaro.org/clo/la/kernel/qcom.git"
-  KERNEL_BRANCH : "kernel.lnx.6.1.r23-rel"
+  KERNEL_BRANCH : "kernel.lnx.6.1.r31-rel"
   
   # KERNEL_SOURCE : "https://github.com/frstprjkt/valeryn_xiaomi_sm6115.git"
   # KERNEL_BRANCH : "android16"
@@ -200,10 +200,12 @@ jobs:
           # echo 'KBUILD_CFLAGS += -Wno-unused-function' >> ./Makefile
           # echo "✅ Custom Makefile line added successfully"
                     
+          scripts/config --file out/.config --set-str LOCALVERSION "-android14-11-super.kernel"
+          
           CONFIG_FILE="arch/arm64/configs/${{ env.DEFCONFIG_NAME }}"                  
           
-          echo "CONFIG_LOCALVERSION=-super.kernel" >> "$CONFIG_FILE"
-          echo "CONFIG_LOCALVERSION_AUTO=y" >> "$CONFIG_FILE"
+          # echo "CONFIG_LOCALVERSION=-super.kernel" >> "$CONFIG_FILE"
+          # echo "CONFIG_LOCALVERSION_AUTO=y" >> "$CONFIG_FILE"
           echo "CONFIG_KSU_DISABLE_32BIT_HOOKS=y" >> "$CONFIG_FILE"
           echo "CONFIG_LTO=y" >> "$CONFIG_FILE"
           echo "CONFIG_LTO_CLANG=y" >> "$CONFIG_FILE"
