@@ -180,12 +180,16 @@ jobs:
           
           cp /tmp/Patches/Patch/amethyst/Revert-drm-Add-valid+clones-check.patch ./
           patch -p1 < Revert-drm-Add-valid+clones-check.patch || true
-          echo "[+] Revert-drm-Add-valid patch applied"                    
+          echo "[+] Revert-drm-Add-valid patch applied"
           
           # rm -f android/abi_gki_protected_exports_* || true
           sed -i 's/ -dirty//g' scripts/setlocalversion || true
           # sed -i '/bad_version:/,/return 0;/s/return 0;/return 1;/' kernel/module/version.c || true
           # sed -i '/same_magic(/,/return strcmp/s/return strcmp(amagic, bmagic) == 0;/return 1;/' kernel/module/version.c || true
+          
+          cp /tmp/Patches/Patch/amethyst/Hardcode-localversion.patch ./
+          patch -p1 < Hardcode-localversion.patch || true
+          echo "[+] Locaversion name applied"
 
           sed -i '/^DEFCONFIG=gki_defconfig/d' build.config.gki
           sed -i '$a\DEFCONFIG=${{ env.DEFCONFIG_NAME }}' build.config.gki
@@ -200,8 +204,6 @@ jobs:
           # echo 'KBUILD_CFLAGS += -Wno-unused-function' >> ./Makefile
           # echo "✅ Custom Makefile line added successfully"
                     
-          scripts/config --file out/.config --set-str LOCALVERSION "-android14-11-super.kernel"
-          
           CONFIG_FILE="arch/arm64/configs/${{ env.DEFCONFIG_NAME }}"                  
           
           # echo "CONFIG_LOCALVERSION=-super.kernel" >> "$CONFIG_FILE"
