@@ -22,7 +22,7 @@ index 887de7ee4c39..fed8831ca8fb 100755
  fi
  
  # CONFIG_LOCALVERSION and LOCALVERSION (if set)
--res="${res}-kinesis-omega-bpf${LOCALVERSION}"
+-res="${res}${CONFIG_LOCALVERSION}${LOCALVERSION}"
 +res="${res}-super.kernel${LOCALVERSION}"
  
  # scm version string if not at a tagged commit

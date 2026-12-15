@@ -146,7 +146,7 @@ jobs:
           # LOCALVERSION
           cp /tmp/Patches/Patch/joyuse/Hardcode-localversion.patch ./
           patch -p1 < Hardcode-localversion.patch || true
-          echo "[+] Locaversion name applied"
+          echo "[+] Localversion name applied"
                                         
           CONFIG_FILE="./arch/arm64/configs/${{ env.DEFCONFIG_NAME }}"          
           sed -i '/^CONFIG_HZ_250=y/d' "$CONFIG_FILE"
@@ -155,7 +155,7 @@ jobs:
           echo "CONFIG_HZ=300" >> "$CONFIG_FILE"
           echo "CONFIG_FGETPRIORITY=y" >> "$CONFIG_FILE"
           echo "CONFIG_DEBUG_KERNEL=n" >> "$CONFIG_FILE"
-          echo "CONFIG_DEBUG_FS=n" >> "$CONFIG_FILE"               
+          echo "CONFIG_DEBUG_FS=n" >> "$CONFIG_FILE"
           echo "✅ Configs applied"
           
           # set_cfg CONFIG_NO_ERROR_ON_MISMATCH=y
