@@ -19,7 +19,7 @@ env:
   KERNEL_SOURCE : "https://github.com/chainonyourdoor/LuminaireKernel-6.1.git"
   # KERNEL_SOURCE : "https://git.codelinaro.org/clo/la/kernel/qcom.git"
   # KERNEL_BRANCH : "kernel.lnx.6.1.r31-rel"
-  KERNEL_BRANCH : "android14-11"
+  KERNEL_BRANCH : "android14-6.1"
   
   # KERNEL_SOURCE : "https://github.com/frstprjkt/valeryn_xiaomi_sm6115.git"
   # KERNEL_BRANCH : "android16"
