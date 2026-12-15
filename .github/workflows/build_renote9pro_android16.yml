@@ -155,9 +155,7 @@ jobs:
           echo "CONFIG_HZ=300" >> "$CONFIG_FILE"
           echo "CONFIG_FGETPRIORITY=y" >> "$CONFIG_FILE"
           echo "CONFIG_DEBUG_KERNEL=n" >> "$CONFIG_FILE"
-          echo "CONFIG_DEBUG_FS=n" >> "$CONFIG_FILE"
-          echo "CONFIG_LOCALVERSION=-super.kernel" >> "$CONFIG_FILE"
-          echo "CONFIG_LOCALVERSION_AUTO=n" >> "$CONFIG_FILE"                    
+          echo "CONFIG_DEBUG_FS=n" >> "$CONFIG_FILE"               
           echo "✅ Configs applied"
           
           # set_cfg CONFIG_NO_ERROR_ON_MISMATCH=y
