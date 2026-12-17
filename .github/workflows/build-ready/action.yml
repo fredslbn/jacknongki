@@ -369,11 +369,8 @@ runs:
             fi
             
             
-               if [[ "${{ env.USERNAME_PROTECTED_KSU }}" == "erick" ]]; then
-                  cp /tmp/Patches/Patch/user/erick.patch $GITHUB_WORKSPACE/device_kernel/KernelSU
-                  patch -p1 < erick.patch || true
-                  echo "✅ erick authorized."
-               elif [[ "${{ env.USERNAME_PROTECTED_KSU }}" == "ilham" ]]; then
+               
+               if [[ "${{ env.USERNAME_PROTECTED_KSU }}" == "ilham" ]]; then
                   cp /tmp/Patches/Patch/user/ilham.patch $GITHUB_WORKSPACE/device_kernel/KernelSU
                   patch -p1 < ilham.patch || true
                   echo "✅ ilham authorized."
