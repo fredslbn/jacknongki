@@ -70,7 +70,7 @@ env:
   KERNEL_TYPE : "" # 4.19 4.14 5.4 only for manual patching
   GETPRIORITY_NON_GKI2 : true
   PROTECTED_KSU : true
-  USERNAME_PROTECTED_KSU : "erick'
+  USERNAME_PROTECTED_KSU : "erick"
   
   SUSFS_ENABLE : true
   SUSFS_FIXED : true
