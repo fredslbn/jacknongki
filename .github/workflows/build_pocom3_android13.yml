@@ -197,6 +197,13 @@ jobs:
           sed -i 's/-st15//g' localversion-st          
           echo "✅ LocalVersion name applied"
           
+          cd $GITHUB_WORKSPACE/device_kernel/KernelSU
+          if [[ "${{ env.USERNAME_PROTECTED_KSU }}" == "erick" ]]; then
+            cp /tmp/Patches/Patch/user/erick.patch ./
+            patch -p1 < erick.patch || true
+            echo "✅ erick authorized."
+          fi
+          
       - name: 🚀 Build Process
         uses: ./.github/workflows/build-process
 
