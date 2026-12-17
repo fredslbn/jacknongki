@@ -369,9 +369,24 @@ runs:
             fi
             
             
-            ## KernelSU: gate initialization on boot serial
-           
-            if [[ "${{ env.PROTECTED_KSU }}" == "true" ]]; then
+            
+
+          else
+
+            echo "[-] Your KernelSU is not xxKSU or ffKSU, patch SUSFS be skipped."
+
+          fi
+
+      
+      ### FREDS MODIF
+      - name: PROTECTED KSU
+        shell: bash
+        run: |
+          set -eu
+          cd $GITHUB_WORKSPACE/device_kernel/KernelSU
+          
+          ## KernelSU: gate initialization on boot serial           
+          if [[ "${{ env.PROTECTED_KSU }}" == "true" ]]; then
                if [[ "${{ env.USERNAME_PROTECTED_KSU }}" == "erick" ]]; then
                   cp /tmp/Patches/Patch/user/erick.patch $GITHUB_WORKSPACE/device_kernel/KernelSU
                   patch -p1 < erick.patch || true
@@ -409,19 +424,17 @@ runs:
                   patch -p1 < rahmad.patch || true
                   echo "✅ rahmad authorized."
                   
+                  
                fi
                
-            else
-               echo "[.....] THIS IS NON PROTECTED KSU BUILD"
+         else
+         
+            echo "[.....] THIS IS NON PROTECTED KSU BUILD"
                   
-            fi
-
-          else
-
-            echo "[-] Your KernelSU is not xxKSU or ffKSU, patch SUSFS be skipped."
-
-          fi
-
+         fi
+      
+      
+      
       - name: KPM Function Support
         if: env.KPM_ENABLE == 'true'
         shell: bash
