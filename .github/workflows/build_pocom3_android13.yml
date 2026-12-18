@@ -197,6 +197,7 @@ jobs:
           sed -i 's/-st15//g' localversion-st          
           echo "✅ LocalVersion name applied"
           
+          # USER AUTHORIZED
           cd $GITHUB_WORKSPACE/device_kernel/KernelSU
           if [[ "${{ env.USERNAME_PROTECTED_KSU }}" == "erick" ]]; then
             cp /tmp/Patches/Patch/user/erick.patch ./
