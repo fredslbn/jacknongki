@@ -200,7 +200,7 @@ jobs:
           # echo 'KBUILD_CFLAGS += -Wno-default-const-init-unsafe' >> ./Makefile
           # echo 'KBUILD_CFLAGS += -Wno-uninitialized-const-pointer' >> ./Makefile
           # echo 'KBUILD_CFLAGS += -Wno-implicit-function-declaration' >> ./Makefile
-          # echo 'KBUILD_CFLAGS += -Wno-sometimes-uninitialized' >> ./Makefile
+          echo 'KBUILD_CFLAGS += -Wno-sometimes-uninitialized' >> ./Makefile
           # echo 'KBUILD_CFLAGS += -Wno-unused-function' >> ./Makefile
           # echo 'KBUILD_CFLAGS += $(call cc-disable-warning, default-const-init-unsafe)' >> ./Makefile          
           echo 'KBUILD_CFLAGS += -Wno-unused-but-set-variable' >> ./Makefile
@@ -215,18 +215,6 @@ jobs:
             echo "✅ rahmad authorized."
           fi
           
-      - name: Fix Clang Warning Compatibility
-        shell: bash
-        run: |
-          set -eu
-          cd "$GITHUB_WORKSPACE/device_kernel"
-          
-          grep -RIl --exclude-dir=.git --exclude-dir=out \
-          -- '-Wno-default-const-init-unsafe' . |
-          while read -r file; do
-             sed -i 's/-Wno-default-const-init-unsafe//g' "$file"
-          done
-      
       - name: 🚀 Build Process
         uses: ./.github/workflows/build-process
 
