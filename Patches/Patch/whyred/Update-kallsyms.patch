@@ -1,0 +1,63 @@
+From 81b9fa26e19ce1debecf568c4a2a86192e1f566d Mon Sep 17 00:00:00 2001
+From: fredslbn <138670465+fredslbn@users.noreply.github.com>
+Date: Fri, 18 Dec 2026 18:39:19 +0700
+Subject: [PATCH] Update kallsyms.c
+
+---
+ kernel/kallsyms.c | 38 ++++++++++++++++++++------------------
+ 1 file changed, 20 insertions(+), 18 deletions(-)
+
+diff --git a/kernel/kallsyms.c b/kernel/kallsyms.c
+index ee84e1912631..16d833a77e4f 100644
+--- a/kernel/kallsyms.c
++++ b/kernel/kallsyms.c
+@@ -198,29 +198,31 @@ unsigned long kallsyms_lookup_name(const char *name)
+ 	return module_kallsyms_lookup_name(name);
+ }
+ 
+-#ifdef CONFIG_LIVEPATCH
+ /*
+- * Iterate over all symbols in vmlinux.  For symbols from modules use
+- * module_kallsyms_on_each_symbol instead.
++ * Iterate over all symbols in vmlinux.
++ * Required by KernelSU symbol lookup.
+  */
+-int kallsyms_on_each_symbol(int (*fn)(void *, const char *, struct module *,
+-				      unsigned long),
+-			    void *data)
++int kallsyms_on_each_symbol(int (*fn)(void *, const char *,
++                                      struct module *, unsigned long),
++                            void *data)
+ {
+-	char namebuf[KSYM_NAME_LEN];
+-	unsigned long i;
+-	unsigned int off;
+-	int ret;
++    char namebuf[KSYM_NAME_LEN];
++    unsigned long i;
++    unsigned int off;
++    int ret;
+ 
+-	for (i = 0, off = 0; i < kallsyms_num_syms; i++) {
+-		off = kallsyms_expand_symbol(off, namebuf, ARRAY_SIZE(namebuf));
+-		ret = fn(data, namebuf, NULL, kallsyms_sym_address(i));
+-		if (ret != 0)
+-			return ret;
+-	}
+-	return 0;
++    for (i = 0, off = 0; i < kallsyms_num_syms; i++) {
++        off = kallsyms_expand_symbol(off, namebuf,
++                                     ARRAY_SIZE(namebuf));
++
++        ret = fn(data, namebuf, NULL, kallsyms_sym_address(i));
++
++        if (ret != 0)
++            return ret;
++    }
++
++    return 0;
+ }
+-#endif /* CONFIG_LIVEPATCH */
+ 
+ static unsigned long get_symbol_pos(unsigned long addr,
+ 				    unsigned long *symbolsize,
