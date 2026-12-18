@@ -9,14 +9,15 @@ env:
   DEVICE_NAME : "renote_5"
   DEVICE_CODENAME : "Whyred"
 
-  CUSTOM_CMDS : "CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi- CROSS_COMPILE_COMPAT=arm-linux-gnueabi-"
+  CUSTOM_CMDS : "CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi-"
   # CUSTOM_CMDS : "CLANG_TRIPLE=aarch64-linux-gnu-"
   
   # EXTRA_CMDS : "LD=ld.lld -S LLVM=1 LLVM_IAS=0"
   # EXTRA_CMDS : "LD=ld.lld LLVM=1 LLVM_IAS=1 AR=llvm-ar NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip"
   EXTRA_CMDS : "LD=ld.lld LLVM=1 LLVM_IAS=1"
 
-  KERNEL_SOURCE : "https://github.com/user-why-red/android_kernel_xiaomi_sdm660_419.git"
+  # KERNEL_SOURCE : "https://github.com/user-why-red/android_kernel_xiaomi_sdm660_419.git"
+  KERNEL_SOURCE : "https://github.com/IndraSenzZ/LunarKnight.git"
   KERNEL_BRANCH : "back"
   
   # KERNEL_SOURCE : "https://github.com/frstprjkt/valeryn_xiaomi_sm6115.git"
@@ -80,7 +81,7 @@ env:
 
   BOOT_SOURCE : ""
 
-  NEED_DTBO : true
+  NEED_DTBO : false
   NEED_SAFE_DTBO : false  
 
   # Other env
@@ -114,7 +115,7 @@ env:
   BASEBAND_GUARD_ENABLE: "false" #if u want prevent unauthorized writes to critical partitions/device nodes.
   BASEBAND_GUARD_BOOT: "false" #if u want to protect boot partition.
 
-  GENERATE_DTB: "true" # if u kernel need DTB , but cannot auto generate it. (Only Anykernel3).
+  GENERATE_DTB: "false" # if u kernel need DTB , but cannot auto generate it. (Only Anykernel3).
   GENERATE_CHIP: "qcom" # only supported for qcom and mediatek.
 
   BUILD_DEBUGGER: "false" # Output build errors.
