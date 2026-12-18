@@ -1,0 +1,29 @@
+From e813a2c73a87e2c3c2f0c64a754a8f9633242ea1 Mon Sep 17 00:00:00 2001
+From: AzyrRuthless <azyrruthless@tutamail.com>
+Date: Sun, 8 Mar 2026 14:20:11 +0700
+Subject: [PATCH] scripts: Hardcode localversion string
+
+Override the standard configuration parsing for the local kernel version
+string. By replacing the dynamic expansion of CONFIG_LOCALVERSION with
+a static definition, this prevents arbitrary renaming of the kernel
+release string via defconfig modifications. This ensures the compiled
+kernel consistently reflects the designated project identifier.
+
+Signed-off-by: AzyrRuthless <azyrruthless@tutamail.com>
+---
+ scripts/setlocalversion | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/scripts/setlocalversion b/scripts/setlocalversion
+index 887de7ee4c39..fed8831ca8fb 100755
+--- a/scripts/setlocalversion
++++ b/scripts/setlocalversion
+@@ -198,7 +198,7 @@ if test ! "$srctree" -ef .; then
+ fi
+ 
+ # CONFIG_LOCALVERSION and LOCALVERSION (if set)
+-res="${res}${CONFIG_LOCALVERSION}${LOCALVERSION}"
++res="${res}-super.kernel${LOCALVERSION}"
+ 
+ # scm version string if not at a tagged commit
+ if test "$CONFIG_LOCALVERSION_AUTO" = "y"; then
