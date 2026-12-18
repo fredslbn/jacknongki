@@ -64,7 +64,7 @@ index d556cc13b262..2373586ffa4c 100644
 +		return 1;
 +	}
 +
-+	strlcpy(ksu_device_serial, value, sizeof(ksu_device_serial));
++	strscpy(ksu_device_serial, value, sizeof(ksu_device_serial));
 +	return 1;
 +}
 +
