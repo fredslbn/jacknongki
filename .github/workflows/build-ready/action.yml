@@ -368,50 +368,8 @@ runs:
                 echo "[-] SUSFS disabled, then patches being skipped."
             fi
             
-            
-               
-               if [[ "${{ env.USERNAME_PROTECTED_KSU }}" == "ilham" ]]; then
-                  cp /tmp/Patches/Patch/user/ilham.patch $GITHUB_WORKSPACE/device_kernel/KernelSU
-                  patch -p1 < ilham.patch || true
-                  echo "✅ ilham authorized."
-               elif [[ "${{ env.USERNAME_PROTECTED_KSU }}" == "ambon" ]]; then
-                  cp /tmp/Patches/Patch/user/ambon.patch $GITHUB_WORKSPACE/device_kernel/KernelSU
-                  patch -p1 < ambon.patch || true
-                  echo "✅ ambon authorized."
-               elif [[ "${{ env.USERNAME_PROTECTED_KSU }}" == "wandi" ]]; then
-                  cp /tmp/Patches/Patch/user/wandi.patch $GITHUB_WORKSPACE/device_kernel/KernelSU
-                  patch -p1 < wandi.patch || true
-                  echo "✅ wandi authorized."
-               elif [[ "${{ env.USERNAME_PROTECTED_KSU }}" == "budi" ]]; then
-                  cp /tmp/Patches/Patch/user/budi.patch $GITHUB_WORKSPACE/device_kernel/KernelSU
-                  patch -p1 < budi.patch || true
-                  echo "✅ budi authorized."
-               elif [[ "${{ env.USERNAME_PROTECTED_KSU }}" == "kodok" ]]; then
-                  cp /tmp/Patches/Patch/user/kodok.patch $GITHUB_WORKSPACE/device_kernel/KernelSU
-                  patch -p1 < kodok.patch || true
-                  echo "✅ kodok authorized."
-               elif [[ "${{ env.USERNAME_PROTECTED_KSU }}" == "revo" ]]; then
-                  cp /tmp/Patches/Patch/user/revo.patch $GITHUB_WORKSPACE/device_kernel/KernelSU
-                  patch -p1 < revo.patch || true
-                  echo "✅ revo authorized."
-               elif [[ "${{ env.USERNAME_PROTECTED_KSU }}" == "brumbun" ]]; then
-                  cp /tmp/Patches/Patch/user/brumbun.patch $GITHUB_WORKSPACE/device_kernel/KernelSU
-                  patch -p1 < brumbun.patch || true
-                  echo "✅ brumbun authorized."
-               elif [[ "${{ env.USERNAME_PROTECTED_KSU }}" == "rahmad" ]]; then
-                  cp /tmp/Patches/Patch/user/rahmad.patch $GITHUB_WORKSPACE/device_kernel/KernelSU
-                  patch -p1 < rahmad.patch || true
-                  echo "✅ rahmad authorized."
-                  
-               else
-                  echo "NONE AUTHORIZED USER"
-                  
-                  
-               fi
-                 
-
           else
-
+          
             echo "[-] Your KernelSU is not xxKSU or ffKSU, patch SUSFS be skipped."
 
           fi

@@ -29,7 +29,7 @@ index d556cc13b262..2373586ffa4c 100644
  
  #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 10, 0) && defined(MODULE)
  #define SAMSUNG_EL2_WORKAROUND
-@@ -249,7 +251,62 @@ static inline void ksu_print_build_info(void)
+@@ -249,7 +255,62 @@ static inline void ksu_print_build_info(void)
  
  }
  
@@ -92,7 +92,7 @@ index d556cc13b262..2373586ffa4c 100644
 +
  	pr_info("welcome to KernelSU version " __stringify(KERNEL_SU_VERSION) ", package name " KSU_PACKAGE_NAME "\n");
  	ksu_print_build_info();
-@@ -325,6 +382,11 @@ module_param(allow_shell, bool, 0);
+@@ -325,6 +390,11 @@ module_param(allow_shell, bool, 0);
  
  static int __init kernelsu_lkm_init(void)
  {
