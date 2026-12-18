@@ -195,6 +195,13 @@ jobs:
           sed -i 's/-st21//g' localversion-st          
           echo "✅ LocalVersion name applied"
           
+          echo 'KBUILD_CFLAGS += -Wno-default-const-init-unsafe' >> ./Makefile
+          # echo 'KBUILD_CFLAGS += -Wno-uninitialized-const-pointer' >> ./Makefile
+          # echo 'KBUILD_CFLAGS += -Wno-implicit-function-declaration' >> ./Makefile
+          # echo 'KBUILD_CFLAGS += -Wno-sometimes-uninitialized' >> ./Makefile
+          # echo 'KBUILD_CFLAGS += -Wno-unused-function' >> ./Makefile
+          echo "✅ Custom Makefile line added successfully"
+          
           # USER AUTHORIZED
           cd $GITHUB_WORKSPACE/device_kernel/KernelSU
           if [[ "${{ env.USERNAME_PROTECTED_KSU }}" == "rahmad" ]]; then
