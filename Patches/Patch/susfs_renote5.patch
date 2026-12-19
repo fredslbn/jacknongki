@@ -5307,7 +5307,7 @@ diff --git a/kernel/sys.c b/kernel/sys.c
 index 6ac5d1bed..6b7d5efa4 100644
 --- a/kernel/sys.c
 +++ b/kernel/sys.c
-@@ -198,6 +198,10 @@ static int set_one_prio(struct task_struct *p, int niceval, int error)
+@@ -199,6 +199,10 @@ static int set_one_prio(struct task_struct *p, int niceval, int error)
  	return error;
  }
  
@@ -5318,7 +5318,7 @@ index 6ac5d1bed..6b7d5efa4 100644
  SYSCALL_DEFINE3(setpriority, int, which, int, who, int, niceval)
  {
  	struct task_struct *g, *p;
-@@ -243,6 +247,10 @@ SYSCALL_DEFINE3(setpriority, int, which, int, who, int, niceval)
+@@ -244,6 +248,10 @@ SYSCALL_DEFINE3(setpriority, int, which, int, who, int, niceval)
  		if (!who)
  			uid = cred->uid;
  		else if (!uid_eq(uid, cred->uid)) {
@@ -5329,7 +5329,7 @@ index 6ac5d1bed..6b7d5efa4 100644
  			user = find_user(uid);
  			if (!user)
  				goto out_unlock;	/* No processes for this user */
-@@ -311,6 +319,10 @@ SYSCALL_DEFINE2(getpriority, int, which, int, who)
+@@ -312,6 +320,10 @@ SYSCALL_DEFINE2(getpriority, int, which, int, who)
  		if (!who)
  			uid = cred->uid;
  		else if (!uid_eq(uid, cred->uid)) {
@@ -5340,9 +5340,9 @@ index 6ac5d1bed..6b7d5efa4 100644
  			user = find_user(uid);
  			if (!user)
  				goto out_unlock;	/* No processes for this user */
-@@ -1240,12 +1252,20 @@ static int override_release(char __user *release, size_t len)
- 	return ret;
- }
+@@ -1275,12 +1287,20 @@ static int override_release(char __user *release, size_t len)
+ #endif
+ #endif
  
 +#ifdef CONFIG_KSU_SUSFS_SPOOF_UNAME
 +extern struct static_key_false susfs_is_uname_spoof_buffer_set;
@@ -5358,9 +5358,9 @@ index 6ac5d1bed..6b7d5efa4 100644
 +	if (static_branch_likely(&susfs_is_uname_spoof_buffer_set))
 +		susfs_spoof_uname(&tmp);
 +#endif
- 	up_read(&uts_sem);
- 	if (copy_to_user(name, &tmp, sizeof(tmp)))
- 		return -EFAULT;
+ #ifndef CONFIG_FAKE_UNAME_NONE
+ 	if (current_uid().val == 0) {
+ 		if (!strncmp(current->comm, "bpfloader", 9) ||
 diff --git a/mm/memory.c b/mm/memory.c
 index 3189d7965..56c3f9e1c 100644
 --- a/mm/memory.c
@@ -5997,7 +5997,7 @@ index 4b2711c23..4f7b45576 100644
  	const char *name = sym_name(s);
  
  	/* if --all-symbols is not specified, then symbols outside the text
-@@ -263,6 +839,14 @@ 
+@@ -263,6 +839,14 @@ static int symbol_valid(const struct sym_entry *s)
  		     strcmp(name, text_range_inittext->end_sym)))
  			return 0;
  	}
@@ -6008,10 +6008,9 @@ index 4b2711c23..4f7b45576 100644
 +			if (!strcmp(sym_name, *p))
 +				return 0;
 +	}
-+
-  return 1;
-  }
  
+ 	return 1;
+ }
 @@ -748,6 +1332,8 @@ int main(int argc, char **argv)
  		for (i = 1; i < argc; i++) {
  			if(strcmp(argv[i], "--all-symbols") == 0)
