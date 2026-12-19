@@ -595,10 +595,10 @@ diff --git a/fs/namespace.c b/fs/namespace.c
 index 5e94ec9f4..af953dc30 100644
 --- a/fs/namespace.c
 +++ b/fs/namespace.c
-@@ -26,10 +26,21 @@
- #include <linux/bootmem.h>
+@@ -27,10 +27,21 @@
  #include <linux/task_work.h>
  #include <linux/sched/task.h>
+ #include <linux/fs_context.h>
 +#ifdef CONFIG_KSU_SUSFS
 +#include <linux/susfs_def.h>
 +#endif // #ifdef CONFIG_KSU_SUSFS
@@ -791,7 +791,7 @@ index 5e94ec9f4..af953dc30 100644
  	hlist_for_each_entry_rcu(p, head, mnt_hash)
  		if (&p->mnt_parent->mnt == mnt && p->mnt_mountpoint == dentry)
  			return p;
-@@ -953,7 +1109,22 @@ vfs_kern_mount(struct file_system_type *type, int flags, const char *name, void
+@@ -1001,6 +1109,17 @@ struct vfsmount *vfs_kern_mount(struct file_system_type *type,
  	if (!type)
  		return ERR_PTR(-ENODEV);
  
@@ -806,14 +806,20 @@ index 5e94ec9f4..af953dc30 100644
 +	}
 +#endif // #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
 +
- 	mnt = alloc_vfsmnt(name);
+ 	fc = fs_context_for_mount(type, flags);
+ 	if (IS_ERR(fc))
+ 		return ERR_CAST(fc);
+@@ -1016,6 +1120,10 @@ struct vfsmount *vfs_kern_mount(struct file_system_type *type, 		
+ 		mnt = ERR_PTR(ret);
+ 
+ 	put_fs_context(fc); 		
 +
 +#ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
 +bypass_orig_flow:
 +#endif // #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
- 	if (!mnt)
- 		return ERR_PTR(-ENOMEM);
- 
+ 	return mnt;
+ }
+ EXPORT_SYMBOL_GPL(vfs_kern_mount);
 @@ -1008,7 +1179,40 @@ static struct mount *clone_mnt(struct mount *old, struct dentry *root,
  	struct mount *mnt;
  	int err;
@@ -1114,15 +1120,20 @@ diff --git a/fs/proc/cmdline.c b/fs/proc/cmdline.c
 index fa762c5fb..5c42eb61f 100644
 --- a/fs/proc/cmdline.c
 +++ b/fs/proc/cmdline.c
-@@ -4,8 +4,20 @@
- #include <linux/proc_fs.h>
- #include <linux/seq_file.h>
+@@ -7,6 +7,11 @@
+ #include <asm/setup.h>
+ #endif
  
 +#ifdef CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG
 +extern struct static_key_false susfs_is_fake_cmdline_or_bootconfig_buffer_set;
 +extern void susfs_spoof_cmdline_or_bootconfig(struct seq_file *m);
 +#endif
 +
+ #ifdef CONFIG_INITRAMFS_IGNORE_SKIP_FLAG
+ #define INITRAMFS_STR_FIND "skip_initramf"
+ #define INITRAMFS_STR_REPLACE "want_initramf"
+@@ -29,6 +34,13 @@ static void proc_command_line_init(void) {
+ 
  static int cmdline_proc_show(struct seq_file *m, void *v)
  {
 +#ifdef CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG
@@ -1132,9 +1143,9 @@ index fa762c5fb..5c42eb61f 100644
 +		return 0;
 +	}
 +#endif
- 	seq_puts(m, saved_command_line);
- 	seq_putc(m, '\n');
- 	return 0;
+ #ifdef CONFIG_INITRAMFS_IGNORE_SKIP_FLAG
+ 	seq_puts(m, proc_command_line);
+ #else
 diff --git a/fs/proc/fd.c b/fs/proc/fd.c
 index 81882a132..8e0265f59 100644
 --- a/fs/proc/fd.c
@@ -1208,18 +1219,18 @@ diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
 index 9e17d920a..61f6ccb75 100644
 --- a/fs/proc/task_mmu.c
 +++ b/fs/proc/task_mmu.c
-@@ -21,6 +21,9 @@
+@@ -20,6 +20,9 @@
+ #include <linux/uaccess.h>
  #include <linux/pkeys.h>
  #include <linux/mm_inline.h>
- #include <linux/ctype.h>
 +#if defined(CONFIG_KSU_SUSFS_SUS_KSTAT) || defined(CONFIG_KSU_SUSFS_SUS_MAP) || defined(CONFIG_KSU_SUSFS_OPEN_REDIRECT)
 +#include <linux/susfs_def.h>
 +#endif // #if defined(CONFIG_KSU_SUSFS_SUS_KSTAT) || defined(CONFIG_KSU_SUSFS_SUS_MAP) || defined(CONFIG_KSU_SUSFS_OPEN_REDIRECT)
  
  #include <asm/elf.h>
  #include <asm/tlb.h>
-@@ -348,6 +351,14 @@ static void show_vma_header_prefix(struct seq_file *m,
- 	seq_putc(m, ' ');
+@@ -496,6 +499,14 @@ static int show_vma_header_prefix(struct seq_file *m, unsigned long start,
+ 	return 0;
  }
  
 +#ifdef CONFIG_KSU_SUSFS_SUS_KSTAT
@@ -1993,10 +2004,10 @@ diff --git a/fs/super.c b/fs/super.c
 index 08d39b2f7..2206fedb5 100644
 --- a/fs/super.c
 +++ b/fs/super.c
-@@ -36,8 +36,16 @@
- #include <linux/fsnotify.h>
+@@ -37,8 +37,16 @@
  #include <linux/lockdep.h>
  #include <linux/user_namespace.h>
+ #include <linux/fs_context.h>
 +#ifdef CONFIG_KSU_SUSFS
 +#include <linux/susfs_def.h>
 +#endif // #ifdef CONFIG_KSU_SUSFS
@@ -2010,7 +2021,7 @@ index 08d39b2f7..2206fedb5 100644
  static int thaw_super_locked(struct super_block *sb);
  
  static LIST_HEAD(super_blocks);
-@@ -1015,6 +1023,22 @@ int get_anon_bdev(dev_t *p)
+@@ -1115,6 +1123,22 @@ int get_anon_bdev(dev_t *p)
  {
  	int dev;
  
@@ -5352,7 +5363,7 @@ diff --git a/mm/memory.c b/mm/memory.c
 index 3189d7965..56c3f9e1c 100644
 --- a/mm/memory.c
 +++ b/mm/memory.c
-@@ -80,6 +80,10 @@
+@@ -81,6 +81,10 @@
  #include <asm/tlbflush.h>
  #include <asm/pgtable.h>
  
@@ -5362,8 +5373,8 @@ index 3189d7965..56c3f9e1c 100644
 +
  #include "internal.h"
  
- #define CREATE_TRACE_POINTS
-@@ -5197,12 +5201,21 @@ int __access_remote_vm(struct task_struct *tsk, struct mm_struct *mm,
+ #if defined(LAST_CPUPID_NOT_IN_PAGE_FLAGS) && !defined(CONFIG_COMPILE_TEST)
+@@ -4765,12 +4769,21 @@ int __access_remote_vm(struct task_struct *tsk, struct mm_struct *mm,
  	if (down_read_killable(&mm->mmap_sem))
  		return 0;
  
@@ -5389,7 +5400,7 @@ diff --git a/scripts/kallsyms.c b/scripts/kallsyms.c
 index 4b2711c23..4f7b45576 100644
 --- a/scripts/kallsyms.c
 +++ b/scripts/kallsyms.c
-@@ -71,10 +71,12 @@ unsigned char best_table[256][2];
+@@ -68,10 +68,12 @@ unsigned char best_table[256][2];
  unsigned char best_table_len[256];
  
  
@@ -5397,15 +5408,15 @@ index 4b2711c23..4f7b45576 100644
 +
  static void usage(void)
  {
- 	fprintf(stderr, "Usage: kallsyms [--all-symbols] "
+ 	fprintf(stderr, "Usage: kallsyms [--all-symbols] [--absolute-percpu] "
 -			"[--base-relative] < in.map > out.S\n");
 +			"[--base-relative] [--ksu-susfs-symbol-hide] < in.map > out.S\n");
  	exit(1);
  }
  
-@@ -194,6 +196,580 @@ static int symbol_in_range(struct sym_entry *s, struct addr_range *ranges,
+@@ -243,6 +245,580 @@ static int symbol_in_range(const struct sym_entry *s,
  
- static int symbol_valid(struct sym_entry *s)
+ static int symbol_valid(const struct sym_entry *s)
  {
 +	/* KernelSU / susfs symbols, will be removed in compile time when the feature is enabled. */
 +	static const char * const ksu_susfs_prefixes[] = {
@@ -5981,10 +5992,10 @@ index 4b2711c23..4f7b45576 100644
 +		NULL
 +	};
 +
- 	/* Symbols which vary between passes.  Passes 1 and 2 must have
- 	 * identical symbol lists.  The kallsyms_* symbols below are only added
- 	 * after pass 1, they would be included in pass 2 when --all-symbols is
-@@ -249,6 +825,14 @@ static int symbol_valid(struct sym_entry *s)
+ const char *name = sym_name(s);
+ 
+ 	/* if --all-symbols is not specified, then symbols outside the text
+@@ -264,6 +840,14 @@ static int symbol_valid(const struct sym_entry *s)
  			return 0;
  	}
  
@@ -5996,10 +6007,10 @@ index 4b2711c23..4f7b45576 100644
 +				return 0;
 +	}
 +
- 	/* Exclude symbols which vary between passes. */
- 	for (i = 0; special_symbols[i]; i++)
- 		if (strcmp(sym_name, special_symbols[i]) == 0)
-@@ -752,6 +1336,8 @@ int main(int argc, char **argv)
+ return 1;
+ }
+ 
+@@ -748,6 +1332,8 @@ int main(int argc, char **argv)
  		for (i = 1; i < argc; i++) {
  			if(strcmp(argv[i], "--all-symbols") == 0)
  				all_symbols = 1;
