@@ -16,8 +16,8 @@ env:
   EXTRA_CMDS : "LD=ld.lld AR=llvm-ar NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip"
   # EXTRA_CMDS : "LD=ld.lld LLVM=1 LLVM_IAS=1"
 
-  # KERNEL_SOURCE : "https://github.com/user-why-red/android_kernel_xiaomi_sdm660_419.git"
-  KERNEL_SOURCE : "https://github.com/IndraSenzZ/LunarKnight.git"
+  KERNEL_SOURCE : "https://github.com/user-why-red/android_kernel_xiaomi_sdm660_419.git"
+  # KERNEL_SOURCE : "https://github.com/IndraSenzZ/LunarKnight.git"
   KERNEL_BRANCH : "back"
   
   # KERNEL_SOURCE : "https://github.com/frstprjkt/valeryn_xiaomi_sm6115.git"
@@ -116,7 +116,7 @@ env:
   BASEBAND_GUARD_ENABLE: "false" #if u want prevent unauthorized writes to critical partitions/device nodes.
   BASEBAND_GUARD_BOOT: "false" #if u want to protect boot partition.
 
-  GENERATE_DTB: "false" # if u kernel need DTB , but cannot auto generate it. (Only Anykernel3).
+  GENERATE_DTB: "true" # if u kernel need DTB , but cannot auto generate it. (Only Anykernel3).
   GENERATE_CHIP: "qcom" # only supported for qcom and mediatek.
 
   BUILD_DEBUGGER: "false" # Output build errors.
