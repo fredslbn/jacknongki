@@ -16,8 +16,8 @@ env:
   EXTRA_CMDS : "LD=ld.lld AR=llvm-ar NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip"
   # EXTRA_CMDS : "LD=ld.lld LLVM=1 LLVM_IAS=1"
 
-  # KERNEL_SOURCE : "https://github.com/user-why-red/android_kernel_xiaomi_sdm660_419.git"
-  KERNEL_SOURCE : "https://github.com/IndraSenzZ/LunarKnight.git"
+  KERNEL_SOURCE : "https://github.com/user-why-red/android_kernel_xiaomi_sdm660_419.git"
+  # KERNEL_SOURCE : "https://github.com/IndraSenzZ/LunarKnight.git"
   KERNEL_BRANCH : "back"
   
   # KERNEL_SOURCE : "https://github.com/frstprjkt/valeryn_xiaomi_sm6115.git"
@@ -72,7 +72,7 @@ env:
   KERNEL_TYPE : "" # 4.19 4.14 5.4 only for manual patching
   GETPRIORITY_NON_GKI2 : true
   # PROTECTED_KSU : true
-  USERNAME_PROTECTED_KSU : "rahmad"
+  USERNAME_PROTECTED_KSU : "xx"
   
   SUSFS_ENABLE : true
   SUSFS_FIXED : true
