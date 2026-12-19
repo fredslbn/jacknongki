@@ -5997,10 +5997,10 @@ index 4b2711c23..4f7b45576 100644
  	const char *name = sym_name(s);
  
  	/* if --all-symbols is not specified, then symbols outside the text
-@@ -264,6 +840,14 @@ static int symbol_valid(const struct sym_entry *s)
+@@ -263,6 +839,14 @@ 
+ 		     strcmp(name, text_range_inittext->end_sym)))
  			return 0;
-  	}
- 
+ 	}
 +	if (ksu_susfs_symbol_hide) {
 +		const char * const *p;
 +
