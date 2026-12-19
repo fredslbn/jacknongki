@@ -214,6 +214,17 @@ runs:
                        if [ -f "$f" ]; then echo "✔ Found: $f"; else echo "❌ Missing: $f"; fi
                     done
                     echo "[+] Kernel 5.4 SuSFS Patch completed."
+                    
+
+                 elif [[ "${{ env.DEVICE_CODENAME }}" == "Whyred" ]]; then
+                    cp /tmp/Patches/Patch/susfs_renote5.patch ./
+                    patch -p1 < susfs_renote5.patch || true                    
+                    
+                    echo "🔍 Verifying files..."
+                    for f in fs/susfs.c include/linux/susfs.h include/linux/susfs_def.h; do
+                       if [ -f "$f" ]; then echo "✔ Found: $f"; else echo "❌ Missing: $f"; fi
+                    done                             
+                    echo "[+] Renote 5 SuSFS Patch completed."
                  
                  
                  ## GKI 6.6
