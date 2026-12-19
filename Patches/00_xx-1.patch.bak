@@ -1,4 +1,4 @@
-From a9ecee06507fe36f69665088792527049301dc11 Mon Sep 17 00:00:00 2001
+From f426e363a06b1081deaa25641f80f85a7a58f7b3 Mon Sep 17 00:00:00 2001
 From: midori01 <lv@lvlv.lv>
 Date: Tue, 24 Nov 2026 20:28:00 +0900
 Subject: [PATCH] extra
@@ -14,7 +14,7 @@ Signed-off-by: midori01 <lv@lvlv.lv>
  5 files changed, 106 insertions(+), 2 deletions(-)
 
 diff --git a/kernel/feature/sucompat.c b/kernel/feature/sucompat.c
-index 52ee97904b02..9fbffda207e3 100644
+index d556cc13b262..2373586ffa4c 100644
 --- a/kernel/feature/sucompat.c
 +++ b/kernel/feature/sucompat.c
 @@ -319,10 +319,10 @@ static __always_inline void ksu_sucompat_user_execve(const char __user **filenam
@@ -27,8 +27,8 @@ index 52ee97904b02..9fbffda207e3 100644
  
 -	write_sulog('x');
  	ksu_sulog_emit_sucompat_post(nullptr, *filename_user, argv);
- 	if (!ksyscall_execve_ksud(syscall_name, argv, envp))
- 		return;
+ 	int ret = ksyscall_execve_ksud(syscall_name, argv, envp);
+ 	if (!ret)
 @@ -433,10 +433,10 @@ static __always_inline void ksu_sucompat_kernel_execve(int *restrict fd, void **
  	if (!is_kernel_filename_su((const char **)filename_ptr))
  		return;
@@ -42,10 +42,10 @@ index 52ee97904b02..9fbffda207e3 100644
  	int ret = ksyscall_execve_ksud(function_name, u_argv, u_envp);
  	if (!ret)
 diff --git a/kernel/hook/branch_link_hook_arm64.c b/kernel/hook/branch_link_hook_arm64.c
-index 4e0b738babbf..ebc82606fd2c 100644
+index 0c78272d0b66..0c52d361cd4e 100644
 --- a/kernel/hook/branch_link_hook_arm64.c
 +++ b/kernel/hook/branch_link_hook_arm64.c
-@@ -555,6 +555,7 @@ static int bl_hook_execve(void)
+@@ -552,6 +552,7 @@ static int bl_hook_execve(void)
  static int bl_hack_init_thread(void *data)
  {
  	set_user_nice(current, 19); // low prio
@@ -53,7 +53,7 @@ index 4e0b738babbf..ebc82606fd2c 100644
  	while (READ_ONCE(ksu_input_hook))
  		msleep(5000);
  
-@@ -564,6 +565,8 @@ static int bl_hack_init_thread(void *data)
+@@ -561,6 +562,8 @@ static int bl_hack_init_thread(void *data)
  
  	pr_info("branch_link: done! faccessat: %s newfstatat: %s execve: %s\n", (faccessat) ? "ok" : "fail", (newfstatat) ? "ok" : "fail", (execve) ? "ok" : "fail");
  
@@ -63,10 +63,10 @@ index 4e0b738babbf..ebc82606fd2c 100644
  
  	return 0;
 diff --git a/kernel/include/uapi/supercall.h b/kernel/include/uapi/supercall.h
-index 11157d53076b..e2ee9c69ec3f 100644
+index 4d13b0c2407a..927dae5df258 100644
 --- a/kernel/include/uapi/supercall.h
 +++ b/kernel/include/uapi/supercall.h
-@@ -169,6 +169,18 @@ struct ksu_lookup_symbols_cmd {
+@@ -210,6 +210,18 @@ struct ksu_lookup_symbols_cmd {
  };
  #define KSU_LOOKUP_SYMBOLS_MAX 1024
  
@@ -85,20 +85,20 @@ index 11157d53076b..e2ee9c69ec3f 100644
  #define KSU_UMOUNT_WIPE 0	/* ignore everything and wipe list */
  #define KSU_UMOUNT_ADD 1	/* add entry (path + flags) */
  #define KSU_UMOUNT_DEL 2	/* delete entry, strcmp */
-@@ -203,5 +215,8 @@ struct ksu_lookup_symbols_cmd {
- #define KSU_IOCTL_DISABLE_ESCAPE_TO_ROOT	_IO('K', 21)
- #define KSU_IOCTL_LOOKUP_SYMBOLS		_IOW('K', 22, struct ksu_lookup_symbols_cmd)
+@@ -246,5 +258,8 @@ struct ksu_lookup_symbols_cmd {
  #define KSU_IOCTL_CHECK_FASTBOOTD		_IOC(_IOC_READ, 'K', 23, 0)
+ #define KSU_IOCTL_GET_UID_POLICY_SNAPSHOT	_IOWR('K', 24, struct ksu_get_uid_policy_snapshot_cmd)
+ #define KSU_IOCTL_GET_UID_POLICY_EVENT_FD	_IOW('K', 25, struct ksu_get_uid_policy_event_fd_cmd)
 +#define KSU_IOCTL_HOOK_TYPE			_IOC(_IOC_READ, 'K', 101, 0)
 +#define KSU_IOCTL_SUSFS_VERSION			_IOC(_IOC_READ, 'K', 102, 0)
 +#define KSU_IOCTL_DRIVER_NAME			_IOC(_IOC_READ, 'K', 104, 0)
  
  #endif
 diff --git a/kernel/manager/throne_tracker.c b/kernel/manager/throne_tracker.c
-index 0c61c3bdeb93..ada6239debd5 100644
+index 0073fed9d7db..8c85f3592813 100644
 --- a/kernel/manager/throne_tracker.c
 +++ b/kernel/manager/throne_tracker.c
-@@ -240,6 +240,17 @@ static bool is_uid_exist(uid_t uid, char *package, void *data)
+@@ -256,6 +256,17 @@ static bool is_uid_exist(uid_t uid, char *package, void *data)
  	return exist;
  }
  
@@ -116,7 +116,7 @@ index 0c61c3bdeb93..ada6239debd5 100644
  static void throne_tracker_fn(bool prune_only)
  {
  	struct file *fp = filp_open(SYSTEM_PACKAGES_LIST_PATH, O_RDONLY, 0);
-@@ -317,6 +328,8 @@ static void throne_tracker_fn(bool prune_only)
+@@ -333,6 +344,8 @@ static void throne_tracker_fn(bool prune_only)
  
  	if (manager_package_uid == KSU_INVALID_APPID) {
  		cached_manager_apk_path[0] = 0;
@@ -125,7 +125,7 @@ index 0c61c3bdeb93..ada6239debd5 100644
  		if (ksu_is_manager_appid_valid()) {
  			pr_info("manager is uninstalled, invalidate it!\n");
  			ksu_invalidate_manager_uid();
-@@ -325,6 +338,9 @@ static void throne_tracker_fn(bool prune_only)
+@@ -341,6 +354,9 @@ static void throne_tracker_fn(bool prune_only)
  	} else {
  		if (!ksu_is_manager_appid_valid()) {
  			need_rescan = true;
@@ -136,7 +136,7 @@ index 0c61c3bdeb93..ada6239debd5 100644
  			// this should not happen in normal android system
  			pr_info("manager uid changed, invalidate it!\n");
 diff --git a/kernel/supercall/dispatch.c b/kernel/supercall/dispatch.c
-index aaa7b82a0746..f4353f960310 100644
+index dac06d549291..2b5b8cbc30db 100644
 --- a/kernel/supercall/dispatch.c
 +++ b/kernel/supercall/dispatch.c
 @@ -373,6 +373,9 @@ static int do_get_feature(void __user *arg)
@@ -234,10 +234,10 @@ index aaa7b82a0746..f4353f960310 100644
  // IOCTL handlers mapping table
  static const struct ksu_ioctl_cmd_map ksu_ioctl_handlers[] = {
  	{ .cmd = KSU_IOCTL_GRANT_ROOT, .name = "GRANT_ROOT", .handler = do_grant_root, .perm_check = allowed_for_su  },
-@@ -840,6 +907,9 @@ static const struct ksu_ioctl_cmd_map ksu_ioctl_handlers[] = {
- 	{ .cmd = KSU_IOCTL_GET_SULOG_FD, .name = "GET_SULOG_FD", .handler = do_get_sulog_fd, .perm_check = only_root },
- 	{ .cmd = KSU_IOCTL_DISABLE_ESCAPE_TO_ROOT, .name = "DISABLE_ESCAPE_TO_ROOT", .handler = do_disable_escape_to_root, .perm_check = only_root, .allow_su_session = true },
+@@ -842,6 +909,9 @@ static const struct ksu_ioctl_cmd_map ksu_ioctl_handlers[] = {
  	{ .cmd = KSU_IOCTL_LOOKUP_SYMBOLS, .name = "LOOKUP_SYMBOLS", .handler = do_lookup_symbols, .perm_check = only_root },
+ 	{ .cmd = KSU_IOCTL_GET_UID_POLICY_SNAPSHOT, .name = "GET_UID_POLICY_SNAPSHOT", .handler = ksu_uid_policy_get_snapshot, .perm_check = manager_or_root },
+ 	{ .cmd = KSU_IOCTL_GET_UID_POLICY_EVENT_FD, .name = "GET_UID_POLICY_EVENT_FD", .handler = ksu_uid_policy_get_event_fd, .perm_check = manager_or_root },
 +	{ .cmd = KSU_IOCTL_HOOK_TYPE, .name = "HOOK_TYPE", .handler = do_get_hook_type, .perm_check = manager_or_root },
 +	{ .cmd = KSU_IOCTL_SUSFS_VERSION, .name = "SUSFS_VERSION", .handler = do_get_susfs_version, .perm_check = manager_or_root },
 +	{ .cmd = KSU_IOCTL_DRIVER_NAME, .name = "DRIVER_NAME", .handler = do_get_driver_name, .perm_check = manager_or_root },

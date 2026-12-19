@@ -1,4 +1,4 @@
-From 134129f33154486ce39931cad8f2b6dd9141fa60 Mon Sep 17 00:00:00 2001
+From e47658b68b038548b4ed84c245d8d26334942b2a Mon Sep 17 00:00:00 2001
 From: midori01 <lv@lvlv.lv>
 Date: Tue, 24 Nov 2026 20:28:00 +0900
 Subject: [PATCH] de-inlined susfs
@@ -183,10 +183,10 @@ index e66a23f9028b..0385f1d0fbaf 100644
  
  install_ksu_fd:
 diff --git a/kernel/ksu.c b/kernel/ksu.c
-index e21d4b2004c5..568087bbab77 100644
+index 0e8f6047cda7..8bb21bdedb59 100644
 --- a/kernel/ksu.c
 +++ b/kernel/ksu.c
-@@ -31,6 +31,10 @@
+@@ -36,6 +36,10 @@
  #include "avc.h"
  #endif
  
@@ -197,7 +197,7 @@ index e21d4b2004c5..568087bbab77 100644
  // uapi
  #include "include/uapi/app_profile.h"
  #include "include/uapi/feature.h"
-@@ -274,6 +278,10 @@ static int __init kernelsu_init(void)
+@@ -289,6 +293,10 @@ static int __init kernelsu_init(void)
  
  	ksu_allowlist_init();
  	ksu_throne_tracker_init();
@@ -239,7 +239,7 @@ index f9813001a3b7..970ba493538f 100644
  
  slow_path:
 diff --git a/kernel/selinux/rules.c b/kernel/selinux/rules.c
-index 6e21e7e8a006..0aad73db16af 100644
+index 604c411a91b5..aa2b5fccaf73 100644
 --- a/kernel/selinux/rules.c
 +++ b/kernel/selinux/rules.c
 @@ -24,6 +24,9 @@ static void reset_avc_cache(u32 seqno)

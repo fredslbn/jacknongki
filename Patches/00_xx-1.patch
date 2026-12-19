@@ -1,4 +1,4 @@
-From f426e363a06b1081deaa25641f80f85a7a58f7b3 Mon Sep 17 00:00:00 2001
+From 8f6e982874de9d79e0ba0560cf6754a0564d6a1c Mon Sep 17 00:00:00 2001
 From: midori01 <lv@lvlv.lv>
 Date: Tue, 24 Nov 2026 20:28:00 +0900
 Subject: [PATCH] extra
@@ -14,10 +14,10 @@ Signed-off-by: midori01 <lv@lvlv.lv>
  5 files changed, 106 insertions(+), 2 deletions(-)
 
 diff --git a/kernel/feature/sucompat.c b/kernel/feature/sucompat.c
-index d556cc13b262..2373586ffa4c 100644
+index b277f0fa6424..db07527ebeef 100644
 --- a/kernel/feature/sucompat.c
 +++ b/kernel/feature/sucompat.c
-@@ -319,10 +319,10 @@ static __always_inline void ksu_sucompat_user_execve(const char __user **filenam
+@@ -322,10 +322,10 @@ static __always_inline void ksu_sucompat_user_execve(const char __user **filenam
  	if (!is_user_filename_su(filename_user))
  		return;
  
@@ -29,7 +29,7 @@ index d556cc13b262..2373586ffa4c 100644
  	ksu_sulog_emit_sucompat_post(nullptr, *filename_user, argv);
  	int ret = ksyscall_execve_ksud(syscall_name, argv, envp);
  	if (!ret)
-@@ -433,10 +433,10 @@ static __always_inline void ksu_sucompat_kernel_execve(int *restrict fd, void **
+@@ -436,10 +436,10 @@ static __always_inline void ksu_sucompat_kernel_execve(int *restrict fd, void **
  	if (!is_kernel_filename_su((const char **)filename_ptr))
  		return;
  
@@ -42,26 +42,26 @@ index d556cc13b262..2373586ffa4c 100644
  	int ret = ksyscall_execve_ksud(function_name, u_argv, u_envp);
  	if (!ret)
 diff --git a/kernel/hook/branch_link_hook_arm64.c b/kernel/hook/branch_link_hook_arm64.c
-index 0c78272d0b66..0c52d361cd4e 100644
+index e0b58a944dc6..9c7a7f996a47 100644
 --- a/kernel/hook/branch_link_hook_arm64.c
 +++ b/kernel/hook/branch_link_hook_arm64.c
-@@ -552,6 +552,7 @@ static int bl_hook_execve(void)
+@@ -551,6 +551,7 @@ static int bl_hook_execve(void)
+ 
  static int bl_hack_init_thread(void *data)
  {
- 	set_user_nice(current, 19); // low prio
 +	extern char hook_type[];
- 	while (READ_ONCE(ksu_input_hook))
- 		msleep(5000);
+ 	if (READ_ONCE(ksu_input_hook))
+ 		return -EAGAIN;
  
-@@ -561,6 +562,8 @@ static int bl_hack_init_thread(void *data)
+@@ -560,6 +561,8 @@ static int bl_hack_init_thread(void *data)
  
  	pr_info("branch_link: done! faccessat: %s newfstatat: %s execve: %s\n", (faccessat) ? "ok" : "fail", (newfstatat) ? "ok" : "fail", (execve) ? "ok" : "fail");
  
 +	hook_type[12] = 48 + faccessat + newfstatat + execve;
 +
  	dotted_kallsyms_destroy_hash_array();
- 
  	return 0;
+ }
 diff --git a/kernel/include/uapi/supercall.h b/kernel/include/uapi/supercall.h
 index 4d13b0c2407a..927dae5df258 100644
 --- a/kernel/include/uapi/supercall.h
@@ -95,7 +95,7 @@ index 4d13b0c2407a..927dae5df258 100644
  
  #endif
 diff --git a/kernel/manager/throne_tracker.c b/kernel/manager/throne_tracker.c
-index 0073fed9d7db..8c85f3592813 100644
+index 1dbfd6fbb129..046e95f4f26e 100644
 --- a/kernel/manager/throne_tracker.c
 +++ b/kernel/manager/throne_tracker.c
 @@ -256,6 +256,17 @@ static bool is_uid_exist(uid_t uid, char *package, void *data)
