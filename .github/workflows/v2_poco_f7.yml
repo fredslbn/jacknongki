@@ -15,9 +15,10 @@ env:
   EXTRA_CMDS : "LLVM=1 LLVM_IAS=1 KCFLAGS=-D__ANDROID_COMMON_KERNEL__"
   # EXTRA_CMDS : "LD=ld.lld LLVM=1 AR=llvm-ar AS=llvm-as NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip"
 
-  # KERNEL_SOURCE : "https://github.com/chainonyourdoor/LuminaireKernel-6.6.git"
-  KERNEL_SOURCE : "https://git.codelinaro.org/clo/la/kernel/qcom.git"
-  KERNEL_BRANCH : "kernel.lnx.6.6.r1-rel"
+  KERNEL_SOURCE : "https://github.com/chainonyourdoor/LuminaireKernel-6.6.git"
+  # KERNEL_SOURCE : "https://git.codelinaro.org/clo/la/kernel/qcom.git"
+  # KERNEL_BRANCH : "kernel.lnx.6.6.r1-rel"
+  KERNEL_BRANCH : "android15-6.6"
   
   # KERNEL_SOURCE : "https://github.com/frstprjkt/valeryn_xiaomi_sm6115.git"
   # KERNEL_BRANCH : "android16"
@@ -67,6 +68,7 @@ env:
   CUSTOM_CLEANUP_HARDCODE : false
   CUSTOM_DIR_ANYKERNEL : false
   GETPRIORITY_NON_GKI2 : true
+  USERNAME_PROTECTED_KSU : "wandi"
   
   SUSFS_ENABLE : true
   SUSFS_FIXED : true
@@ -186,6 +188,10 @@ jobs:
           # sed -i '/bad_version:/,/return 0;/s/return 0;/return 1;/' kernel/module/version.c || true
           # sed -i '/same_magic(/,/return strcmp/s/return strcmp(amagic, bmagic) == 0;/return 1;/' kernel/module/version.c || true
 
+          cp /tmp/Patches/Patch/amethyst/Hardcode-localversion.patch ./
+          patch -p1 < Hardcode-localversion.patch || true
+          echo "[+] Locaversion name applied"
+          
           sed -i '/^DEFCONFIG=gki_defconfig/d' build.config.gki
           sed -i '$a\DEFCONFIG=${{ env.DEFCONFIG_NAME }}' build.config.gki
           sed -i '/^POST_DEFCONFIG_CMDS="check_defconfig"/d' build.config.gki
@@ -198,13 +204,11 @@ jobs:
           # echo 'KBUILD_CFLAGS += -Wno-sometimes-uninitialized' >> ./Makefile
           # echo 'KBUILD_CFLAGS += -Wno-unused-function' >> ./Makefile
           # echo "✅ Custom Makefile line added successfully"
-          
-          scripts/config --file out/.config --set-str LOCALVERSION "-android15-8-super.kernel"
-          
+                    
           CONFIG_FILE="arch/arm64/configs/${{ env.DEFCONFIG_NAME }}"                  
           
           # echo "CONFIG_LOCALVERSION=-super.kernel" >> "$CONFIG_FILE"
-          # echo "CONFIG_LOCALVERSION_AUTO=n" >> "$CONFIG_FILE"
+          echo "CONFIG_LOCALVERSION_AUTO=n" >> "$CONFIG_FILE"
           echo "CONFIG_KSU_DISABLE_32BIT_HOOKS=y" >> "$CONFIG_FILE"
           echo "CONFIG_LTO=y" >> "$CONFIG_FILE"
           echo "CONFIG_LTO_CLANG=y" >> "$CONFIG_FILE"
@@ -223,6 +227,14 @@ jobs:
           echo "CONFIG_DEFAULT_BBR3=y" >> "$CONFIG_FILE"
           echo "CONFIG_FGETPRIORITY=y" >> "$CONFIG_FILE"          
           echo "✅ Configs applied"
+          
+          # USER AUTHORIZED
+          cd $GITHUB_WORKSPACE/device_kernel/KernelSU
+          if [[ "${{ env.USERNAME_PROTECTED_KSU }}" == "wandi" ]]; then
+            cp /tmp/Patches/Patch/user/wandi.patch ./
+            patch -p1 < wandi.patch || true
+            echo "✅ wandi authorized."
+          fi
 
       - name: 🚀 Build Process
         uses: ./.github/workflows/build-process
