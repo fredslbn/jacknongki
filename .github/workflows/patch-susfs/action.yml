@@ -62,9 +62,9 @@ runs:
         shell: bash
         run: |
           set -eu
-          cd $GITHUB_WORKSPACE/device_kernel
+          cd "$GITHUB_WORKSPACE/device_kernel"
           
-          SUSFS_VERSION="2.3.00"
+          SUSFS_VERSION="2.4.00"
 
           PACK_FILES(){
             temp_dir=$(mktemp -d)
@@ -195,7 +195,6 @@ runs:
                        if [ -f "$f" ]; then echo "✔ Found: $f"; else echo "❌ Missing: $f"; fi
                     done                   
                     echo "[+] Renote 9 Pro SuSFS Patch completed."                
-                                                   
                  
                  elif [[ "${{ env.KERNEL_VERSION }}" == "5.4" ]]; then
                     cp /tmp/Patches/Patch/susfs_renote11pro5g.patch ./
@@ -214,7 +213,6 @@ runs:
                        if [ -f "$f" ]; then echo "✔ Found: $f"; else echo "❌ Missing: $f"; fi
                     done
                     echo "[+] Kernel 5.4 SuSFS Patch completed."
-                    
 
                  elif [[ "${{ env.DEVICE_CODENAME }}" == "Whyred" ]]; then
                     cp /tmp/Patches/Patch/susfs_renote5.patch ./
@@ -226,7 +224,6 @@ runs:
                     done                             
                     echo "[+] Renote 5 SuSFS Patch completed."
                     
-                    
                  elif [[ "${{ env.DEVICE_CODENAME }}" == "Lavender" ]]; then
                     cp /tmp/Patches/Patch/susfs_renote7.patch ./
                     patch -p1 < susfs_renote7.patch || true                    
@@ -236,8 +233,6 @@ runs:
                        if [ -f "$f" ]; then echo "✔ Found: $f"; else echo "❌ Missing: $f"; fi
                     done                             
                     echo "[+] Renote 7 SuSFS Patch completed."
-                 
-                 
                  
                  ## GKI 6.12
                  elif [[ "${{ env.GKI_KERNEL_BRANCH }}" == "6.12" ]]; then                 
@@ -277,8 +272,6 @@ runs:
                     echo "✅ SUSFS build wiring verified"
       
                     echo "[+] GKI 6.12 kernel has SuSFS patched completely."
-
-                 
                  
                  ## GKI 6.6
                  elif [[ "${{ env.GKI_KERNEL_BRANCH }}" == "6.6" ]]; then                 
