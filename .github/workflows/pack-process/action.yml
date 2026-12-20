@@ -69,6 +69,7 @@ runs:
                echo "Found Image.gz !"
             else
                cp -fp $IMAGE_DIR/Image.gz tmp
+               cp -fp $IMAGE_DIR/boot.img tmp
                echo "Found Image.gz !"
             fi
 
