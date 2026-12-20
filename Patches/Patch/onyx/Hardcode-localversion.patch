@@ -27,12 +27,12 @@ index 887de7ee4c39..fed8831ca8fb 100755
  #
  # This scripts adds local version information from the version
  # control system git.
-@@ -185,4 +188,7 @@ elif [ "${LOCALVERSION+set}" != "set" ]; then
+@@ -205,4 +208,7 @@ elif [ "${LOCALVERSION+set}" != "set" ]; then
  	scm_version="$(scm_version --short)"
  fi
  
 -echo "${KERNELVERSION}${file_localversion}${config_localversion}${LOCALVERSION}${scm_version}"
-+# Remove the automatic dirty suffix
-+scm_version="${scm_version%-dirty}"
++# Remove automatic '+' suffix
++scm_version="${scm_version#+}"
 +
-+echo "${KERNELVERSION}${file_localversion}${config_localversion}${CUSTOM_LOCALVERSION}${LOCALVERSION}${scm_version}"
++echo "${KERNELVERSION}${file_localversion}${config_localversion}${LOCALVERSION}${scm_version}${CUSTOM_LOCALVERSION}"
