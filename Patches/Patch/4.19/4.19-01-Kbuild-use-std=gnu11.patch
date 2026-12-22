@@ -1,0 +1,22 @@
+From 8c6548954bab671baa5b363f868972f45f487819 Mon Sep 17 00:00:00 2001
+From: fredslbn <fh.silaban@gmail.com>
+Date: Thu, 17 Sep 2026 11:36:40 +0700
+Subject: [PATCH] BACKPORT: Kbuild: use -std=gnu11 for KBUILD_USERCFLAGS
+
+---
+ Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/Makefile b/Makefile
+index 03d33787b..42d9d6c3d 100644
+--- a/Makefile
++++ b/Makefile
+@@ -375,7 +375,7 @@ HOSTCC	= gcc
+ HOSTCXX	= g++
+ endif
+ KBUILD_HOSTCFLAGS   := -Wall -Wmissing-prototypes -Wstrict-prototypes -O3 \
+-		-fomit-frame-pointer -std=gnu89 $(HOST_LFS_CFLAGS) \
++		-fomit-frame-pointer -std=gnu11 $(HOST_LFS_CFLAGS) \
+ 		$(HOSTCFLAGS)
+ KBUILD_HOSTCXXFLAGS := -O3 $(HOST_LFS_CFLAGS) $(HOSTCXXFLAGS)
+ KBUILD_HOSTLDFLAGS  := $(HOST_LFS_LDFLAGS) $(HOSTLDFLAGS)

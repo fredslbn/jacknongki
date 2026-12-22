@@ -1,0 +1,82 @@
+From 4c98456392be79af6475ac57063020817696a5e2 Mon Sep 17 00:00:00 2001
+From: fredslbn <fh.silaban@gmail.com>
+Date: Tue, 6 Oct 2026 16:50:32 +0700
+Subject: [PATCH] BACKPORT: seccomp: Report number of loaded filters in
+ /proc//status
+
+---
+ fs/proc/array.c         | 2 ++
+ include/linux/seccomp.h | 2 ++
+ init/init_task.c        | 3 +++
+ kernel/seccomp.c        | 4 ++++
+ 4 files changed, 11 insertions(+)
+
+diff --git a/fs/proc/array.c b/fs/proc/array.c
+index 2e990f0fe..2447eb149 100644
+--- a/fs/proc/array.c
++++ b/fs/proc/array.c
+@@ -342,6 +342,8 @@ static inline void task_seccomp(struct seq_file *m, struct task_struct *p)
+ 	seq_put_decimal_ull(m, "NoNewPrivs:\t", task_no_new_privs(p));
+ #ifdef CONFIG_SECCOMP
+ 	seq_put_decimal_ull(m, "\nSeccomp:\t", p->seccomp.mode);
++	seq_put_decimal_ull(m, "\nSeccomp_filters:\t",
++			    atomic_read(&p->seccomp.filter_count));
+ #endif
+ 	seq_printf(m, "\nSpeculation_Store_Bypass:\t");
+ 	switch (arch_prctl_spec_ctrl_get(p, PR_SPEC_STORE_BYPASS)) {
+diff --git a/include/linux/seccomp.h b/include/linux/seccomp.h
+index e5320f6c8..e77f7b4f3 100644
+--- a/include/linux/seccomp.h
++++ b/include/linux/seccomp.h
+@@ -11,6 +11,7 @@
+ #ifdef CONFIG_SECCOMP
+ 
+ #include <linux/thread_info.h>
++#include <linux/atomic.h>
+ #include <asm/seccomp.h>
+ 
+ struct seccomp_filter;
+@@ -27,6 +28,7 @@ struct seccomp_filter;
+  */
+ struct seccomp {
+ 	int mode;
++	atomic_t filter_count;
+ 	struct seccomp_filter *filter;
+ };
+ 
+diff --git a/init/init_task.c b/init/init_task.c
+index 57391a474..e3924efdb 100644
+--- a/init/init_task.c
++++ b/init/init_task.c
+@@ -189,6 +189,9 @@ struct task_struct init_task
+ #ifdef CONFIG_SECURITY
+ 	.security	= NULL,
+ #endif
++#ifdef CONFIG_SECCOMP
++	.seccomp	= { .filter_count = ATOMIC_INIT(0) },
++#endif
+ };
+ EXPORT_SYMBOL(init_task);
+ 
+diff --git a/kernel/seccomp.c b/kernel/seccomp.c
+index b56f574e6..0dcd1dc7c 100644
+--- a/kernel/seccomp.c
++++ b/kernel/seccomp.c
+@@ -342,6 +342,8 @@ static inline void seccomp_sync_threads(unsigned long flags)
+ 		put_seccomp_filter(thread);
+ 		smp_store_release(&thread->seccomp.filter,
+ 				  caller->seccomp.filter);
++		atomic_set(&thread->seccomp.filter_count,
++			   atomic_read(&thread->seccomp.filter_count));
+ 
+ 		/*
+ 		 * Don't let an unprivileged task work around
+@@ -479,6 +481,8 @@ static long seccomp_attach_filter(unsigned int flags,
+ 	 */
+ 	filter->prev = current->seccomp.filter;
+ 	current->seccomp.filter = filter;
++	
++	atomic_inc(&current->seccomp.filter_count);	
+ 
+ 	/* Now that the new filter is in place, synchronize to all threads. */
+ 	if (flags & SECCOMP_FILTER_FLAG_TSYNC)

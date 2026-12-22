@@ -179,7 +179,21 @@ jobs:
           cp /tmp/Patches/Patch/whyred/Hardcode-localversion.patch ./
           patch -p1 < Hardcode-localversion.patch || true
           echo "[+] Localversion harcode applied"
-                                        
+          
+          # -STD=GNU11, FAKE LINEAGE, SECCOMP REPORT
+          cp /tmp/Patches/Patch/4.19/4.19-01-Kbuild-use-std=gnu11.patch ./
+          cp /tmp/Patches/Patch/4.19/4.19-02-Kbuild-move-to-std=gnu11.patch ./
+          cp /tmp/Patches/Patch/4.19/4.19-03-Kbuild-use-Wdeclaration-after-statement.patch ./
+          cp /tmp/Patches/Patch/4.19/4.19-04-hide-and-fake-all-Lineage-path.patch ./
+          cp /tmp/Patches/Patch/4.19/4.19-05-seccomp-Report-number.patch ./
+          patch -p1 < 4.19-01-Kbuild-use-std=gnu11.patch || true
+          patch -p1 < 4.19-02-Kbuild-move-to-std=gnu11.patch || true
+          patch -p1 < 4.19-03-Kbuild-use-Wdeclaration-after-statement.patch || true
+          patch -p1 < 4.19-04-hide-and-fake-all-Lineage-path.patch || true
+          patch -p1 < 4.19-05-seccomp-Report-number.patch || true          
+          echo "✅ -STD=GNU11 patch completed"
+
+          # DEFCONFIG MODIF
           CONFIG_FILE="./arch/arm64/configs/${{ env.DEFCONFIG_NAME }}"          
           sed -i '/^CONFIG_HZ_250=y/d' "$CONFIG_FILE"
           
@@ -191,10 +205,11 @@ jobs:
           echo "CONFIG_KALLSYMS=y" >> "$CONFIG_FILE"
           # echo "CONFIG_LOCALVERSION=-super.kernel" >> "$CONFIG_FILE"
           echo "CONFIG_LOCALVERSION_AUTO=y" >> "$CONFIG_FILE"
+          echo "CONFIG_TCP_CONG_BBR=y" >> "$CONFIG_FILE"
+          echo "CONFIG_TCP_CONG_CUBIC=y" >> "$CONFIG_FILE"
+          echo "CONFIG_DEFAULT_BBR=y" >> "$CONFIG_FILE"
           echo "✅ Configs applied"
           
-          # sed -i 's/-valeryn/-super.kernel/g' localversion
-          # sed -i 's/-cip131//g' localversion-cip
           sed -i 's/-st21//g' localversion-st          
           echo "✅ localversion-st patch applied"
           
