@@ -17,6 +17,6 @@ index d93b9fc80..fccaa4f37 100644
                 -Wno-format-security \
 -               -std=gnu89
 +               -std=gnu11
+ 
  VDSO_CFLAGS  += -O3
  # Some useful compiler-dependent flags from top-level Makefile
- VDSO_CFLAGS += $(call cc32-option,-Wdeclaration-after-statement,)

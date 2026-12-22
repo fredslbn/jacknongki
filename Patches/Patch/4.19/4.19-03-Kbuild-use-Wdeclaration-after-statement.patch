@@ -34,8 +34,8 @@ index fccaa4f37..478af1b88 100644
                 -Wno-format-security \
 +               -Wdeclaration-after-statement \
                 -std=gnu11
- VDSO_CFLAGS  += -O4
- # Some useful compiler-dependent flags from top-level Makefile
+ 
+ VDSO_CFLAGS  += -O3
 diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
 index 73c5321ed..4f34899ba 100644
 --- a/scripts/mod/modpost.c
