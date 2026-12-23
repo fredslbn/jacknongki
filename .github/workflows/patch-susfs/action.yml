@@ -55,8 +55,7 @@ runs:
             echo "$opt" >> "$CONFIG_FILE"
           done
           echo "SUSFS options written to $CONFIG_FILE"
-          
-          
+
       - name: Patch SuSFS
         if: env.SUSFS_ENABLE == 'true'
         shell: bash
@@ -77,9 +76,7 @@ runs:
             find . -type f \( -name "*.rej" -o -name "*.orig" \) -delete
             echo "[+] Removed all .rej and .orig files."
             echo "[+] =================================== "
-
           }
-
           
           ### FREDS MODIF
           # Check SuSFS
@@ -92,31 +89,13 @@ runs:
                  echo "SUSFS_SKIP=true" >> $GITHUB_ENV
               fi
 
-          else
-
-          #  if [[ "${{ env.KERNELSU_SOURCE }}" == *backslashxx* ]] || [[ "${{ env.KERNELSU_AUTO_FORK }}" == "xxksu" ]]; then
-          #    wget https://raw.githubusercontent.com/midori01/gki_ksu_workflow/refs/heads/main/.github/scripts/susfs_deinlined.sh
-          #    chmod +x susfs_deinlined.sh
-          #    ./susfs_deinlined.sh susfs_patch_to_${{ env.KERNEL_VERSION }}.patch deinlined.patch
-          #    patch -p1 < deinlined.patch || true
-          #    echo "[+] deinlined patch success."
-          #    patch -p1 < <(curl -sL "https://raw.githubusercontent.com/midori01/gki_ksu_workflow/refs/heads/main/.github/patches/55_try_umount_for_susfs.patch") || true
-          #    echo "[+] try_umount susfs patch success."
-          #  else
+          else          
           
               if [[ "${{ env.CUSTOM_SUSFS_PATCH }}" == "true" ]]; then
               
                  if [[ "${{ env.DEVICE_CODENAME }}" == "Citrus" ]]; then
                     cp /tmp/Patches/Patch/susfs_pocom3.patch ./
                     patch -p1 < susfs_pocom3.patch || true
-
-                    # echo "📦 patching susfs.c susfs.h and susfs_def.h"
-                    # cp /tmp/Patches/Patch/susfs_c.patch ./
-                    # cp /tmp/Patches/Patch/susfs_h.patch ./
-                    # cp /tmp/Patches/Patch/susfs_def_h.patch ./
-                    # patch -p1 < susfs_c.patch || true
-                    # patch -p1 < susfs_h.patch || true
-                    # patch -p1 < susfs_def_h.patch || true
                     
                     echo "🔍 Verifying files..."
                     for f in fs/susfs.c include/linux/susfs.h include/linux/susfs_def.h; do
@@ -162,15 +141,7 @@ runs:
                                                                              
                  elif [[ "${{ env.DEVICE_CODENAME }}" == "Ginkgo" ]]; then
                     cp /tmp/Patches/Patch/susfs_renote8.patch ./
-                    patch -p1 < susfs_renote8.patch || true
-                    
-                    # echo "📦 patching susfs.c susfs.h and susfs_def.h"
-                    # cp /tmp/Patches/Patch/susfs_c1.patch ./
-                    # cp /tmp/Patches/Patch/susfs_h1.patch ./
-                    # cp /tmp/Patches/Patch/susfs_def_h1.patch ./
-                    # patch -p1 < susfs_c1.patch || true
-                    # patch -p1 < susfs_h1.patch || true
-                    # patch -p1 < susfs_def_h1.patch || true
+                    patch -p1 < susfs_renote8.patch || true                    
                     
                     echo "🔍 Verifying SUSFS files..."
                     for f in fs/susfs.c include/linux/susfs.h include/linux/susfs_def.h; do
@@ -255,22 +226,15 @@ runs:
                           echo "⚠️ SUSFS patch failed — copying files manually"
                        fi
                     
-                    # Always copy fs/susfs.c          
                     cp -f susfs4ksu/kernel_patches/fs/* fs/
-                    echo "✔ Copied fs/susfs.c"                    
-                    # Always copy include/linux/susfs.h and susfs_def.h         
                     cp -f susfs4ksu/kernel_patches/include/linux/* include/linux/
-                    echo "✔ Copied include/linux/*"
                     
                     echo "🔍 Verifying SUSFS files..."
                     for f in fs/susfs.c include/linux/susfs.h include/linux/susfs_def.h; do
                        if [ -f "$f" ]; then echo "✔ Found: $f"; else echo "❌ Missing: $f"; fi
                     done
                     
-                    # Clean up SUSFS repo (we only needed kernel patches, not KSU integration)
-                    rm -rf susfs4ksu
-                    echo "✅ SUSFS build wiring verified"
-      
+                    rm -rf susfs4ksu      
                     echo "[+] GKI 6.12 kernel has SuSFS patched completely."
                  
                  ## GKI 6.6
@@ -294,26 +258,17 @@ runs:
                           echo "⚠️ SUSFS patch failed — copying files manually"
                        fi
                     
-                    # Always copy fs/susfs.c          
                     cp -f susfs4ksu/kernel_patches/fs/* fs/
-                    echo "✔ Copied fs/susfs.c"                    
-                    # Always copy include/linux/susfs.h and susfs_def.h         
                     cp -f susfs4ksu/kernel_patches/include/linux/* include/linux/
-                    echo "✔ Copied include/linux/*"
                     
                     echo "🔍 Verifying SUSFS files..."
                     for f in fs/susfs.c include/linux/susfs.h include/linux/susfs_def.h; do
                        if [ -f "$f" ]; then echo "✔ Found: $f"; else echo "❌ Missing: $f"; fi
                     done
                     
-                    # Clean up SUSFS repo (we only needed kernel patches, not KSU integration)
                     rm -rf susfs4ksu
-                    echo "✅ SUSFS build wiring verified"                    
-                    # cp /tmp/Patches/Patch/susfs_pocof7_patch_to_6.6.patch ./
-                    # patch -p1 < susfs_pocof7_patch_to_6.6.patch || true                 
                     echo "[+] GKI 6.6 kernel has SuSFS patched completely."
  
-
                  ## GKI 6.1
                  elif [[ "${{ env.GKI_KERNEL_BRANCH }}" == "6.1" ]]; then                 
                     # Clone SUSFS4KSU for kernel patches only (not KSU integration)
@@ -335,25 +290,17 @@ runs:
                           echo "⚠️ SUSFS patch failed — copying files manually"
                        fi
                     
-                    # Always copy fs/susfs.c          
                     cp -f susfs4ksu/kernel_patches/fs/* fs/
-                    echo "✔ Copied fs/susfs.c"                    
-                    # Always copy include/linux/susfs.h and susfs_def.h         
                     cp -f susfs4ksu/kernel_patches/include/linux/* include/linux/
-                    echo "✔ Copied include/linux/*"
                     
                     echo "🔍 Verifying SUSFS files..."
                     for f in fs/susfs.c include/linux/susfs.h include/linux/susfs_def.h; do
                        if [ -f "$f" ]; then echo "✔ Found: $f"; else echo "❌ Missing: $f"; fi
                     done
                     
-                    # Clean up SUSFS repo (we only needed kernel patches, not KSU integration)
                     rm -rf susfs4ksu
-                    echo "✅ SUSFS build wiring verified"
-      
                     echo "[+] GKI 6.1 kernel has SuSFS patched completely."
 
-                 
                  ## GKI 5.15
                  elif [[ "${{ env.GKI_KERNEL_BRANCH }}" == "5.15" ]]; then                 
                     # Clone SUSFS4KSU for kernel patches only (not KSU integration)
@@ -461,10 +408,8 @@ runs:
                      echo "[+] auto_try_umount patch for xxKSU | ffKSU successfully applied."
                   fi
 
-              else
-              
-                  echo "[+] This is not xxKSU or ffKSU, so no need for patching try_umount susfs."
-              
+              else              
+                  echo "[+] This is not xxKSU or ffKSU, so no need for patching try_umount susfs."              
               fi
             
           fi
