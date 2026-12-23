@@ -185,7 +185,7 @@ jobs:
           # patch -p1 < Revert-drm-Add-valid+clones-check.patch || true
           # echo "[+] Revert-drm-Add-valid patch applied"
           
-          cp /tmp/Patches/Patch/onyx/Hardcode-localversion.patch ./
+          cp /tmp/Patches/Patch/gale/Hardcode-localversion.patch ./
           patch -p1 < Hardcode-localversion.patch || true
           echo "[+] Locaversion name applied"
           
