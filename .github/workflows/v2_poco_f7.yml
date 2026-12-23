@@ -195,7 +195,7 @@ jobs:
           sed -i '/^DEFCONFIG=gki_defconfig/d' build.config.gki
           sed -i '$a\DEFCONFIG=${{ env.DEFCONFIG_NAME }}' build.config.gki
           sed -i '/^POST_DEFCONFIG_CMDS="check_defconfig"/d' build.config.gki
-          echo "✅ GKI kernel 6.1 patches has been applied."
+          echo "✅ GKI kernel 6.6 patches has been applied."
                                         
           # echo "KBUILD_CFLAGS += -w" >> ./Makefile
           # echo 'KBUILD_CFLAGS += -Wno-default-const-init-unsafe' >> ./Makefile

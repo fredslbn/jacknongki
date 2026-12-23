@@ -1,0 +1,47 @@
+From e813a2c73a87e2c3c2f0c64a754a8f9633242ea1 Mon Sep 17 00:00:00 2001
+From: AzyrRuthless <azyrruthless@tutamail.com>
+Date: Sun, 8 Mar 2026 14:20:11 +0700
+Subject: [PATCH] scripts: Hardcode localversion string
+
+Override the standard configuration parsing for the local kernel version
+string. By replacing the dynamic expansion of CONFIG_LOCALVERSION with
+a static definition, this prevents arbitrary renaming of the kernel
+release string via defconfig modifications. This ensures the compiled
+kernel consistently reflects the designated project identifier.
+
+Signed-off-by: AzyrRuthless <azyrruthless@tutamail.com>
+---
+ scripts/setlocalversion | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/scripts/setlocalversion b/scripts/setlocalversion
+index 887de7ee4c39..fed8831ca8fb 100755
+--- a/scripts/setlocalversion
++++ b/scripts/setlocalversion
+@@ -1,6 +1,9 @@
+ #!/bin/sh
+ # SPDX-License-Identifier: GPL-2.0
++
++# Custom kernel version
++CUSTOM_LOCALVERSION="-android13-8-super.kernel"
+ #
+ # This scripts adds local version information from the
+ # control systems git, mercurial (hg) and subversion (svn).
+@@ -170,12 +173,16 @@ elif [ "${LOCALVERSION+set}" != "set" ]; then
+ 	# If the variable LOCALVERSION is set (including being set
+ 	# to an empty string), we don't want to append a plus sign.
+ 	scm=$(scm_version --short)
+-	res="$res${scm:++}"
++	scm="${scm#+}"
++	res="$res${scm}"
+ fi
+
+ # finally, add the abXXX number if BUILD_NUMBER is set
+ if test -n "${BUILD_NUMBER}"; then
+ 	res="$res-ab${BUILD_NUMBER}"
+ fi
+
++# Append custom kernel version
++res="${res}${CUSTOM_LOCALVERSION}"
++
+ echo "$res"
