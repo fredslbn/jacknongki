@@ -39,7 +39,7 @@ diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
 index b52f9c424..fd8053407 100644
 --- a/fs/proc/task_mmu.c
 +++ b/fs/proc/task_mmu.c
-@@ -496,6 +504,23 @@ static int show_vma_header_prefix(struct seq_file *m, unsigned long start,
+@@ -496,6 +507,23 @@ static int show_vma_header_prefix(struct seq_file *m, unsigned long start,
  extern int susfs_open_redirect_spoof_show_map_vma_srcu(struct inode *inode, unsigned long *out_ino, dev_t *out_dev, char **out_spoofed_name);
  #endif // #ifdef CONFIG_KSU_SUSFS_OPEN_REDIRECT
  
@@ -63,7 +63,7 @@ index b52f9c424..fd8053407 100644
  static void
  show_map_vma(struct seq_file *m, struct vm_area_struct *vma)
  {
-@@ -525,6 +546,7 @@ show_map_vma(struct seq_file *m, struct vm_area_struct *vma)
+@@ -518,17 +535,39 @@ show_map_vma(struct seq_file *m, struct vm_area_struct *vma)
  	unsigned long start, end;
  	dev_t dev = 0;
  	const char *name = NULL;
@@ -71,7 +71,6 @@ index b52f9c424..fd8053407 100644
  
  	if (file) {
  		struct inode *inode = file_inode(vma->vm_file);
-@@ -538,6 +547,25 @@ show_map_vma(struct seq_file *m, struct vm_area_struct *vma)
  		dev = inode->i_sb->s_dev;
  		ino = inode->i_ino;
  		pgoff = ((loff_t)vma->vm_pgoff) << PAGE_SHIFT;
@@ -96,8 +95,6 @@ index b52f9c424..fd8053407 100644
 +		
  	}
  
- 	start = vma->vm_start;
-@@ -544,6 +574,8 @@ show_map_vma(struct seq_file *m, struct vm_area_struct *vma)
  	start = vma->vm_start;
  	end = vma->vm_end;
  	if (show_vma_header_prefix(m, start, end, flags, pgoff, dev, ino))
