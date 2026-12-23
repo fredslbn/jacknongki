@@ -15,7 +15,7 @@ env:
   EXTRA_CMDS : "LLVM=1 LLVM_IAS=1 KCFLAGS=-D__ANDROID_COMMON_KERNEL__"
   # EXTRA_CMDS : "LD=ld.lld LLVM=1 AR=llvm-ar AS=llvm-as NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip"
 
-  KERNEL_SOURCE : "https://github.com/aosp-mirror/kernel_common.git"
+  KERNEL_SOURCE : "https://github.com/fredslbn/kernel_common.git"
   # KERNEL_SOURCE : "https://github.com/chainonyourdoor/LuminaireKernel-6.6.git"
   # KERNEL_SOURCE : "https://git.codelinaro.org/clo/la/kernel/qcom.git"
   # KERNEL_BRANCH : "kernel.lnx.6.6.r1-rel"
@@ -200,7 +200,7 @@ jobs:
           echo "✅ GKI kernel 6.6 patches has been applied."
                                         
           # echo "KBUILD_CFLAGS += -w" >> ./Makefile
-          echo 'KBUILD_CFLAGS += -Wno-default-const-init-unsafe' >> ./Makefile
+          echo 'KBUILD_CFLAGS += -Wno-default-const-init-unsafe' >> ./Makefile          
           # echo 'KBUILD_CFLAGS += -Wno-uninitialized-const-pointer' >> ./Makefile
           # echo 'KBUILD_CFLAGS += -Wno-implicit-function-declaration' >> ./Makefile
           # echo 'KBUILD_CFLAGS += -Wno-sometimes-uninitialized' >> ./Makefile

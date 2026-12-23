@@ -27,7 +27,7 @@ diff --git a/fs/proc/base.c b/fs/proc/base.c
 index cf20a8f08..71ee077cf 100644
 --- a/fs/proc/base.c
 +++ b/fs/proc/base.c
-@@ -101,6 +101,10 @@
+@@ -98,6 +98,10 @@
  #include <linux/cn_proc.h>
  #include <linux/ksm.h>
  #include <linux/cpufreq_times.h>
@@ -35,14 +35,14 @@ index cf20a8f08..71ee077cf 100644
 +#include <linux/susfs_def.h>
 +#endif // #if defined(CONFIG_KSU_SUSFS_SUS_MAP) || defined(CONFIG_KSU_SUSFS_OPEN_REDIRECT)
 +
- #include <uapi/linux/lsm.h>
  #include <trace/events/oom.h>
  #include "internal.h"
+ #include "fd.h"
 diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
 index 052e6d7bc..24a441252 100644
 --- a/fs/proc/task_mmu.c
 +++ b/fs/proc/task_mmu.c
-@@ -1477,8 +1529,15 @@ static int show_smaps_rollup(struct seq_file *m, void *v)
+@@ -1001,8 +1053,15 @@ static int show_smaps_rollup(struct seq_file *m, void *v)
  
  			/* Case 4 above */
  			if (vma->vm_end > last_vma_end) {
@@ -62,7 +62,7 @@ diff --git a/mm/memory.c b/mm/memory.c
 index 1f8011193..b5ea74223 100644
 --- a/mm/memory.c
 +++ b/mm/memory.c
-@@ -73,6 +73,9 @@
+@@ -75,6 +75,9 @@
  #include <linux/oom.h>
  #include <linux/numa.h>
  #include <linux/perf_event.h>
