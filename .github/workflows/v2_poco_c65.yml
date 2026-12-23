@@ -1,4 +1,4 @@
-name: v2 Poco C65 Build
+name: v2 Poco C65
 
 on:
   workflow_call:

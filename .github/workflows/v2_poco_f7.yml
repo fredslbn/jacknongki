@@ -1,4 +1,4 @@
-name: v2 Poco F7 Build
+name: v2 Poco F7
 
 on:
   workflow_call:
