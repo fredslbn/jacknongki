@@ -39,7 +39,7 @@ diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
 index b52f9c424..fd8053407 100644
 --- a/fs/proc/task_mmu.c
 +++ b/fs/proc/task_mmu.c
-@@ -496,6 +496,23 @@ static int show_vma_header_prefix(struct seq_file *m, unsigned long start,
+@@ -496,6 +507,23 @@ static int show_vma_header_prefix(struct seq_file *m, unsigned long start,
  	return 0;
  }
  
@@ -63,7 +63,7 @@ index b52f9c424..fd8053407 100644
  static void
  show_map_vma(struct seq_file *m, struct vm_area_struct *vma)
  {
-@@ -507,6 +535,7 @@ show_map_vma(struct seq_file *m, struct vm_area_struct *vma)
+@@ -507,6 +546,7 @@ show_map_vma(struct seq_file *m, struct vm_area_struct *vma)
  	unsigned long start, end;
  	dev_t dev = 0;
  	const char *name = NULL;
@@ -71,7 +71,7 @@ index b52f9c424..fd8053407 100644
  
  	if (file) {
  		struct inode *inode = file_inode(vma->vm_file);
-@@ -513,6 +536,25 @@ show_map_vma(struct seq_file *m, struct vm_area_struct *vma)
+@@ -513,6 +547,25 @@ show_map_vma(struct seq_file *m, struct vm_area_struct *vma)
  		dev = inode->i_sb->s_dev;
  		ino = inode->i_ino;
  		pgoff = ((loff_t)vma->vm_pgoff) << PAGE_SHIFT;
