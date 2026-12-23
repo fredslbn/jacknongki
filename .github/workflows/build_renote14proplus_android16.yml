@@ -207,18 +207,31 @@ jobs:
           # echo "✅ Custom Makefile line added successfully"
                     
           CONFIG_FILE="arch/arm64/configs/${{ env.DEFCONFIG_NAME }}"                  
+          sed -i '/^CONFIG_HZ=250$/d' "$CONFIG_FILE"
+          sed -i '/^CONFIG_HZ_250=y/d' "$CONFIG_FILE"
           
           # echo "CONFIG_LOCALVERSION=-super.kernel" >> "$CONFIG_FILE"
           # echo "CONFIG_LOCALVERSION_AUTO=y" >> "$CONFIG_FILE"
+          
+          # XXKSU ARM64 HOOK ONLY
           echo "CONFIG_KSU_DISABLE_32BIT_HOOKS=y" >> "$CONFIG_FILE"
+          
+          # LTO
           # echo "CONFIG_LTO=y" >> "$CONFIG_FILE"
           # echo "CONFIG_LTO_CLANG=y" >> "$CONFIG_FILE"
-          # echo "CONFIG_LTO_CLANG_THIN=y" >> "$CONFIG_FILE"
+          echo "CONFIG_LTO_CLANG_THIN=y" >> "$CONFIG_FILE"
+          echo "CONFIG_ARCH_SUPPORTS_LTO_CLANG=y" >> "$CONFIG_FILE"
+          echo "CONFIG_ARCH_SUPPORTS_LTO_CLANG_THIN=y" >> "$CONFIG_FILE"
+          echo "CONFIG_HAS_LTO_CLANG=y" >> "$CONFIG_FILE"
+          echo "CONFIG_LTO_NONE=n" >> "$CONFIG_FILE"
+          
           echo "CONFIG_MODULE_SIG_PROTECT=n" >> "$CONFIG_FILE"
           echo "CONFIG_DEBUG_KERNEL=n" >> "$CONFIG_FILE"
           echo "CONFIG_DEBUG_FS=n" >> "$CONFIG_FILE"
           echo "CONFIG_HZ_300=y" >> "$CONFIG_FILE"
           echo "CONFIG_HZ=300" >> "$CONFIG_FILE"
+          
+          # TCP/IP
           echo "CONFIG_TCP_CONG_ADVANCED=y" >> "$CONFIG_FILE"
           echo "CONFIG_TCP_CONG_BIC=n" >> "$CONFIG_FILE"
           echo "CONFIG_TCP_CONG_WESTWOOD=y" >> "$CONFIG_FILE"
@@ -226,8 +239,9 @@ jobs:
           echo "CONFIG_TCP_CONG_BBR=y" >> "$CONFIG_FILE"
           echo "CONFIG_TCP_CONG_BBR3=y" >> "$CONFIG_FILE"
           echo "CONFIG_DEFAULT_BBR3=y" >> "$CONFIG_FILE"
+          
           echo "CONFIG_FGETPRIORITY=y" >> "$CONFIG_FILE"          
-          echo "✅ Configs applied"
+          echo "✅ Configs applied"        
           
           # USER AUTHORIZED
           cd $GITHUB_WORKSPACE/device_kernel/KernelSU
