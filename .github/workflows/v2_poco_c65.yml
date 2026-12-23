@@ -200,12 +200,12 @@ jobs:
           echo "✅ GKI kernel 6.6 patches has been applied."
                                         
           # echo "KBUILD_CFLAGS += -w" >> ./Makefile
-          # echo 'KBUILD_CFLAGS += -Wno-default-const-init-unsafe' >> ./Makefile
+          echo 'KBUILD_CFLAGS += -Wno-default-const-init-unsafe' >> ./Makefile
           # echo 'KBUILD_CFLAGS += -Wno-uninitialized-const-pointer' >> ./Makefile
           # echo 'KBUILD_CFLAGS += -Wno-implicit-function-declaration' >> ./Makefile
           # echo 'KBUILD_CFLAGS += -Wno-sometimes-uninitialized' >> ./Makefile
           # echo 'KBUILD_CFLAGS += -Wno-unused-function' >> ./Makefile
-          # echo "✅ Custom Makefile line added successfully"
+          echo "✅ Custom Makefile line added successfully"
           
           # ADDITIONAL CONFIGS                   
           CONFIG_DIR="./arch/arm64/configs/"          
