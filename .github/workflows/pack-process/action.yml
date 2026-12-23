@@ -68,8 +68,13 @@ runs:
                cp -fp $IMAGE_DIR/Image.gz tmp/kernels
                echo "Found Image.gz !"
             else
-               cp -fp $IMAGE_DIR/Image.gz tmp
-               cp -fp $IMAGE_DIR/boot.img tmp
+               if [[ "${{ env.DEVICE_CODENAME }}" == "Gale" ]]; then
+                  cp -fp $IMAGE_DIR/Image.gz tmp
+                  cp -fp $IMAGE_DIR/boot.img tmp
+               else
+                  cp -fp $IMAGE_DIR/Image.gz tmp
+               fi
+               
                echo "Found Image.gz !"
             fi
 
