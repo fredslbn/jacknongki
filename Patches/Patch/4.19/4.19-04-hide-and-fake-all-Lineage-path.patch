@@ -96,8 +96,8 @@ index b52f9c424..fd8053407 100644
  	start = vma->vm_start;
  	end = vma->vm_end;
  	if (show_vma_header_prefix(m, start, end, flags, pgoff, dev, ino))
-+
 +	bypass:
  		return;
  
  	/*
+ 	 * Print the dentry name for named mappings, and a
