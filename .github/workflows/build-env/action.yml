@@ -259,6 +259,12 @@ runs:
             # sudo ln -s mkdtboimg.py /usr/bin/mkdtboimg
             # sudo ln -s mkdtboimg.py /usr/bin/mkdtimg
             
+            AOSP_MIRROR=https://android.googlesource.com
+            BRANCH=main
+            git clone $AOSP_MIRROR/platform/system/tools/mkbootimg -b $BRANCH --depth 1 mkbootimg
+            echo "MKBOOTIMG=$GITHUB_WORKSPACE/mkbootimg/mkbootimg.py" >> $GITHUB_ENV
+            MKBOOTIMG="$GITHUB_WORKSPACE/mkbootimg/mkbootimg.py"
+            
             cd $GITHUB_WORKSPACE
 
             if [ "${{ env.PYTHON_VERSION }}" == "3" ]; then
