@@ -170,6 +170,12 @@ jobs:
         run: |
           set -eu
           cd "$GITHUB_WORKSPACE/device_kernel"
+          
+          # MANUAL SUSFS FOR TASK_MMU.C                
+          CONFIG_DIR="/fs/proc/"          
+          CONFIG_FILE="/fs/proc/task_mmu.c"
+          rm -f "$CONFIG_FILE"
+          cp -f /tmp/Patches/Patch/gale/task_mmu.c "$CONFIG_DIR"
 
           # Kernel 6.1 patches
           patch -p1 < <(curl -sL "https://raw.githubusercontent.com/fredslbn/Patches/refs/heads/main/GKI/6.6/gki_hostbuild.patch") || true
