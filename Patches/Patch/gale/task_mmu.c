@@ -1057,12 +1057,11 @@ bypass_orig_flow:
 			if (vma->vm_end > last_vma_end) {
 #ifdef CONFIG_KSU_SUSFS_SUS_MAP
 				if (!vma->vm_file ||
-				    !SUSFS_IS_INODE_SUS_MAP(
-					file_inode(vma->vm_file))) {
-					smap_gather_stats(vma, &mss,
-							  last_vma_end);
-					last_vma_end = vma->vm_end;
-				}
+    !(SUSFS_IS_INODE_SUS_MAP(
+        file_inode(vma->vm_file)))) {
+    smap_gather_stats(vma, &mss, last_vma_end);
+    last_vma_end = vma->vm_end;
+}
 #else
 				smap_gather_stats(vma, &mss, last_vma_end);
 				last_vma_end = vma->vm_end;
