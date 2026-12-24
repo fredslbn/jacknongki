@@ -75,7 +75,7 @@ runs:
                   if [ ! -s "$OUTPUT_BOOTIMG" ]; then
                      echo "ERROR: boot.img creation failed!"
                      exit 1
-                  fil
+                  fi
                   
                else
                   cp -fp $IMAGE_DIR/Image.gz tmp
