@@ -21,7 +21,7 @@ env:
   # KERNEL_SOURCE : "https://git.codelinaro.org/clo/la/kernel/qcom.git"
   # KERNEL_BRANCH : "kernel.lnx.6.6.r1-rel"
   # KERNEL_BRANCH : "android15-6.6-lts"
-  KERNEL_BRANCH : "android13-5.15"
+  KERNEL_BRANCH : "android13-5.15-lts"
 
   # CLANG_SOURCE : "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/28337064939c0b4bb5804cddf35fb03d860edcf6/clang-r614150.tar.gz"
   # CLANG_SOURCE : "https://raw.githubusercontent.com/Neutron-Toolchains/antman/main/antman"

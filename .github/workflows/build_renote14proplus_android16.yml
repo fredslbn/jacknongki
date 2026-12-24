@@ -19,7 +19,7 @@ env:
   KERNEL_SOURCE : "https://github.com/chainonyourdoor/LuminaireKernel-6.1.git"
   # KERNEL_SOURCE : "https://git.codelinaro.org/clo/la/kernel/qcom.git"
   # KERNEL_BRANCH : "kernel.lnx.6.1.r31-rel"
-  KERNEL_BRANCH : "android14-6.1"
+  KERNEL_BRANCH : "android14-6.1-lts"
   
   # KERNEL_SOURCE : "https://github.com/frstprjkt/valeryn_xiaomi_sm6115.git"
   # KERNEL_BRANCH : "android16"
@@ -211,14 +211,14 @@ jobs:
           sed -i '/^CONFIG_HZ_250=y/d' "$CONFIG_FILE"
           
           # echo "CONFIG_LOCALVERSION=-super.kernel" >> "$CONFIG_FILE"
-          # echo "CONFIG_LOCALVERSION_AUTO=y" >> "$CONFIG_FILE"
+          echo "CONFIG_LOCALVERSION_AUTO=n" >> "$CONFIG_FILE"
           
           # XXKSU ARM64 HOOK ONLY
           echo "CONFIG_KSU_DISABLE_32BIT_HOOKS=y" >> "$CONFIG_FILE"
           
           # LTO
-          # echo "CONFIG_LTO=y" >> "$CONFIG_FILE"
-          # echo "CONFIG_LTO_CLANG=y" >> "$CONFIG_FILE"
+          echo "CONFIG_LTO=y" >> "$CONFIG_FILE"
+          echo "CONFIG_LTO_CLANG=y" >> "$CONFIG_FILE"
           echo "CONFIG_LTO_CLANG_THIN=y" >> "$CONFIG_FILE"
           echo "CONFIG_ARCH_SUPPORTS_LTO_CLANG=y" >> "$CONFIG_FILE"
           echo "CONFIG_ARCH_SUPPORTS_LTO_CLANG_THIN=y" >> "$CONFIG_FILE"

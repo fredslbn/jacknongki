@@ -55,6 +55,7 @@ env:
   CUSTOM_CLEANUP_HARDCODE : false
   CUSTOM_DIR_ANYKERNEL : false
   GETPRIORITY_NON_GKI2 : true
+  USERNAME_PROTECTED_KSU : "ilham"
   
   SUSFS_ENABLE : true
   SUSFS_FIXED : true
@@ -159,6 +160,14 @@ jobs:
           echo "✅ Configs applied"
           
           # set_cfg CONFIG_NO_ERROR_ON_MISMATCH=y
+          
+          # USER AUTHORIZED
+          cd $GITHUB_WORKSPACE/device_kernel/KernelSU
+          if [[ "${{ env.USERNAME_PROTECTED_KSU }}" == "ilham" ]]; then
+            cp /tmp/Patches/Patch/user/ilham.patch ./
+            patch -p1 < ilham.patch || true
+            echo "✅ ilham authorized."
+          fi
 
       - name: 🚀 Build Process
         uses: ./.github/workflows/build-process
