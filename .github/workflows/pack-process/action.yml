@@ -68,19 +68,7 @@ runs:
                cp -fp $IMAGE_DIR/Image.gz tmp/kernels
                echo "Found Image.gz !"
             else
-               if [[ "${{ env.DEVICE_CODENAME }}" == "Gale" ]]; then
-                  cp -fp $IMAGE_DIR/Image.gz tmp
-                  OUTPUT_BOOTIMG="tmp/boot.img"
-                  python3 "$MKBOOTIMG" --header_version 4 --kernel "$IMAGE_DIR/Image" --output "$OUTPUT_BOOTIMG"
-                  if [ ! -s "$OUTPUT_BOOTIMG" ]; then
-                     echo "ERROR: boot.img creation failed!"
-                     exit 1
-                  fi
-                  
-               else
-                  cp -fp $IMAGE_DIR/Image.gz tmp
-               fi
-               
+               cp -fp $IMAGE_DIR/Image.gz tmp               
                echo "Found Image.gz !"
             fi
 
