@@ -9,20 +9,22 @@ env:
   DEVICE_NAME : "renote_8"
   DEVICE_CODENAME : "Ginkgo"
 
-  # CUSTOM_CMDS : "CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-android- CROSS_COMPILE_ARM32=arm-linux-androideabi-"
+  CUSTOM_CMDS : "CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-android- CROSS_COMPILE_ARM32=arm-linux-androideabi-"
   # CUSTOM_CMDS : "CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi- CROSS_COMPILE_COMPAT=arm-linux-gnueabi-"
-  CUSTOM_CMDS : "CLANG_TRIPLE=aarch64-linux-gnu-"
+  # CUSTOM_CMDS : "CLANG_TRIPLE=aarch64-linux-gnu-"
   
-  EXTRA_CMDS : "LD=ld.lld AR=llvm-ar AS=llvm-as NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip"
+  EXTRA_CMDS : "LD=ld.lld AR=llvm-ar NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip READELF=llvm-readelf OBJSIZE=llvm-size"
+  # EXTRA_CMDS : "LD=ld.lld AR=llvm-ar AS=llvm-as NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip"
   # EXTRA_CMDS : "LD=ld.lld LLVM=1 LLVM_IAS=1"
   # EXTRA_CMDS : "LD=ld.lld"
 
   # KERNEL_SOURCE : "https://github.com/fredslbn/android_kernel_xiaomi_sm6150.git"
   # KERNEL_BRANCH : "stable"
   
-  KERNEL_SOURCE : "https://github.com/eternyx404/kernel_xiaomi_ginkgo.git"
-  # KERNEL_SOURCE : "https://github.com/FlopKernel-Series/flop_trinket-mi_kernel.git"
-  KERNEL_BRANCH : "main"
+  # KERNEL_SOURCE : "https://github.com/eternyx404/kernel_xiaomi_ginkgo.git"
+  KERNEL_SOURCE : "https://github.com/FlopKernel-Series/flop_trinket-mi_kernel.git"
+  # KERNEL_BRANCH : "main"
+  KERNEL_BRANCH : "floppy-unity"
 
   # CLANG_SOURCE : "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/28337064939c0b4bb5804cddf35fb03d860edcf6/clang-r614150.tar.gz"
   # CLANG_SOURCE : "https://raw.githubusercontent.com/Neutron-Toolchains/antman/main/antman"
@@ -33,10 +35,10 @@ env:
   CLANG_BRANCH : ""
 
   GCC_GNU : false
-  GCC_64_SOURCE : "https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_aarch64_aarch64-linux-android-4.9.git"
-  GCC_64_BRANCH : "lineage-19.1"
-  GCC_32_SOURCE : "https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9.git"
-  GCC_32_BRANCH : "lineage-19.1"
+  # GCC_64_SOURCE : "https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_aarch64_aarch64-linux-android-4.9.git"
+  # GCC_64_BRANCH : "lineage-19.1"
+  # GCC_32_SOURCE : "https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9.git"
+  # GCC_32_BRANCH : "lineage-19.1"
   
   # GCC_64_SOURCE : "https://github.com/JackA1ltman/Google-GCC-Android-4.9.git"
   # GCC_64_BRANCH : "aarch64"
@@ -49,7 +51,7 @@ env:
   # GCC_32_BRANCH : "master"
 
   DEFCONFIG_SOURCE: ""
-  DEFCONFIG_NAME : "vendor/ginkgo_defconfig"
+  DEFCONFIG_NAME : "vendor/trinket-perf_defconfig"
   DEFCONFIG_ORIGIN_IMAGE: ""
   DEFCONFIG_FROM_BOOT: false
 
@@ -115,8 +117,8 @@ env:
   BUILD_DEBUGGER: "false" # Output build errors.
   SKIP_PATCH: "false" # Ignore errors found in Patch Debugger.
 
-  BUILD_OTHER_CONFIG: "false" # Merge config files.
-  MERGE_CONFIG_FILES: "vendor/additional.config"
+  BUILD_OTHER_CONFIG: "true" # Merge config files.
+  MERGE_CONFIG_FILES: "vendor/ginkgo.config"
 
   FREE_MORE_SPACE: "false" # if u want get more space, enabled it.
 
@@ -157,8 +159,8 @@ jobs:
                     
           # sed -i '\|^source "drivers/su_variants.Kconfig"|d' drivers/Kconfig
           
-          sed -i 's/-Neophyte-Reborn/-super.kernel/g' localversion
-          echo "✅ localversion file applied"
+          # sed -i 's/-Neophyte-Reborn/-super.kernel/g' localversion
+          # echo "✅ localversion file applied"
 
           # SYS_UMOUNT
           cp /tmp/Patches/Patch/ginkgo/03_4.14_sys_umount_refactor_to_extract_path_umount.patch ./
@@ -209,54 +211,21 @@ jobs:
           echo "CONFIG_FGETPRIORITY=y" >> "$CONFIG_FILE"
           echo "CONFIG_DEBUG_KERNEL=n" >> "$CONFIG_FILE"
           echo "CONFIG_DEBUG_FS=n" >> "$CONFIG_FILE"
+          echo "CONFIG_TCP_CONG_BBR=y" >> "$CONFIG_FILE"
+          echo "CONFIG_TCP_CONG_WESTWOOD=y" >> "$CONFIG_FILE"
+          echo "CONFIG_DEFAULT_WESTWOOD=y" >> "$CONFIG_FILE"
+          echo "CONFIG_DEFAULT_TCP_CONG="westwood"" >> "$CONFIG_FILE"
           echo "✅ Configs applied"
           
           # ADDITIONAL CONFIGS                   
           CONFIG_DIR="./arch/arm64/configs/vendor/"
           CONFIG_FILE="arch/arm64/configs/${{ env.DEFCONFIG_NAME }}"          
           # for merge configs
-          cp /tmp/Patches/Patch/ginkgo/additional.config "$CONFIG_DIR"          
-          for f in "$CONFIG_DIR"/additional.config; do
+          cp /tmp/Patches/Patch/ginkgo/ginkgo.config "$CONFIG_DIR"          
+          for f in "$CONFIG_DIR"/ginkgo.config; do
              if [ -f "$f" ]; then echo "✔ Found: $f"; else echo "❌ Missing: $f"; fi
              done       
-          echo "✅ Additional config file copied"
-          
-          if [[ "${{ env.KERNEL_SOURCE }}" == *FlopKernel* ]]; then          
-          CONFIG_FILE="arch/arm64/configs/${{ env.DEFCONFIG_NAME }}"          
-          [ -f "$CONFIG_FILE" ] || { echo "defconfig not found"; exit 1; }
-          [ -n "$(tail -c1 "$CONFIG_FILE")" ] && echo >> "$CONFIG_FILE"
-          
-          set_cfg() {  # usage: set_cfg CONFIG_X=y   or   set_cfg CONFIG_X=n
-             local key="${1%%=*}" val="${1#*=}"
-             sed -i "/^# $key is not set/d;/^$key=/d" "$CONFIG_FILE"
-             if [ "$val" = "n" ]; then echo "# $key is not set" >> "$CONFIG_FILE"
-             else echo "$1" >> "$CONFIG_FILE"; fi
-          }
-          set_cfg CONFIG_MACH_XIAOMI_C3J=y
-          set_cfg CONFIG_BACKLIGHT_KTD3136=y
-          set_cfg CONFIG_INPUT_FINGERPRINT=y
-          set_cfg CONFIG_FINGERPRINT_FPC1020=y
-          set_cfg CONFIG_FINGERPRINT_GF3208=y
-          set_cfg CONFIG_NFC_NQ=y
-          set_cfg CONFIG_TOUCHSCREEN_NT36xxx_HOSTDL_SPI_C3J=y
-          set_cfg CONFIG_TOUCHSCREEN_FTS_C3J=y
-          set_cfg CONFIG_TOUCHSCREEN_XIAOMI_C3J=y
-          set_cfg CONFIG_THERMAL_SWITCH=y
-          set_cfg CONFIG_QCOM_DLOAD_MODE=n
-          set_cfg CONFIG_FPR_FPC=n
-          set_cfg CONFIG_SPI_SPIDEV=y
-          set_cfg CONFIG_LIRC=y
-          set_cfg CONFIG_RC_DEVICES=y
-          set_cfg CONFIG_IR_SPI=y
-          set_cfg CONFIG_PSTORE=y
-          set_cfg CONFIG_PSTORE_CONSOLE=y
-          set_cfg CONFIG_PSTORE_PMSG=y
-          set_cfg CONFIG_PSTORE_RAM=y
-          set_cfg CONFIG_PSTORE_LAST_KMSG=y
-          set_cfg CONFIG_QCA_CLD_WLAN=y
-          echo "✅ Gingko Floppy configs applied"
-          # set_cfg CONFIG_CC_STACKPROTECTOR_STRONG=n
-          fi
+          echo "✅ ginkgo.config file copied"
           
           # USER AUTHORIZED
           cd $GITHUB_WORKSPACE/device_kernel/KernelSU
