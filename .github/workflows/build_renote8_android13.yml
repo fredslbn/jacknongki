@@ -155,10 +155,8 @@ jobs:
         shell: bash
         run: |
           set -eu
-          cd "$GITHUB_WORKSPACE/device_kernel"
-                    
-          # sed -i '\|^source "drivers/su_variants.Kconfig"|d' drivers/Kconfig
-          
+          cd "$GITHUB_WORKSPACE/device_kernel"                              
+
           # sed -i 's/-Neophyte-Reborn/-super.kernel/g' localversion
           # echo "✅ localversion file applied"
 
@@ -177,15 +175,15 @@ jobs:
           cp /tmp/Patches/Patch/ginkgo/002_Kbuild_use_Wdeclaration-after-statement.patch ./
           cp /tmp/Patches/Patch/ginkgo/003_Kbuild_move_to-std=gnu11.patch ./
           cp /tmp/Patches/Patch/ginkgo/004_Kbuild_use-std=gnu11_for_KBUILD_USERCFLAGS.patch ./
-          patch -p1 < 001_Kbuild_add-Wno-shift-negative-value.patch || true
-          echo "[+] 001_Kbuild_add-Wno applied"
-          patch -p1 < 002_Kbuild_use_Wdeclaration-after-statement.patch || true
-          echo "[+] 002_Kbuild_use_Wdeclaration applied"
-          patch -p1 < 003_Kbuild_move_to-std=gnu11.patch || true
-          echo "[+] 003_Kbuild_move_to applied"
-          patch -p1 < 004_Kbuild_use-std=gnu11_for_KBUILD_USERCFLAGS.patch || true
-          echo "[+] 004_Kbuild_use applied"
-          echo "✅ -STD=GNU11 patch completed"
+          #patch -p1 < 001_Kbuild_add-Wno-shift-negative-value.patch || true
+          #echo "[+] 001_Kbuild_add-Wno applied"
+          #patch -p1 < 002_Kbuild_use_Wdeclaration-after-statement.patch || true
+          #echo "[+] 002_Kbuild_use_Wdeclaration applied"
+          #patch -p1 < 003_Kbuild_move_to-std=gnu11.patch || true
+          #echo "[+] 003_Kbuild_move_to applied"
+          #patch -p1 < 004_Kbuild_use-std=gnu11_for_KBUILD_USERCFLAGS.patch || true
+          #echo "[+] 004_Kbuild_use applied"
+          #echo "✅ -STD=GNU11 patch completed"
           
           # LOCALVERSION
           cp /tmp/Patches/Patch/joyuse/Hardcode-localversion.patch ./
@@ -213,19 +211,23 @@ jobs:
           echo "CONFIG_DEBUG_FS=n" >> "$CONFIG_FILE"
           echo "CONFIG_TCP_CONG_BBR=y" >> "$CONFIG_FILE"
           echo "CONFIG_TCP_CONG_WESTWOOD=y" >> "$CONFIG_FILE"
-          echo "CONFIG_DEFAULT_WESTWOOD=y" >> "$CONFIG_FILE"
-          echo "CONFIG_DEFAULT_TCP_CONG="westwood"" >> "$CONFIG_FILE"
+          echo "CONFIG_DEFAULT_BBR=y" >> "$CONFIG_FILE"
+          echo "CONFIG_DEFAULT_TCP_CONG="bbr"" >> "$CONFIG_FILE"
           echo "✅ Configs applied"
           
-          # ADDITIONAL CONFIGS                   
-          CONFIG_DIR="./arch/arm64/configs/vendor/"
-          CONFIG_FILE="arch/arm64/configs/${{ env.DEFCONFIG_NAME }}"          
-          # for merge configs
-          cp /tmp/Patches/Patch/ginkgo/ginkgo.config "$CONFIG_DIR"          
-          for f in "$CONFIG_DIR"/ginkgo.config; do
-             if [ -f "$f" ]; then echo "✔ Found: $f"; else echo "❌ Missing: $f"; fi
+          
+          if [[ "${{ env.KERNEL_SOURCE }}" == *FlopKernel* ]]; then
+             CONFIG_DIR="./arch/arm64/configs/vendor"          
+             # merge configs
+             cp /tmp/Patches/Patch/ginkgo/ginkgo.config "$CONFIG_DIR"          
+             for f in "$CONFIG_DIR"/ginkgo.config; do
+                if [ -f "$f" ]; then echo "✔ Found: $f"; else echo "❌ Missing: $f"; fi
              done       
-          echo "✅ ginkgo.config file copied"
+             echo "✅ ginkgo.config file copied"
+             
+             sed -i '\|^source "drivers/su_variants.Kconfig"|d' drivers/Kconfig
+                    
+          fi
           
           # USER AUTHORIZED
           cd $GITHUB_WORKSPACE/device_kernel/KernelSU
