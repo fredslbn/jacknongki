@@ -211,18 +211,9 @@ jobs:
           echo "CONFIG_DEBUG_FS=n" >> "$CONFIG_FILE"
           echo "✅ Configs applied"
           
-          # USER AUTHORIZED
-          cd $GITHUB_WORKSPACE/device_kernel/KernelSU
-          if [[ "${{ env.USERNAME_PROTECTED_KSU }}" == "brumbun" ]]; then
-            cp /tmp/Patches/Patch/user/brumbun.patch ./
-            patch -p1 < brumbun.patch || true
-            echo "✅ brumbun authorized."
-          fi
-          
           # ADDITIONAL CONFIGS                   
           CONFIG_DIR="./arch/arm64/configs/vendor/"
-          CONFIG_FILE="arch/arm64/configs/${{ env.DEFCONFIG_NAME }}"
-          
+          CONFIG_FILE="arch/arm64/configs/${{ env.DEFCONFIG_NAME }}"          
           # for merge configs
           cp /tmp/Patches/Patch/ginkgo/additional.config "$CONFIG_DIR"          
           for f in "$CONFIG_DIR"/additional.config; do
@@ -265,6 +256,14 @@ jobs:
           set_cfg CONFIG_QCA_CLD_WLAN=y
           echo "✅ Gingko Floppy configs applied"
           # set_cfg CONFIG_CC_STACKPROTECTOR_STRONG=n
+          fi
+          
+          # USER AUTHORIZED
+          cd $GITHUB_WORKSPACE/device_kernel/KernelSU
+          if [[ "${{ env.USERNAME_PROTECTED_KSU }}" == "brumbun" ]]; then
+            cp /tmp/Patches/Patch/user/brumbun.patch ./
+            patch -p1 < brumbun.patch || true
+            echo "✅ brumbun authorized."
           fi
 
       - name: 🚀 Build Process
