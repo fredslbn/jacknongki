@@ -72,7 +72,7 @@ env:
   KERNEL_TYPE : "" # 4.19 4.14 5.4 only for manual patching
   GETPRIORITY_NON_GKI2 : true
   # PROTECTED_KSU : true
-  USERNAME_PROTECTED_KSU : "xx"
+  USERNAME_PROTECTED_KSU : "deri"
   
   SUSFS_ENABLE : true
   SUSFS_FIXED : true
@@ -226,10 +226,10 @@ jobs:
           
           # USER AUTHORIZED
           cd $GITHUB_WORKSPACE/device_kernel/KernelSU
-          if [[ "${{ env.USERNAME_PROTECTED_KSU }}" == "rahmad" ]]; then
-            cp /tmp/Patches/Patch/user/rahmad.patch ./
-            patch -p1 < rahmad.patch || true
-            echo "✅ rahmad authorized."
+          if [[ "${{ env.USERNAME_PROTECTED_KSU }}" == "deri" ]]; then
+            cp /tmp/Patches/Patch/user/deri.patch ./
+            patch -p1 < deri.patch || true
+            echo "✅ deri authorized."
           fi
           
       - name: 🚀 Build Process

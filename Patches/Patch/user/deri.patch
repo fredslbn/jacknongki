@@ -1,0 +1,108 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Local Kernel Patch <kernel@example.invalid>
+Date: Sun, 13 Dec 2026 00:00:00 +0000
+Subject: [PATCH] KernelSU: gate initialization on boot serial
+
+For built-in KernelSU, capture androidboot.serialno from the kernel command
+line and allow KernelSU initialization only when it matches the configured
+serial. Missing, empty, overlong, or repeated serial parameters fail closed.
+
+The LKM path is also made fail-closed because this command-line parser is a
+built-in-kernel mechanism; this patch is intended for CONFIG_KSU=y.
+
+This is a software policy check only. The serial is bootloader-supplied and
+can be spoofed when the bootloader is unlocked.
+---
+ kernel/ksu.c | 62 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+
+diff --git a/kernel/ksu.c b/kernel/ksu.c
+index d556cc13b262..2373586ffa4c 100644
+--- a/kernel/ksu.c
++++ b/kernel/ksu.c
+@@ -20,6 +20,8 @@
+ #endif // MODULE
+ 
+ #include "kernel_includes.h"
++#include <linux/init.h>
++#include <linux/string.h>
+ 
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 10, 0) && defined(MODULE)
+ #define SAMSUNG_EL2_WORKAROUND
+@@ -249,7 +255,62 @@ static inline void ksu_print_build_info(void)
+ 
+ }
+ 
++/*
++ * Device-bound KernelSU authorization.
++ *
++ * androidboot.serialno is supplied by the bootloader. This is a practical
++ * device-specific gate, not a hardware-authenticated identity: with an
++ * unlocked bootloader, the command line and/or this check can be modified.
++ */
++#define KSU_AUTHORIZED_SERIAL "d15746541120"
++#define KSU_SERIAL_MAX        32
++
++#ifndef MODULE
++static char ksu_device_serial[KSU_SERIAL_MAX];
++static bool ksu_serial_seen;
++static bool ksu_serial_invalid;
++
++static int __init ksu_serial_setup(char *value)
++{
++	/* Reject duplicates rather than accepting whichever value is last. */
++	if (ksu_serial_seen) {
++		ksu_serial_invalid = true;
++		return 1;
++	}
++
++	ksu_serial_seen = true;
++	if (!value || !*value ||
++	    strnlen(value, sizeof(ksu_device_serial)) >=
++						 sizeof(ksu_device_serial)) {
++		ksu_serial_invalid = true;
++		return 1;
++	}
++
++	strscpy(ksu_device_serial, value, sizeof(ksu_device_serial));
++	return 1;
++}
++
++__setup("androidboot.serialno=", ksu_serial_setup);
++
++static bool ksu_device_authorized(void)
++{
++	return ksu_serial_seen && !ksu_serial_invalid &&
++	       !strcmp(ksu_device_serial, KSU_AUTHORIZED_SERIAL);
++}
++#else
++/* The __setup parser is not available to a loadable module. Fail closed. */
++static bool ksu_device_authorized(void)
++{
++	return false;
++}
++#endif
++
+ static int __init kernelsu_init(void)
+ {
++	if (!ksu_device_authorized()) {
++		pr_warn("KernelSU: serial authorization failed; KernelSU disabled\n");
++		return 0;
++	}
++
+ 	pr_info("welcome to KernelSU version " __stringify(KERNEL_SU_VERSION) ", package name " KSU_PACKAGE_NAME "\n");
+ 	ksu_print_build_info();
+@@ -325,6 +390,11 @@ module_param(allow_shell, bool, 0);
+ 
+ static int __init kernelsu_lkm_init(void)
+ {
++	if (!ksu_device_authorized()) {
++		pr_warn("KernelSU: serial authorization unavailable for LKM; refusing load\n");
++		return -ENODEV;
++	}
++
+ 	kernelsu_init();
+ 
+ 	// list_del(&THIS_MODULE->list);
+-- 
+2.43.0

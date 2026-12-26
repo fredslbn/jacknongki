@@ -214,7 +214,7 @@ jobs:
           echo "✅ Custom Makefile line added successfully"
           
           # ADDITIONAL CONFIGS                   
-          CONFIG_DIR="./arch/arm64/configs/"          
+          CONFIG_DIR="./arch/arm64/configs"          
           CONFIG_FILE="arch/arm64/configs/${{ env.DEFCONFIG_NAME }}"
           
           # CHANGE DEFCONFIG

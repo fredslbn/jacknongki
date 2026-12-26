@@ -1246,7 +1246,7 @@ index 9e17d920a..61f6ccb75 100644
  static void
  show_map_vma(struct seq_file *m, struct vm_area_struct *vma)
  {
-@@ -362,9 +373,36 @@ show_map_vma(struct seq_file *m, struct vm_area_struct *vma)
+@@ -510,9 +521,36 @@ show_map_vma(struct seq_file *m, struct vm_area_struct *vma)
  
  	if (file) {
  		struct inode *inode = file_inode(vma->vm_file);
@@ -1283,7 +1283,7 @@ index 9e17d920a..61f6ccb75 100644
  	}
  
  	start = vma->vm_start;
-@@ -844,6 +882,13 @@ static int show_smap(struct seq_file *m, void *v)
+@@ -1015,6 +1053,13 @@ static int show_smap(struct seq_file *m, void *v)
  	struct vm_area_struct *vma = v;
  	struct mem_size_stats mss;
  
@@ -1297,7 +1297,7 @@ index 9e17d920a..61f6ccb75 100644
  	memset(&mss, 0, sizeof(mss));
  
  	smap_gather_stats(vma, &mss);
-@@ -901,7 +946,17 @@ static int show_smaps_rollup(struct seq_file *m, void *v)
+@@ -1071,7 +1116,17 @@ static int show_smaps_rollup(struct seq_file *m, void *v)
  	hold_task_mempolicy(priv);
  
  	for (vma = priv->mm->mmap; vma; vma = vma->vm_next) {
@@ -1315,7 +1315,7 @@ index 9e17d920a..61f6ccb75 100644
  		last_vma_end = vma->vm_end;
  	}
  
-@@ -1554,6 +1609,9 @@ static ssize_t pagemap_read(struct file *file, char __user *buf,
+@@ -1724,6 +1779,9 @@ static ssize_t pagemap_read(struct file *file, char __user *buf,
  	unsigned long start_vaddr;
  	unsigned long end_vaddr;
  	int ret = 0, copied = 0;
@@ -1325,7 +1325,7 @@ index 9e17d920a..61f6ccb75 100644
  
  	if (!mm || !mmget_not_zero(mm))
  		goto out;
-@@ -1612,7 +1670,15 @@ static ssize_t pagemap_read(struct file *file, char __user *buf,
+@@ -1782,7 +1840,15 @@ static ssize_t pagemap_read(struct file *file, char __user *buf,
  		ret = down_read_killable(&mm->mmap_sem);
  		if (ret)
  			goto out_free;
