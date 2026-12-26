@@ -35,12 +35,12 @@ index 887de7ee4c39..fed8831ca8fb 100755
 +	scm="${scm#+}"
 +	res="$res${scm}"
  fi
-
+ 
  # finally, add the abXXX number if BUILD_NUMBER is set
  if test -n "${BUILD_NUMBER}"; then
  	res="$res-ab${BUILD_NUMBER}"
  fi
-
+ 
 +# Append custom kernel version
 +res="${res}${CUSTOM_LOCALVERSION}"
 +
