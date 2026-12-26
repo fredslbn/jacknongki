@@ -166,8 +166,8 @@ jobs:
           cd "$GITHUB_WORKSPACE/device_kernel"
 
           # SYS_UMOUNT
-          cp /tmp/Patches/Patch/whyred/03_4.19_sys_umount_refactor_to_extract_path_umount.patch ./
-          patch -p1 < 03_4.19_sys_umount_refactor_to_extract_path_umount.patch || true
+          cp /tmp/Patches/Patch/whyred/4.19_sys_umount_refactor.patch ./
+          patch -p1 < 4.19_sys_umount_refactor.patch || true
           echo "✅ Whyred sys-umount refactor applied"
           
           # KALLSYSMS.C
@@ -184,12 +184,12 @@ jobs:
           cp /tmp/Patches/Patch/4.19/4.19-01-Kbuild-use-std=gnu11.patch ./
           cp /tmp/Patches/Patch/4.19/4.19-02-Kbuild-move-to-std=gnu11.patch ./
           cp /tmp/Patches/Patch/4.19/4.19-03-Kbuild-use-Wdeclaration-after-statement.patch ./
-          cp /tmp/Patches/Patch/4.19/4.19-04-hide-and-fake-all-Lineage-path.patch ./
+          # cp /tmp/Patches/Patch/4.19/4.19-04-hide-and-fake-all-Lineage-path.patch ./
           cp /tmp/Patches/Patch/4.19/4.19-05-seccomp-Report-number.patch ./
           patch -p1 < 4.19-01-Kbuild-use-std=gnu11.patch || true
           patch -p1 < 4.19-02-Kbuild-move-to-std=gnu11.patch || true
           patch -p1 < 4.19-03-Kbuild-use-Wdeclaration-after-statement.patch || true
-          patch -p1 < 4.19-04-hide-and-fake-all-Lineage-path.patch || true
+          # patch -p1 < 4.19-04-hide-and-fake-all-Lineage-path.patch || true
           patch -p1 < 4.19-05-seccomp-Report-number.patch || true          
           echo "✅ -STD=GNU11 patch completed"
 

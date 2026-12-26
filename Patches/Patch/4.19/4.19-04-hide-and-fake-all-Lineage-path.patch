@@ -63,7 +63,7 @@ index b52f9c424..fd8053407 100644
  static void
  show_map_vma(struct seq_file *m, struct vm_area_struct *vma)
  {
-@@ -507,6 +524,7 @@ show_map_vma(struct seq_file *m, struct vm_area_struct *vma)
+@@ -507,6 +535,7 @@ show_map_vma(struct seq_file *m, struct vm_area_struct *vma)
  	unsigned long start, end;
  	dev_t dev = 0;
  	const char *name = NULL;

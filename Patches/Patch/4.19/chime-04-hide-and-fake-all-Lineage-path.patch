@@ -12,7 +12,7 @@ diff --git a/fs/proc/base.c b/fs/proc/base.c
 index 8c165c2fe..7963c0b5a 100644
 --- a/fs/proc/base.c
 +++ b/fs/proc/base.c
-@@ -2338,11 +2338,17 @@ static int map_files_get_link(struct dentry *dentry, struct path *path)
+@@ -2338,11 +2356,17 @@ static int map_files_get_link(struct dentry *dentry, struct path *path)
  
  	rc = -ENOENT;
  	vma = find_exact_vma(mm, vm_start, vm_end);

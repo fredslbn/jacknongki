@@ -24,7 +24,7 @@ diff --git a/fs/namespace.c b/fs/namespace.c
 index 974fd4534..e6c253354 100644
 --- a/fs/namespace.c
 +++ b/fs/namespace.c
-@@ -1707,12 +1707,9 @@ static inline bool may_mandlock(void)
+@@ -1707,12 +1919,9 @@ static inline bool may_mandlock(void)
   * unixes. Our API is identical to OSF/1 to avoid making a mess of AMD
   */
  
@@ -39,7 +39,7 @@ index 974fd4534..e6c253354 100644
  
  	if (flags & ~(MNT_FORCE | MNT_DETACH | MNT_EXPIRE | UMOUNT_NOFOLLOW))
  		return -EINVAL;
-@@ -1720,32 +1717,52 @@ int ksys_umount(char __user *name, int flags)
+@@ -1720,32 +1929,52 @@ int ksys_umount(char __user *name, int flags)
  	if (!may_mount())
  		return -EPERM;
  
