@@ -194,7 +194,7 @@ jobs:
           echo "✅ -STD=GNU11 patch completed"
 
           # DEFCONFIG MODIF
-          CONFIG_FILE="./arch/arm64/configs/${{ env.DEFCONFIG_NAME }}"          
+          CONFIG_FILE="arch/arm64/configs/${{ env.DEFCONFIG_NAME }}"          
           sed -i '/^CONFIG_HZ_250=y/d' "$CONFIG_FILE"
           
           echo "CONFIG_HZ_300=y" >> "$CONFIG_FILE"
