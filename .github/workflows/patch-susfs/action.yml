@@ -206,8 +206,8 @@ runs:
                     echo "[+] Renote 7 SuSFS Patch completed."
                  
                  elif [[ "${{ env.DEVICE_CODENAME }}" == "Gale" ]]; then
-                    cp /tmp/Patches/Patch/susfs_renote7.patch ./
-                    patch -p1 < susfs_renote7.patch || true                    
+                    cp /tmp/Patches/Patch/susfs_pococ65.patch ./
+                    patch -p1 < susfs_pococ65.patch || true                    
                     
                     echo "🔍 Verifying files..."
                     for f in fs/susfs.c include/linux/susfs.h include/linux/susfs_def.h; do
