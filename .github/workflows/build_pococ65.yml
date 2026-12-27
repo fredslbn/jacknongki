@@ -54,7 +54,7 @@ env:
   # GCC_32_BRANCH : "master"
 
   DEFCONFIG_SOURCE: ""
-  DEFCONFIG_NAME : "moonbeam_defconfig"
+  DEFCONFIG_NAME : "gale_defconfig"
   DEFCONFIG_ORIGIN_IMAGE: ""
   DEFCONFIG_FROM_BOOT: false
 
@@ -169,6 +169,11 @@ jobs:
           cp /tmp/Patches/Patch/gale/4.19_sys_umount_refactor.patch ./
           patch -p1 < 4.19_sys_umount_refactor.patch || true
           echo "✅ Gale sys-umount refactor applied"
+          
+          # selinux patches
+          cp /tmp/Patches/Patch/04_selinux_policydb_write.patch ./
+          patch -p1 < 04_selinux_policydb_write.patch || true
+          echo "✅ Selinux policydb patch applied"
           
           # KALLSYSMS.C
           # cp /tmp/Patches/Patch/whyred/Update-kallsyms.patch ./
