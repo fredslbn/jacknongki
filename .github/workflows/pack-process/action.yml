@@ -49,6 +49,11 @@ runs:
             sed -i 's/kinesis Kernel by clarencelol & audemars/Superkernel by freds @ wtc2/g' Anykernel3/anykernel.sh
             sed -i 's/do.devicecheck=1/do.devicecheck=0/g' Anykernel3/anykernel.sh
                     
+          elif [[ "${{ env.AK3_SOURCE }}" =~ "xxblebleblexx" ]]; then
+            sed -i 's/Moonbeam kernel by @AduhaiWelewele on telegram/Superkernel by freds @ wtc2/g' Anykernel3/anykernel.sh
+            sed -i 's/do.devicecheck=1/do.devicecheck=0/g' Anykernel3/anykernel.sh
+            rm Anykernel3/banner
+                    
           else
             echo "Now using custom Anykernel3."
 

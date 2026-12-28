@@ -16,9 +16,9 @@ env:
   # EXTRA_CMDS : "LD=ld.lld AR=llvm-ar NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip"
   EXTRA_CMDS : "LD=ld.lld LLVM=1 LLVM_IAS=1"
 
-  KERNEL_SOURCE : "https://github.com/xxblebleblexx/android_kernel_xiaomi_gale.git"
-  # KERNEL_SOURCE : "https://github.com/IndraSenzZ/LunarKnight.git"
-  KERNEL_BRANCH : "backup2"
+  # KERNEL_SOURCE : "https://github.com/xxblebleblexx/android_kernel_xiaomi_gale.git"
+  KERNEL_SOURCE : "https://github.com/Mayuri-Chan/android_kernel_xiaomi_gale.git"
+  KERNEL_BRANCH : "cip"
   
   # KERNEL_SOURCE : "https://github.com/frstprjkt/valeryn_xiaomi_sm6115.git"
   # KERNEL_BRANCH : "android16"
@@ -77,8 +77,8 @@ env:
   SUSFS_ENABLE : true
   SUSFS_FIXED : true
 
-  AK3_SOURCE : "https://github.com/fredslbn/AnyKernel3.git"
-  AK3_BRANCH : "master"
+  AK3_SOURCE : "https://github.com/xxblebleblexx/Anykernel3-Moonbeam.git"
+  AK3_BRANCH : "gale"
 
   BOOT_SOURCE : ""
 
@@ -116,7 +116,7 @@ env:
   BASEBAND_GUARD_ENABLE: "false" #if u want prevent unauthorized writes to critical partitions/device nodes.
   BASEBAND_GUARD_BOOT: "false" #if u want to protect boot partition.
 
-  GENERATE_DTB: "true" # if u kernel need DTB , but cannot auto generate it. (Only Anykernel3).
+  GENERATE_DTB: "false" # if u kernel need DTB , but cannot auto generate it. (Only Anykernel3).
   GENERATE_CHIP: "mediatek" # only supported for qcom and mediatek.
 
   BUILD_DEBUGGER: "false" # Output build errors.
@@ -200,7 +200,7 @@ jobs:
 
           # DEFCONFIG MODIF
           CONFIG_FILE="arch/arm64/configs/${{ env.DEFCONFIG_NAME }}"
-          sed -i '/^CONMFIG_KPROBES=n/d' "$CONFIG_FILE"
+          # sed -i '/^CONMFIG_KPROBES=n/d' "$CONFIG_FILE"
           
           echo "CONFIG_HZ_300=y" >> "$CONFIG_FILE"
           echo "CONFIG_HZ=300" >> "$CONFIG_FILE"
@@ -214,8 +214,8 @@ jobs:
           echo "CONFIG_DEFAULT_BBR=y" >> "$CONFIG_FILE"
           echo "✅ Configs applied"
           
-          sed -i 's/-cip137//g' localversion-cip
-          sed -i 's/-st21//g' localversion-st
+          sed -i 's/-cip136//g' localversion-cip
+          sed -i 's/-st20//g' localversion-st
           echo "✅ localversion -st -cip applied"
           
           # FIX COMPILER ISSUES
