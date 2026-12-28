@@ -188,7 +188,7 @@ jobs:
           # LOCALVERSION
           cp /tmp/Patches/Patch/joyuse/Hardcode-localversion.patch ./
           patch -p1 < Hardcode-localversion.patch || true
-          echo "[+] Localversion name applied"
+          echo "✅ setlocalversion name applied"
                                         
           CONFIG_FILE="arch/arm64/configs/${{ env.DEFCONFIG_NAME }}"          
           sed -i '/^CONFIG_HZ=250$/d' "$CONFIG_FILE"
@@ -213,7 +213,7 @@ jobs:
           echo "CONFIG_TCP_CONG_WESTWOOD=y" >> "$CONFIG_FILE"
           echo "CONFIG_DEFAULT_BBR=y" >> "$CONFIG_FILE"
           echo "CONFIG_DEFAULT_TCP_CONG="bbr"" >> "$CONFIG_FILE"
-          echo "✅ Configs applied"
+          echo "✅ Defconfigs applied"
           
           
           if [[ "${{ env.KERNEL_SOURCE }}" == *FlopKernel* ]]; then
