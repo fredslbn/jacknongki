@@ -14,7 +14,7 @@ env:
   
   # EXTRA_CMDS : "LD=ld.lld -S LLVM=1 LLVM_IAS=0"
   # EXTRA_CMDS : "LD=ld.lld AR=llvm-ar NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip"
-  EXTRA_CMDS : "LD=ld.lld LLVM=1 LLVM_IAS=1 Image.gz"
+  EXTRA_CMDS : "LD=ld.lld LLVM=1 LLVM_IAS=1"
 
   # KERNEL_SOURCE : "https://github.com/xxblebleblexx/android_kernel_xiaomi_gale.git"
   KERNEL_SOURCE : "https://github.com/Mayuri-Chan/android_kernel_xiaomi_gale.git"
@@ -198,9 +198,15 @@ jobs:
           patch -p1 < 4.19-05-seccomp-Report-number.patch || true          
           echo "✅ -STD=GNU11 patch completed"
 
+          # LOCALVERSION NAME
+          sed -i 's/-cip136//g' localversion-cip
+          sed -i 's/-st20//g' localversion-st
+          echo "✅ disable localversion -st -cip name"
+          
           # DEFCONFIG MODIF
           CONFIG_FILE="arch/arm64/configs/${{ env.DEFCONFIG_NAME }}"
           # sed -i '/^CONMFIG_KPROBES=n/d' "$CONFIG_FILE"
+          sed -i '/^CONFIG_BUILD_ARM64_APPENDED_DTB_IMAGE=y/d' "$CONFIG_FILE"
           
           echo "CONFIG_HZ_300=y" >> "$CONFIG_FILE"
           echo "CONFIG_HZ=300" >> "$CONFIG_FILE"
@@ -212,11 +218,7 @@ jobs:
           echo "CONFIG_TCP_CONG_BBR=y" >> "$CONFIG_FILE"
           echo "CONFIG_TCP_CONG_CUBIC=y" >> "$CONFIG_FILE"
           echo "CONFIG_DEFAULT_BBR=y" >> "$CONFIG_FILE"
-          echo "✅ Configs applied"
-          
-          sed -i 's/-cip136//g' localversion-cip
-          sed -i 's/-st20//g' localversion-st
-          echo "✅ localversion -st -cip applied"
+          echo "✅ Configs applied"                    
           
           # FIX COMPILER ISSUES
           # echo 'KBUILD_CFLAGS += -Wno-default-const-init-unsafe' >> ./Makefile
