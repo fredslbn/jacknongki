@@ -150,3 +150,36 @@ index 6ca275c923c1..8015d54586bf 100644
  int ksys_dup(unsigned int fildes);
  int ksys_chroot(const char __user *filename);
  ssize_t ksys_write(unsigned int fd, const char __user *buf, size_t count);
+diff --git a/include/linux/mount.h b/include/linux/mount.h
+index 6ca275c923c1..8015d54586bf 100644
+--- a/include/linux/mount.h
++++ b/include/linux/mount.h
+@@ -74,6 +74,7 @@
+ struct file; /* forward dec */
+ struct path;
+ 
++int init_umount(const char *name, int flags);
+ extern int mnt_want_write(struct vfsmount *mnt);
+ extern int mnt_want_write_file(struct file *file);
+ extern int mnt_clone_write(struct vfsmount *mnt);
+diff --git a/init/do_mounts_initrd.c b/init/do_mounts_initrd.c
+index 6ca275c923c1..8015d54586bf 100644
+--- a/init/do_mounts_initrd.c
++++ b/init/do_mounts_initrd.c
+@@ -12,3 +12,4 @@
+ #include <linux/unistd.h>
+ #include <linux/kernel.h>
+ #include <linux/fs.h>
++#include <linux/mount.h>
+ #include <linux/minix_fs.h>
+ #include <linux/romfs_fs.h>
+ #include <linux/initrd.h>
+@@ -105,7 +106,7 @@ static void __init handle_initrd(void)
+ 		else
+ 			printk("failed\n");
+ 		printk(KERN_NOTICE "Unmounting old root\n");
+-       ksys_umount("/old", MNT_DETACH);
++       init_umount("/old", MNT_DETACH);
+ 		printk(KERN_NOTICE "Trying to free ramdisk memory ... ");
+ 		if (fd < 0) {
+ 			error = fd;
