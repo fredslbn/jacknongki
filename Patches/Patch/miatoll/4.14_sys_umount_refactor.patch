@@ -166,15 +166,15 @@ diff --git a/init/do_mounts_initrd.c b/init/do_mounts_initrd.c
 index 6ca275c923c1..8015d54586bf 100644
 --- a/init/do_mounts_initrd.c
 +++ b/init/do_mounts_initrd.c
-@@ -12,3 +12,4 @@
+@@ -9,6 +9,7 @@
+ #warning "Sparse checking disabled for this file"
+ #endif
+ 
++#include <linux/mount.h>
  #include <linux/unistd.h>
  #include <linux/kernel.h>
  #include <linux/fs.h>
-+#include <linux/mount.h>
- #include <linux/minix_fs.h>
- #include <linux/romfs_fs.h>
- #include <linux/initrd.h>
-@@ -105,7 +106,7 @@ static void __init handle_initrd(void)
+@@ -105,7 +106,7 @@ 
  		else
  			printk("failed\n");
  		printk(KERN_NOTICE "Unmounting old root\n");
