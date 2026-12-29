@@ -145,9 +145,9 @@ jobs:
           cd "$GITHUB_WORKSPACE/device_kernel"
                     
           # SYS_UMOUNT
-          cp /tmp/Patches/Patch/miatoll/4.14_sys_umount_refactor.patch ./
-          patch -p1 < 4.14_sys_umount_refactor.patch || true
-          echo "✅ 4.14_sys_umount_refactor"
+          # cp /tmp/Patches/Patch/miatoll/4.14_sys_umount_refactor.patch ./
+          # patch -p1 < 4.14_sys_umount_refactor.patch || true
+          # echo "✅ 4.14_sys_umount_refactor"
           
           # SELINUX patches
           echo "✅ source already policydb patched"
