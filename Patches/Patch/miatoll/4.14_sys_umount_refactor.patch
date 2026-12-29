@@ -174,7 +174,7 @@ index 6ca275c923c1..8015d54586bf 100644
  #include <linux/unistd.h>
  #include <linux/kernel.h>
  #include <linux/fs.h>
-@@ -105,7 +106,7 @@ 
+@@ -105,7 +106,7 @@ static void __init handle_initrd(void)
  		else
  			printk("failed\n");
  		printk(KERN_NOTICE "Unmounting old root\n");
