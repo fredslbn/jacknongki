@@ -512,10 +512,10 @@ def plan_setlocalversion_apply(text):
         text = replace_git_line(text, dirty_line, guarded_dirty_line) or replace_git_line(
             text, legacy_dirty_line, guarded_dirty_line
         )
-        if text is None:
-            raise RuntimeError(
-                "scripts/setlocalversion has no dirty-suffix marker; this kernel layout is not supported"
-            )
+        #if text is None:
+        #    raise RuntimeError(
+        #        "scripts/setlocalversion has no dirty-suffix marker; this kernel layout is not supported"
+        #    )
     # Linux 5.15 and later have no part for Mercurial.
     if SETLOCAL_HG_PATCHED not in text:
         text = text.replace(SETLOCAL_HG_PATCHED_LEGACY, SETLOCAL_HG_PATCHED, 1)
