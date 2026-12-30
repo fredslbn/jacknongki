@@ -121,8 +121,8 @@ env:
   BUILD_DEBUGGER: "false" # Output build errors.
   SKIP_PATCH: "false" # Ignore errors found in Patch Debugger.
 
-  BUILD_OTHER_CONFIG: "false" # Merge config files.
-  MERGE_CONFIG_FILES: "vendor/xiaomi/fragment.config"
+  BUILD_OTHER_CONFIG: "true" # Merge config files.
+  MERGE_CONFIG_FILES: "vendor/xiaomi/citrus.config"
 
   FREE_MORE_SPACE: "false" # if u want get more space, enabled it.
 
@@ -186,7 +186,7 @@ jobs:
           echo "✅ setlocalversion applied"
           
           # LOCALVERSION FILE
-          sed -i 's/-valeryn/-super.kernel/g' localversion
+          sed -i 's/-valeryn//g' localversion
           sed -i 's/-cip131//g' localversion-cip
           sed -i 's/-st15//g' localversion-st
           echo "✅ Clean localversion -cip -st name"
