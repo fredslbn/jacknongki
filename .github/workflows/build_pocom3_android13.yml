@@ -206,6 +206,15 @@ jobs:
           echo "CONFIG_TMPFS_POSIX_ACL=y" >> "$CONFIG_FILE"
           echo "✅ Defconfigs applied"
           
+          # LINEAGE HIDE
+          cp /tmp/Patches/Patch/lineage/add_sus_lineage_hide.sh ./
+          sh add_sus_lineage_hide.sh "$GITHUB_WORKSPACE/device_kernel"
+          echo "✅ sus lineage applied"
+          
+          cp /tmp/Patches/Patch/lineage/selinux_hide_expand.sh ./
+          sh selinux_hide_expand.sh "$GITHUB_WORKSPACE/device_kernel"
+          echo "✅ selinux hide expand applied"
+          
           # USER AUTHORIZED
           cd $GITHUB_WORKSPACE/device_kernel/KernelSU
           if [[ "${{ env.USERNAME_PROTECTED_KSU }}" == "erick" ]]; then
