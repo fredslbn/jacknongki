@@ -93,7 +93,7 @@ runs:
           
               if [[ "${{ env.CUSTOM_SUSFS_PATCH }}" == "true" ]]; then
               
-                 if [[ "${{ env.DEVICE_CODENAME }}" == "Citrus" ]]; then
+                 if [[ "${{ env.DEVICE_CODENAME }}" == "Citrus" ]] || [[ "${{ env.DEVICE_CODENAME }}" == "Lime" ]]; then
                     cp /tmp/Patches/Patch/susfs_pocom3.patch ./
                     patch -p1 < susfs_pocom3.patch || true
                     
