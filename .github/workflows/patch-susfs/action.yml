@@ -105,21 +105,13 @@ runs:
                  
                  elif [[ "${{ env.DEVICE_CODENAME }}" == "Sweet" ]]; then
                     cp /tmp/Patches/Patch/susfs_renote10pro.patch ./
-                    patch -p1 < susfs_renote10pro.patch || true                 
-                    
-                    echo "📦 patching susfs.c susfs.h and susfs_def.h"
-                    cp /tmp/Patches/Patch/susfs_c.patch ./
-                    cp /tmp/Patches/Patch/susfs_h.patch ./
-                    cp /tmp/Patches/Patch/susfs_def_h.patch ./
-                    patch -p1 < susfs_c.patch || true
-                    patch -p1 < susfs_h.patch || true
-                    patch -p1 < susfs_def_h.patch || true
+                    patch -p1 < susfs_renote10pro.patch || true
                     
                     echo "🔍 Verifying SUSFS files..."
                     for f in fs/susfs.c include/linux/susfs.h include/linux/susfs_def.h; do
                        if [ -f "$f" ]; then echo "✔ Found: $f"; else echo "❌ Missing: $f"; fi
                     done                   
-                    echo "[+] Renote10Pro SuSFS Patch completed."
+                    echo "[+] Renote 10Pro SuSFS Patch completed."
                     
                  elif [[ "${{ env.DEVICE_CODENAME }}" == "Surya" ]]; then
                     cp /tmp/Patches/Patch/susfs_pocox3.patch ./
