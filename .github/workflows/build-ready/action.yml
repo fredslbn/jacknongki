@@ -73,7 +73,7 @@ runs:
               mv -f anykernel Anykernel3
               echo "[+] Found Anykernel3 in kernel source!"
               
-            elif [[ -d "AnyKernel3" ]] || [[ "${{ env.DEVICE_CODENAME }}" == "Miatoll" ]]; then
+            elif [[ -d "AnyKernel3" ]]; then
               mv -f AnyKernel3 Anykernel3
               echo "[+] Found Anykernel3 in kernel source!"
 
