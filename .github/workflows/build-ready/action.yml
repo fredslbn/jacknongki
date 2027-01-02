@@ -144,6 +144,10 @@ runs:
                 echo "::group::[+] Starting clean Renote10Pro hook..."
                 cp /tmp/Bin/clean_renote10pro_hook.sh ./
                 bash clean_renote10pro_hook.sh
+             elif [[ "${{ env.DEVICE_CODENAME }}" == "Miatoll" ]]; then 
+                echo "::group::[+] Starting clean Renote9Pro hook..."
+                cp /tmp/Bin/clean_renote9pro_hook.sh ./
+                bash clean_renote9pro_hook.sh
              elif [[ "${{ env.DEVICE_CODENAME }}" == "Surya" ]]; then 
                 echo "::group::[+] Starting clean PocoX3 hook..."
                 cp /tmp/Bin/clean_pocox3_hook.sh ./
