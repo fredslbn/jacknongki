@@ -16,10 +16,10 @@ env:
   # EXTRA_CMDS : "LD=ld.lld LLVM=1 LLVM_IAS=1 AR=llvm-ar NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip"
   EXTRA_CMDS : "LD=ld.lld LLVM=1 LLVM_IAS=1"
 
-  # KERNEL_SOURCE : "https://github.com/Saamitk/Kinesis.git"
+  KERNEL_SOURCE : "https://github.com/PixelOS-Devices/android_kernel_xiaomi_sm6250.git"
   # KERNEL_SOURCE : "https://github.com/fredslbn/kernel_xiaomi_sm6250.git"
-  KERNEL_SOURCE  : "https://github.com/bagaasadit/Flow-Kernel.git"
-  KERNEL_BRANCH : "main"
+  # KERNEL_SOURCE  : "https://github.com/bagaasadit/Flow-Kernel.git"
+  KERNEL_BRANCH : "seventeen-qpr2"
 
   # CLANG_SOURCE : "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/28337064939c0b4bb5804cddf35fb03d860edcf6/clang-r614150.tar.gz"
   # CLANG_SOURCE : "https://raw.githubusercontent.com/Neutron-Toolchains/antman/main/antman"
@@ -41,7 +41,7 @@ env:
   # GCC_32_BRANCH : "master"
 
   DEFCONFIG_SOURCE: ""
-  DEFCONFIG_NAME : "vendor/xiaomi/miatoll_defconfig"
+  DEFCONFIG_NAME : "vendor/atoll-perf_defconfig"
   DEFCONFIG_ORIGIN_IMAGE: ""
   DEFCONFIG_FROM_BOOT: false
 
@@ -53,7 +53,7 @@ env:
 
   ROM_TEXT : "xxKSU"
   CUSTOM_SUSFS_PATCH : true
-  CUSTOM_CLEANUP_HARDCODE : true
+  CUSTOM_CLEANUP_HARDCODE : false
   CUSTOM_DIR_ANYKERNEL : false
   GETPRIORITY_NON_GKI2 : true
   USERNAME_PROTECTED_KSU : "ilham"
@@ -61,10 +61,10 @@ env:
   SUSFS_ENABLE : true
   SUSFS_FIXED : true
 
-  # AK3_SOURCE : "https://github.com/AzyrRuthless/AnyKernel3.git"
-  # AK3_BRANCH : "master"
-  AK3_SOURCE : ""
-  AK3_BRANCH : ""
+  AK3_SOURCE : "https://github.com/AzyrRuthless/AnyKernel3.git"
+  AK3_BRANCH : "master"
+  # AK3_SOURCE : ""
+  # AK3_BRANCH : ""
 
   BOOT_SOURCE : ""
 
@@ -77,7 +77,7 @@ env:
   PACK_METHOD: "Anykernel3" # Anykernel3 need SOURCE and BRANCH, MKBOOTIMG needn't it.
   PACK_KMODULES: "false" # if u want pack kernel modules (.ko) into Anykernel3.
 
-  KERNELSU_METHOD: "manual" # shell, manual and only.
+  KERNELSU_METHOD: "shell" # shell, manual and only.
 
   PATCHES_SOURCE: "fredslbn/jacknongki" # [your_name]/[your_patch] -> gooder123/NonGKI_Patcher
   PATCHES_BRANCH: "main" # [your_branch] -> main
@@ -107,8 +107,8 @@ env:
   BUILD_DEBUGGER: "false" # Output build errors.
   SKIP_PATCH: "false" # Ignore errors found in Patch Debugger.
 
-  BUILD_OTHER_CONFIG: "false" # Merge config files.
-  MERGE_CONFIG_FILES: "vendor/xiaomi/miatoll_defconfig"
+  BUILD_OTHER_CONFIG: "true" # Merge config files.
+  MERGE_CONFIG_FILES: "vendor/xiaomi/miatoll.config"
 
   FREE_MORE_SPACE: "false" # if u want get more space, enabled it.
 
